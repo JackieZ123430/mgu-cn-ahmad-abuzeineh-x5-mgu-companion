@@ -2,7 +2,7 @@
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
   "description": "Original, read-only driver display designs for BMW X5 iDrive 7 MGU",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,
@@ -114,7 +114,7 @@
       "key": "hudLayout",
       "label": "Driver display design",
       "type": "choice",
-      "default": "x5_essence",
+      "default": "x5_halo",
       "options": [
         [
           "off",
@@ -159,6 +159,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1
@@ -174,7 +186,7 @@
       "key": "inComfort",
       "label": "In Comfort",
       "type": "choice",
-      "default": "x5_horizon",
+      "default": "x5_roadline",
       "options": [
         [
           "off",
@@ -219,6 +231,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1
@@ -227,7 +251,7 @@
       "key": "inSport",
       "label": "In Sport",
       "type": "choice",
-      "default": "x5_pulse",
+      "default": "x5_apex",
       "options": [
         [
           "off",
@@ -272,6 +296,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1
@@ -325,6 +361,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1
@@ -333,7 +381,7 @@
       "key": "inHybrid",
       "label": "In Hybrid",
       "type": "choice",
-      "default": "x5_hybrid",
+      "default": "x5_halo",
       "options": [
         [
           "same",
@@ -382,6 +430,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1
@@ -390,7 +450,7 @@
       "key": "inElectric",
       "label": "In Electric",
       "type": "choice",
-      "default": "x5_hybrid",
+      "default": "x5_halo",
       "options": [
         [
           "same",
@@ -439,6 +499,18 @@
         [
           "x5_precision",
           "Precision"
+        ],
+        [
+          "x5_halo",
+          "Halo Hybrid"
+        ],
+        [
+          "x5_apex",
+          "Apex Sport"
+        ],
+        [
+          "x5_roadline",
+          "Roadline"
         ]
       ],
       "reset": 1

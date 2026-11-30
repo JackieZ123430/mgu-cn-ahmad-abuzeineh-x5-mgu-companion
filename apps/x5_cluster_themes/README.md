@@ -1,8 +1,8 @@
 # X5 Driver Display
 
-An MGU Store app that offers ten original instrument-cluster designs for BMW iDrive 7. The designs focus on a large, readable speed, selector position, and a few optional readouts. **Essence** is the default. The factory bottom strip stays visible, automatic startup is off, and demo values are off. Select **BMW's original display** to remove the overlay.
+An MGU Store app that offers thirteen original instrument-cluster designs for BMW iDrive 7. **Halo Hybrid** is the default: a speed arc with optional charge and range rings. **Apex Sport** uses a wide sport arc, and **Roadline** uses a geometric layout. The concepts take broad inspiration from modern multi-gauge and digital cluster styles; their layouts are drawn for this project. The factory bottom strip stays visible, automatic startup is off, and demo values are off. Select **BMW's original display** to remove the overlay.
 
-The ten dashboard designs are new for this project. The centre-screen picker and some rendering code are adapted from the MIT-licensed [bimmer-lab/apps Cluster Themes](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes); the `cluster-render` client has its own license. See `LICENSE` and `NOTICE` for attribution. Reusing that open-source foundation does not guarantee BMW compatibility.
+The thirteen dashboard designs are new for this project. The centre-screen picker and some rendering code are adapted from the MIT-licensed [bimmer-lab/apps Cluster Themes](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes); the `cluster-render` client has its own license. See `LICENSE` and `NOTICE` for attribution. Reusing that open-source foundation does not guarantee BMW compatibility.
 
 ## Requirements
 

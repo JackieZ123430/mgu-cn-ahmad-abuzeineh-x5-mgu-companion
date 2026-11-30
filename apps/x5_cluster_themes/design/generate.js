@@ -23,6 +23,9 @@ const designs = [
     { id: 'x5_vector', name: 'Vector', tag: 'Angular · clean', color: '#ff9865', kind: 'vector' },
     { id: 'x5_night', name: 'Night', tag: 'Amber · dim', color: '#ffb454', kind: 'night' },
     { id: 'x5_precision', name: 'Precision', tag: 'Fine · focused', color: '#ff5f6d', kind: 'precision' },
+    { id: 'x5_halo', name: 'Halo Hybrid', tag: 'Twin rings · hybrid', color: '#69d8ff', kind: 'halo' },
+    { id: 'x5_apex', name: 'Apex Sport', tag: 'Sport · focused', color: '#ff6578', kind: 'apex' },
+    { id: 'x5_roadline', name: 'Roadline', tag: 'Wide · geometric', color: '#5abaff', kind: 'roadline' },
 ];
 
 const base = (name, theme, widgets) => ({
@@ -43,6 +46,10 @@ function fill(id, x, y, w, h, color, z) {
 function meter(id, x, y, w, h, signal, max, vertical) {
     return { id, type: 'meter', class: 'content', z: 2, x, y, w, h, signal, min: 0, max, segments: 52, gap: 2,
         colors: ['accent', 'accent', 'hot'], at: [0.72, 0.9], trackColor: 'track', vertical: !!vertical };
+}
+function arc(id, x, y, size, signal, max, color, start, sweep, width) {
+    return { id, type: 'arc', class: 'content', z: 2, x, y, w: size, h: size, signal, min: 0, max, color,
+        start: start === undefined ? 225 : start, sweep: sweep === undefined ? 270 : sweep, width: width || 8 };
 }
 function box(id, x, y, w, h, accent) {
     return { id, type: 'box', class: 'content', z: 1, x, y, w, h, fill: 'panel', line: accent ? 'accent' : 'line', border: 1.5, radius: 18 };
@@ -171,6 +178,56 @@ function widgetsFor(d) {
         w.push(...commonGear(850, 280, 210, 82));
         w.push(text('mode', 780, 493, 360, 26, '{{mode}}', 'r_label', 'dim'));
         break;
+    case 'halo':
+        // Original three-zone hybrid composition: the large speed ring is the visual anchor;
+        // the two smaller rings show optional battery charge and estimated driving range.
+        w.push(arc('speed_ring', 680, 62, 560, 'speed', 260, 'accent', 225, 270, 10));
+        w.push(arc('battery_ring', 432, 240, 192, 'hvSoc', 100, 'accent', 225, 270, 7));
+        w.push(arc('range_ring', 1296, 240, 192, 'range', 600, 'accent', 225, 270, 7));
+        w.push(...commonSpeed(765, 235, 390, 132, 'n_speed'));
+        w.push(...commonGear(850, 405, 220, 80));
+        w.push(text('speed_zero', 716, 448, 65, 26, '0', 'r_label', 'dim'));
+        w.push(text('speed_60', 753, 161, 65, 26, '60', 'r_label', 'dim'));
+        w.push(text('speed_120', 927, 91, 72, 26, '120', 'r_label', 'dim'));
+        w.push(text('speed_180', 1103, 161, 72, 26, '180', 'r_label', 'dim'));
+        w.push(text('speed_240', 1140, 448, 72, 26, '240', 'r_label', 'dim'));
+        w.push(text('battery_label', 442, 300, 172, 24, 'BATTERY', 'r_label', 'dim'));
+        w.push(text('battery_value', 442, 328, 172, 54, '{{hvSoc}}%', 'c_val', 'fg'));
+        w.push(text('range_label', 1306, 300, 172, 24, 'RANGE', 'r_label', 'dim'));
+        w.push(text('range_value', 1306, 328, 172, 54, '{{range}}', 'c_val', 'fg'));
+        w.push(text('range_unit', 1306, 380, 172, 22, '{{u:dist}}', 'r_label', 'dim'));
+        w.push(commonMode(785, 548, 350));
+        break;
+    case 'apex':
+        // Sport look: a wide, open speed arc around the central speed and selector, with restrained side readouts.
+        w.push(arc('speed_arc_outer', 650, 45, 620, 'speed', 260, 'accent', 220, 280, 11));
+        w.push(arc('speed_arc_inner', 682, 77, 556, 'speed', 260, 'line', 220, 280, 2));
+        w.push(...commonSpeed(770, 220, 380, 128, 'n_speed'));
+        w.push(text('sport_gear', 855, 386, 210, 82, '{{gearnum}}', 'n_gear', 'accent'));
+        w.push(text('sport_mode', 800, 477, 320, 28, '{{mode}}', 'r_label', 'dim'));
+        w.push(text('sport_left_label', 390, 270, 250, 26, 'TOTAL RANGE', 'r_label', 'dim', 'right'));
+        w.push(text('sport_left_value', 390, 303, 250, 48, '{{range}} {{u:dist}}', 'c_val', 'fg', 'right'));
+        w.push(text('sport_right_label', 1280, 270, 250, 26, 'BATTERY', 'r_label', 'dim', 'left'));
+        w.push(text('sport_right_value', 1280, 303, 250, 48, '{{hvSoc}}%', 'c_val', 'fg', 'left'));
+        w.push(meter('sport_battery', 1285, 374, 220, 8, 'hvSoc', 100));
+        break;
+    case 'roadline':
+        // Wide geometric face: separate the primary speed lane from optional trip/energy details.
+        w.push(fill('roadline_top', 470, 132, 980, 3, 'accent'));
+        w.push(fill('roadline_left_edge', 470, 132, 3, 392, 'line'));
+        w.push(fill('roadline_right_edge', 1447, 132, 3, 392, 'line'));
+        w.push(fill('roadline_lower_left', 470, 520, 305, 3, 'line'));
+        w.push(fill('roadline_lower_right', 1145, 520, 305, 3, 'line'));
+        w.push(meter('roadline_speed', 560, 174, 800, 8, 'speed', 260));
+        w.push(text('roadline_label', 575, 210, 770, 24, 'X5  ·  DRIVER DISPLAY', 'r_label', 'dim'));
+        w.push(...commonSpeed(610, 242, 700, 140, 'n_speed'));
+        w.push(...commonGear(835, 406, 250, 86));
+        w.push(text('roadline_range_label', 515, 548, 250, 22, 'RANGE', 'r_label', 'dim', 'left'));
+        w.push(text('roadline_range', 515, 577, 250, 40, '{{range}} {{u:dist}}', 'c_val', 'fg', 'left'));
+        w.push(text('roadline_battery_label', 1165, 548, 250, 22, 'BATTERY', 'r_label', 'dim', 'right'));
+        w.push(text('roadline_battery', 1165, 577, 250, 40, '{{hvSoc}}%', 'c_val', 'fg', 'right'));
+        w.push(meter('roadline_battery_bar', 1165, 622, 250, 6, 'hvSoc', 100));
+        break;
     }
     return w;
 }
@@ -242,6 +299,28 @@ function preview(d, width, height) {
         t('ENGINE', 601, 125, 12, dim); t('4500', 601, 190, 43, accent, 'center', 'num'); t('RPM', 601, 211, 12, dim);
         t('D', 444, 210, 30, fg, 'center', 'num');
         break;
+    case 'halo':
+        cv.arc(444, 177, 98, 107, 225, 495, '#29333f'); cv.arc(444, 177, 98, 107, 225, 423, accent);
+        cv.arc(239, 177, 35, 42, 225, 495, '#29333f'); cv.arc(239, 177, 35, 42, 225, 448, accent);
+        cv.arc(649, 177, 35, 42, 225, 495, '#29333f'); cv.arc(649, 177, 35, 42, 225, 405, accent);
+        t('128', 444, 177, 62, fg, 'center', 'num'); t('km/h', 444, 199, 15, accent);
+        t('D', 444, 231, 28, accent, 'center', 'num'); t('BATTERY', 239, 171, 10, dim); t('72%', 239, 190, 15, fg, 'center', 'num');
+        t('RANGE', 649, 171, 10, dim); t('330', 649, 190, 15, fg, 'center', 'num');
+        break;
+    case 'apex':
+        cv.arc(444, 174, 112, 122, 220, 500, '#26313d'); cv.arc(444, 174, 112, 122, 220, 430, accent);
+        cv.arc(444, 174, 98, 100, 220, 500, '#29333f'); cv.arc(444, 174, 98, 100, 220, 420, '#68788c');
+        t('128', 444, 164, 65, fg, 'center', 'num'); t('km/h', 444, 185, 15, accent); t('D', 444, 223, 27, accent, 'center', 'num');
+        t('TOTAL RANGE', 232, 180, 11, dim); t('330 km', 232, 200, 16, fg, 'center', 'num');
+        t('BATTERY', 657, 180, 11, dim); t('72%', 657, 200, 16, fg, 'center', 'num');
+        break;
+    case 'roadline':
+        f(195, 91, 498, 3, accent); f(195, 91, 3, 134, line); f(693, 91, 3, 134, line);
+        for (let i = 0; i < 16; i++) f(240 + i * 25, 111, 16, 4, i < 10 ? accent : line);
+        t('128', 444, 175, 73, fg, 'center', 'num'); t('km/h', 444, 197, 15, accent); t('D', 444, 227, 28, fg, 'center', 'num');
+        f(195, 251, 190, 2, line); f(503, 251, 190, 2, line);
+        t('RANGE 330 km', 290, 270, 15, dim); t('BATTERY 72%', 598, 270, 15, dim);
+        break;
     }
     return { w: width, h: height, z: zlib.deflateSync(Buffer.from(cv.d)).toString('base64') };
 }
@@ -262,7 +341,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.1.0';
+app.version = '1.2.0';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];
@@ -274,11 +353,11 @@ for (const setting of app.settings) {
             ? [['same', 'Same as the drive-mode design'], ...layouts]
             : layouts;
     }
-    if (setting.key === 'hudLayout') { setting.label = 'Driver display design'; setting.default = 'x5_essence'; }
-    if (setting.key === 'inComfort') setting.default = 'x5_horizon';
-    if (setting.key === 'inSport') setting.default = 'x5_pulse';
+    if (setting.key === 'hudLayout') { setting.label = 'Driver display design'; setting.default = 'x5_halo'; }
+    if (setting.key === 'inComfort') setting.default = 'x5_roadline';
+    if (setting.key === 'inSport') setting.default = 'x5_apex';
     if (setting.key === 'inEco') setting.default = 'x5_touring';
-    if (setting.key === 'inHybrid' || setting.key === 'inElectric') setting.default = 'x5_hybrid';
+    if (setting.key === 'inHybrid' || setting.key === 'inElectric') setting.default = 'x5_halo';
     if (setting.key === 'autoStart') setting.default = false;
     if (setting.key === 'demo') { setting.default = 'off'; setting.label = 'Demo data (preview only)'; }
 }
