@@ -3,6 +3,7 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const root = path.resolve(__dirname, '..');
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
@@ -32,11 +33,31 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
-assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'minimal', 'cluster app starts with the low-clutter Minimal theme');
+assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
+assert.strictEqual(clusterApp.version, '1.1.0', 'cluster app version');
+assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
+assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_essence', 'cluster app starts with its original Essence design');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'units').default, 'metric', 'cluster app defaults to km/h and metric units');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').default, true, 'cluster app keeps BMW bottom strip clear by default');
-assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').options.filter((choice) => !['off', 'grid', 'mapcal'].includes(choice[0])).length, 13, 'cluster app offers thirteen usable themes');
+assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'autoStart').default, false, 'cluster overlay is not started automatically');
+assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'demo').default, 'off', 'cluster app does not invent vehicle readings by default');
+['hudLayout', 'byMode', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'autoStart', 'demo'].forEach((key) => {
+    assert.strictEqual(clusterApp.settings.find((setting) => setting.key === key).reset, 1, 'migrates saved settings for ' + key);
+});
+const designOptions = clusterApp.settings.find((setting) => setting.key === 'hudLayout').options.filter((choice) => choice[0] !== 'off');
+assert.strictEqual(designOptions.length, 10, 'cluster app offers ten original designs');
+designOptions.forEach(([id]) => {
+    const layout = readJson('apps/x5_cluster_themes/hud/layouts/' + id + '.json');
+    layout.widgets.filter((widget) => widget.font).forEach((widget) => {
+        assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/hud/fonts', widget.font + '.json')), 'font exists: ' + widget.font);
+    });
+    const preview = readJson('apps/x5_cluster_themes/hud/previews/' + id + '.json');
+    ['big', 'small'].forEach((size) => {
+        assert.strictEqual(zlib.inflateSync(Buffer.from(preview[size].z, 'base64')).length,
+            preview[size].w * preview[size].h * 4, 'preview pixels are valid: ' + id + '/' + size);
+    });
+});
 clusterApp.shared.forEach((name) => assert(fs.existsSync(path.join(root, 'shared', name)), 'cluster shared module exists: ' + name));
 assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/NOTICE')), 'cluster app keeps upstream third-party notices');
 assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/LICENSE')), 'cluster app keeps the upstream MIT license');

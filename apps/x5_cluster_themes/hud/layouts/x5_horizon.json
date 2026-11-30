@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "name": "Horizon",
+  "theme": "x5_horizon",
+  "packWaste": 5,
+  "_about": "Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.",
+  "widgets": [
+    {
+      "id": "background",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 660,
+      "color": "bg"
+    },
+    {
+      "id": "left_rail",
+      "type": "fill",
+      "class": "content",
+      "z": 2,
+      "x": 508,
+      "y": 125,
+      "w": 3,
+      "h": 440,
+      "color": "accent"
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "z": 5,
+      "x": 570,
+      "y": 208,
+      "w": 590,
+      "h": 160,
+      "text": "{{speed}}",
+      "font": "n_speed",
+      "color": "fg",
+      "align": "left"
+    },
+    {
+      "id": "speed_unit",
+      "type": "text",
+      "z": 5,
+      "x": 585,
+      "y": 370,
+      "w": 250,
+      "h": 30,
+      "text": "{{u:speedLc}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "left"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "z": 5,
+      "x": 1260,
+      "y": 250,
+      "w": 170,
+      "h": 92,
+      "text": "{{gearnum}}",
+      "font": "n_gear",
+      "color": "accent",
+      "align": "center"
+    },
+    {
+      "id": "gear_label",
+      "type": "text",
+      "z": 5,
+      "x": 1260,
+      "y": 340,
+      "w": 170,
+      "h": 24,
+      "text": "GEAR",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "mode",
+      "type": "text",
+      "z": 5,
+      "x": 1235,
+      "y": 375,
+      "w": 230,
+      "h": 26,
+      "text": "{{mode}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "speed_line",
+      "type": "meter",
+      "class": "content",
+      "z": 2,
+      "x": 580,
+      "y": 454,
+      "w": 800,
+      "h": 6,
+      "signal": "speed",
+      "min": 0,
+      "max": 240,
+      "segments": 52,
+      "gap": 2,
+      "colors": [
+        "accent",
+        "accent",
+        "hot"
+      ],
+      "at": [
+        0.72,
+        0.9
+      ],
+      "trackColor": "track",
+      "vertical": false
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "z": 5,
+      "x": 580,
+      "y": 510,
+      "w": 330,
+      "h": 38,
+      "text": "RANGE  {{range}} {{u:dist}}",
+      "font": "r_label",
+      "color": "fg",
+      "align": "left"
+    },
+    {
+      "id": "ambient",
+      "type": "text",
+      "z": 5,
+      "x": 1010,
+      "y": 510,
+      "w": 320,
+      "h": 38,
+      "text": "OUT  {{ambient}}°",
+      "font": "r_label",
+      "color": "dim",
+      "align": "right"
+    }
+  ]
+}

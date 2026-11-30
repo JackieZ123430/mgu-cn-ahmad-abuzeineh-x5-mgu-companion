@@ -232,6 +232,29 @@ const THEMES = {
         greeting: 'FOURTH OF JULY',
     },
 };
+// Original X5 Driver Display palettes. They deliberately use a black panel so the cluster's LCD keeps
+// contrast; only compact marks and labels take the accent colour.
+const X5_ACCENTS = {
+    x5_essence: [100, 215, 255], x5_horizon: [217, 232, 245], x5_pulse: [104, 224, 176],
+    x5_split: [189, 167, 255], x5_hybrid: [87, 214, 200], x5_digital: [242, 200, 117],
+    x5_touring: [119, 175, 255], x5_vector: [255, 152, 101], x5_night: [255, 180, 84],
+    x5_precision: [255, 95, 109],
+};
+Object.keys(X5_ACCENTS).forEach((id) => {
+    const a = X5_ACCENTS[id];
+    const accent = a.concat([255]);
+    const dim = [148, 160, 176, 255];
+    THEMES[id] = {
+        name: id.replace(/^x5_/, '').replace(/(^|_)([a-z])/g, (m, s, c) => (s ? ' ' : '') + c.toUpperCase()),
+        fg: [244, 247, 251, 255], dim, track: [43, 51, 61, 255], arc: accent,
+        glow: 0, stripe: false,
+        bar: { low: a, mid: a, high: [255, 58, 62], midAt: 'shift' },
+        rev: { from: a, to: a },
+        bg: [0, 0, 0, 255], panel: [0, 0, 0, 255], line: [68, 78, 91, 255],
+        head: accent, ink: [0, 0, 0, 255], accent, well: [0, 0, 0, 255],
+        wellLine: [72, 82, 95, 255], gear: accent,
+    };
+});
 // every theme: the shift-point red, used by "hot" (the gear and SHIFT at the shift point, the rev bar past it)
 Object.keys(THEMES).forEach((k) => { THEMES[k].hot = [255, 42, 42, 255]; });
 

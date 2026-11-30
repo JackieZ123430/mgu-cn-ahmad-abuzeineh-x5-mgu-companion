@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "name": "Split",
+  "theme": "x5_split",
+  "packWaste": 5,
+  "_about": "Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.",
+  "widgets": [
+    {
+      "id": "background",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 660,
+      "color": "bg"
+    },
+    {
+      "id": "divider",
+      "type": "fill",
+      "class": "content",
+      "z": 2,
+      "x": 954,
+      "y": 128,
+      "w": 2,
+      "h": 420,
+      "color": "line"
+    },
+    {
+      "id": "top_accent",
+      "type": "fill",
+      "class": "content",
+      "z": 2,
+      "x": 540,
+      "y": 146,
+      "w": 840,
+      "h": 3,
+      "color": "accent"
+    },
+    {
+      "id": "speed_label",
+      "type": "text",
+      "z": 5,
+      "x": 575,
+      "y": 204,
+      "w": 700,
+      "h": 25,
+      "text": "VEHICLE SPEED",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "z": 5,
+      "x": 550,
+      "y": 240,
+      "w": 780,
+      "h": 140,
+      "text": "{{speed}}",
+      "font": "n_speed",
+      "color": "fg",
+      "align": "center"
+    },
+    {
+      "id": "speed_unit",
+      "type": "text",
+      "z": 5,
+      "x": 550,
+      "y": 388,
+      "w": 780,
+      "h": 30,
+      "text": "{{u:speedLc}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "z": 5,
+      "x": 1325,
+      "y": 276,
+      "w": 250,
+      "h": 110,
+      "text": "{{gearnum}}",
+      "font": "n_gear",
+      "color": "accent",
+      "align": "center"
+    },
+    {
+      "id": "gear_label",
+      "type": "text",
+      "z": 5,
+      "x": 1325,
+      "y": 384,
+      "w": 250,
+      "h": 24,
+      "text": "GEAR",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "gear_mode",
+      "type": "text",
+      "z": 5,
+      "x": 1260,
+      "y": 425,
+      "w": 380,
+      "h": 30,
+      "text": "{{mode}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "speed_line",
+      "type": "meter",
+      "class": "content",
+      "z": 2,
+      "x": 550,
+      "y": 477,
+      "w": 815,
+      "h": 8,
+      "signal": "speed",
+      "min": 0,
+      "max": 260,
+      "segments": 52,
+      "gap": 2,
+      "colors": [
+        "accent",
+        "accent",
+        "hot"
+      ],
+      "at": [
+        0.72,
+        0.9
+      ],
+      "trackColor": "track",
+      "vertical": false
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "z": 5,
+      "x": 700,
+      "y": 535,
+      "w": 520,
+      "h": 34,
+      "text": "RANGE  {{range}} {{u:dist}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    }
+  ]
+}

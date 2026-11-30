@@ -845,7 +845,14 @@ class HudApp {
         this.car.setRedline(this.setting('redline'));
         this.gBuf = [];                  // [t, lat, long] of the last G_AVG_MS
         this.gSm = null;                 // { lat, long, at }: their average
-        this.car.onSample((d, t) => this._gSample(d, t), () => { this.gBuf = []; this.gSm = null; this.resetG(); });
+        this.car.onSample((d, t) => {
+            this._gSample(d, t);
+            if (!d.demo && isNum(d.speed) && !this.liveSpeedLogged) {
+                this.liveSpeedLogged = true;
+                this.log.info('live vehicle speed received: ' + d.speed.toFixed(1) + ' km/h');
+                this._status();
+            }
+        }, () => { this.gBuf = []; this.gSm = null; this.resetG(); });
         this.resetG();
         this.score = new ShiftScore(this.car, () => ({
             redline: this.setting('redline'), shiftBefore: this.setting('shiftBefore'), coldGuard: this.setting('coldGuard'),
@@ -1332,14 +1339,15 @@ class HudApp {
         const name = this._layoutLabel(this.activeName);
         const d = this.car.data();
         const demo = d.demoShow ? ', playing the demo' : d.demo ? ', demo data' : '';
+        const speedFeed = d.demo ? '' : isNum(d.speed) ? ', live speed received' : ', waiting for live speed';
         const drawn = this._drawnNote();
         const conns = this._connCount();
         const layers = ', ' + this._layerCount(this._layerRefs().length) + (conns > 1 ? ' on ' + conns + ' connections' : '')
             + (this.pixelBytes ? ', ' + mib(this.pixelBytes) + ' of 16 MiB pixels' : '');
-        if (this.layoutTheme) return this.label + ' on' + mode + ': ' + name + ' theme' + layers + demo + drawn;
+        if (this.layoutTheme) return this.label + ' on' + mode + ': ' + name + ' theme' + layers + demo + speedFeed + drawn;
         const theme = THEMES[this.themeName] ? THEMES[this.themeName].name : this.themeName;
         const auto = this.setting('hudTheme') === 'auto' ? ' (Auto)' : '';
-        return this.label + ' on' + mode + ': ' + name + ' layout, ' + theme + ' theme' + auto + layers + demo + drawn;
+        return this.label + ' on' + mode + ': ' + name + ' layout, ' + theme + ' theme' + auto + layers + demo + speedFeed + drawn;
     }
 
     _status() {

@@ -1,8 +1,8 @@
 # X5 MGU Companion — BMW X5 xDrive45e · iDrive 7
 
-This repository contains two separate MGU Store apps: **X5 Drive** adds a speed and trip page on the centre screen; **X5 Cluster** redraws the driver's instrument cluster using the `cluster-render` tool.
+This repository contains two separate MGU Store apps: **X5 Drive** adds a speed and trip page on the centre screen; **X5 Driver Display** offers original designs for the driver's instrument cluster using `cluster-render`.
 
-> Unofficial community software, not made or approved by BMW. Cluster Themes overlays are not safety equipment. Choose **Off (BMW's own cluster)** to restore the factory display. Configure apps only while parked.
+> Unofficial community software, not made or approved by BMW. Custom cluster overlays are not safety equipment. Choose **BMW's original display** to restore the factory view. Configure apps only while parked.
 
 ## What it does
 
@@ -12,7 +12,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
-- **X5 Cluster:** thirteen instrument-cluster designs, including Minimal, Cruise, Sport, GT3 and M. Minimal and metric units are the defaults; the bottom BMW strip is left clear. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
+- **X5 Driver Display:** ten original instrument-cluster designs. The factory bottom strip stays visible; automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
 
 <p align="center">
   <img src="docs/preview/speed.png" alt="X5 Drive speed screen, desktop preview with DEMO badge" width="100%"><br>
@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner has completed an initial in-car check of X5 Drive **1.0.2**: it opened and drew its pages. The new **X5 Cluster 1.0.0** is derived from an open-source app tested on a 2020 X3 M40i, not on this specific X5 45e. Hybrid battery readout and whether BMW warning lights remain visible above the custom overlay are not verified on this car. Compatibility with the target car is therefore not claimed until the owner tests it.
+The owner has reported that the previous cluster app opened but did not show useful live readings. Ten new dashboard designs and a simplified design selector were added to **X5 Driver Display 1.1.0**, with a live-speed status indicator; this release has not yet been tested on the owner's X5 xDrive45e. Compatibility is not claimed until that in-car check is complete.
 
 ## Install through MGU Store
 
@@ -68,7 +68,7 @@ node tests/test_store_manifest.js
 
 ## Known limits and excluded integrations
 
-- **Waze:** X5 Cluster can leave a map window inside some themes. This needs **Maps on cluster** from `robertnisipeanu/idrive-apps` and `cluster-render`; it must be tested separately on this X5. Apple CarPlay remains the regular Waze option until then.
+- **Waze:** This release does not mirror CarPlay maps onto the driver cluster. Continue using Waze through Apple CarPlay.
 - **360° cameras / dashcam:** the car's camera picture uses BMW's AVB video path; an ordinary MGU app cannot directly record that stream. BMW's own Drive Recorder is the preferred option when equipped: BMW says OS 7 vehicles need Parking Assistant Plus (`SA 5DN`) and Drive Recorder (`SA 6DR`), or a market-dependent ConnectedDrive upgrade. It records the vehicle surroundings and can export clips to USB. Check **Apps → All apps → Drive Recorder** or the ConnectedDrive Store; having a 360° camera does not by itself confirm that the recorder is enabled. Without BMW's recording service and signed provisioning, X5 Drive does not capture camera video. [BMW Drive Recorder requirements](https://bmw-digital.my.site.com/bmwlt/s/article/Apps-OAP-BMW-Drive-Recorder-Operating-principle-fWDTB) · [BMW activation steps](https://faq.bmwusa.com/s/article/How-do-I-activate-BMW-Drive-Recorder-BWpeE?language=en_US).
 - **Exterior lights:** your photo shows **Light Show 0.5.2** from `eroobeeroo/idrive7-apps`. Some patterns depend on the lamps/modules identified by its Lamp check. The author reports about 300 ms per sequential diagnostic command, so lowering step time cannot remove the delay. Enable **Only while parked** and use only lamps that passed Lamp check; that guard checks speed (stopping above 3 km/h), not gear P. Put the car in P yourself before starting a show. [Correct source and guide](https://github.com/eroobeeroo/idrive7-apps/tree/main/apps/light_show).
 - **YouTube/video:** RideTube's maintainer reports a test on one X5 xDrive45e G05 with firmware `P18_23w44.2-1-3`, matching the owner's MGU version. It is a separate experimental app, not part of X5 Drive. Its parked gate checks speed only (a reading older than five seconds is treated as driving), so it does not verify P; its video-while-driving setting must stay off. This compatibility report is not a test on the owner's car. [RideTube and its test notes](https://github.com/JustAnotherPU/ridetube).
@@ -78,7 +78,7 @@ node tests/test_store_manifest.js
 
 ## Safety, privacy and removal
 
-X5 Drive reads speed and optional hybrid charge through a read-only allow-list and does not send driving-control commands. X5 Cluster draws a screen overlay through `cluster-render` and reads car signals; it does not command steering, brakes, driving or lights. BMW warning visibility over a custom theme is not verified on the target car; select Off to return to BMW's display.
+X5 Drive reads speed and optional hybrid charge through a read-only allow-list and does not send driving-control commands. X5 Driver Display draws a screen overlay through `cluster-render` and reads car signals; it does not command steering, brakes, driving or lights. BMW warning visibility over a custom design is not verified on the target car; select **BMW's original display** to return to BMW's cluster.
 
 The MGU stores the current trip and the latest ten completed trips locally under the app's own data directory. To remove the app, use MGU Store's **Remove** action. The trip file is removed with the app's data. An MGU firmware update or a change in the Store's donor SDK may require rebuilding or a new compatibility check.
 
@@ -89,7 +89,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
-- **X5 Cluster 1.0.0** — Add a separate driver's-cluster theme app derived from open-source Cluster Themes. Minimal and metric units are the defaults; drive-mode switching is off and BMW's bottom strip is left clear. Requires `cluster-render` and an in-car X5 45e check before compatibility is confirmed.
+- **X5 Driver Display 1.1.0** — Add ten original driver-cluster designs, a simplified selector page, live-speed availability status, and conservative defaults. Requires `cluster-render` and an in-car X5 45e check before compatibility is confirmed.
 - **1.0.3** — Require two consecutive moving samples before starting a trip, discard unconfirmed starts carried over from older builds, and pause battery polling while the shared MGU Stop all is active. The owner confirmed that 1.0.2 opens on the target car; the 1.0.3 changes still need an in-car update check.
 - **1.0.2** — Hide hybrid charge readings after two minutes without an update and add a freshness check plus a simple in-car checklist.
 - **1.0.1** — Put the battery query behind the read-only diagnostic allow-list, make the renderer optional, and validate the MGU Store catalog in CI.

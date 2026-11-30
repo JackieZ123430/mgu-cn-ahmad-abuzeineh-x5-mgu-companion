@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '20'
+      - name: Generate original X5 cluster designs
+        run: node apps/x5_cluster_themes/design/generate.js
       - name: Check manifest and source catalog
         run: |
           python -m json.tool apps/x5_drive/app.json > /dev/null

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 2,
+  "name": "Pulse",
+  "theme": "x5_pulse",
+  "packWaste": 5,
+  "_about": "Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.",
+  "widgets": [
+    {
+      "id": "background",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 660,
+      "color": "bg"
+    },
+    {
+      "id": "left_card",
+      "type": "box",
+      "class": "content",
+      "z": 1,
+      "x": 470,
+      "y": 138,
+      "w": 240,
+      "h": 438,
+      "fill": "panel",
+      "line": "line",
+      "border": 1.5,
+      "radius": 18
+    },
+    {
+      "id": "right_card",
+      "type": "box",
+      "class": "content",
+      "z": 1,
+      "x": 1210,
+      "y": 138,
+      "w": 240,
+      "h": 438,
+      "fill": "panel",
+      "line": "line",
+      "border": 1.5,
+      "radius": 18
+    },
+    {
+      "id": "left_speed_bar",
+      "type": "meter",
+      "class": "content",
+      "z": 2,
+      "x": 555,
+      "y": 210,
+      "w": 44,
+      "h": 270,
+      "signal": "speed",
+      "min": 0,
+      "max": 240,
+      "segments": 52,
+      "gap": 2,
+      "colors": [
+        "accent",
+        "accent",
+        "hot"
+      ],
+      "at": [
+        0.72,
+        0.9
+      ],
+      "trackColor": "track",
+      "vertical": true
+    },
+    {
+      "id": "right_rpm_bar",
+      "type": "meter",
+      "class": "content",
+      "z": 2,
+      "x": 1320,
+      "y": 210,
+      "w": 44,
+      "h": 270,
+      "signal": "rpm",
+      "min": 0,
+      "max": 7000,
+      "segments": 52,
+      "gap": 2,
+      "colors": [
+        "accent",
+        "accent",
+        "hot"
+      ],
+      "at": [
+        0.72,
+        0.9
+      ],
+      "trackColor": "track",
+      "vertical": true
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "z": 5,
+      "x": 730,
+      "y": 230,
+      "w": 460,
+      "h": 128,
+      "text": "{{speed}}",
+      "font": "n_speed",
+      "color": "fg",
+      "align": "center"
+    },
+    {
+      "id": "speed_unit",
+      "type": "text",
+      "z": 5,
+      "x": 730,
+      "y": 366,
+      "w": 460,
+      "h": 30,
+      "text": "{{u:speedLc}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "z": 5,
+      "x": 870,
+      "y": 405,
+      "w": 180,
+      "h": 74,
+      "text": "{{gearnum}}",
+      "font": "n_gear",
+      "color": "accent",
+      "align": "center"
+    },
+    {
+      "id": "gear_label",
+      "type": "text",
+      "z": 5,
+      "x": 870,
+      "y": 477,
+      "w": 180,
+      "h": 24,
+      "text": "GEAR",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "speed_rail",
+      "type": "text",
+      "z": 5,
+      "x": 500,
+      "y": 515,
+      "w": 180,
+      "h": 25,
+      "text": "SPEED",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "rpm_rail",
+      "type": "text",
+      "z": 5,
+      "x": 1240,
+      "y": 515,
+      "w": 180,
+      "h": 25,
+      "text": "ENGINE",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "mode",
+      "type": "text",
+      "z": 5,
+      "x": 760,
+      "y": 535,
+      "w": 400,
+      "h": 26,
+      "text": "{{mode}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    }
+  ]
+}

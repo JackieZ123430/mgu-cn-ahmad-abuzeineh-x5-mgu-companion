@@ -1,25 +1,26 @@
-# X5 Cluster
+# X5 Driver Display
 
-**X5 Cluster** is a community MGU Store app for the driver's instrument cluster on BMW iDrive 7. It is derived from [bimmer-lab/apps Cluster Themes](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes), with an X5-focused app identity and calm defaults. The original project is MIT-licensed; see `LICENSE` and `NOTICE`.
+An MGU Store app that offers ten original instrument-cluster designs for BMW iDrive 7. The designs focus on a large, readable speed, selector position, and a few optional readouts. **Essence** is the default. The factory bottom strip stays visible, automatic startup is off, and demo values are off. Select **BMW's original display** to remove the overlay.
 
-It offers thirteen cluster designs, including Minimal, Cruise, Sport, GT3 and M. The defaults are Minimal, metric units and a clear BMW bottom strip; automatic changes with drive mode are off. The center screen shows four simple sections for appearance, readouts, map and settings; the drawing appears on the driver's cluster.
+The ten dashboard designs are new for this project. The centre-screen picker and some rendering code are adapted from the MIT-licensed [bimmer-lab/apps Cluster Themes](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes); the `cluster-render` client has its own license. See `LICENSE` and `NOTICE` for attribution. Reusing that open-source foundation does not guarantee BMW compatibility.
 
 ## Requirements
 
-- BMW MGU / iDrive 7 and the community MGU Store.
-- `cluster-render` installed from the `robertnisipeanu/idrive-apps` Store source.
-- This repo added as an MGU Store source. The Store builds the app on the head unit using its own SDK donor.
+- BMW MGU / iDrive 7 and MGU Store.
+- `cluster-render` from `robertnisipeanu/idrive-apps`.
+- Add this repository as an MGU Store source. MGU Store builds the installable package on the head unit using its own SDK.
 
-Install steps and the X5-specific compatibility notes are in [`CLUSTER-SETUP.ar.md`](../../CLUSTER-SETUP.ar.md).
+## Readings and vehicle compatibility
 
-## Compatibility status
+Speed and selector position are read-only vehicle signals. A missing value is shown as `--`; the app no longer fills missing readings with a simulated drive by default. The status line reports whether a live speed signal has arrived. Hybrid battery charge is optional and may show `--` if the vehicle does not expose the required read-only signal.
 
-The upstream Cluster Themes app reports an in-car test on a 2020 X3 M40i. This X5-specific fork has not yet been verified on the owner's 2022 X5 xDrive45e. The high-voltage hybrid battery readout and BMW warning visibility over custom themes remain unverified on that vehicle. Treat displayed values as supplementary, and choose **Off (BMW's own cluster)** to restore the stock cluster view.
+This release has not yet been verified in the owner's 2022 X5 xDrive45e. The fact that the MGU Store installs the app does not verify the drawing or each signal on that specific cluster. BMW warning visibility above a custom overlay also remains unverified. Use the original BMW display if anything looks wrong.
 
 ## Build
 
 ```sh
+node apps/x5_cluster_themes/design/generate.js
 python kit/tools/build.py --preview-only x5_cluster_themes
 ```
 
-The preview build does not include BMW's proprietary SDK and cannot be installed. MGU Store performs the installable build on the unit.
+The local preview build is not installable. MGU Store creates the installable package on the vehicle.

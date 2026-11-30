@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Cluster Themes: redraws the iDrive 7 instrument cluster (the 1920x720 "panel" target) through cluster-render.
+ * X5 Driver Display: draws original, read-only designs on the iDrive 7 instrument cluster through cluster-render.
  *
  * The center screen is the app's own page (shared/page.js, a canvas screen): the themes with their
  * pictures, which drive mode shows which, and the settings. Each choice is saved in the app's data/settings.json
@@ -38,9 +38,14 @@ mgu.run({
         if (!hud) return;
         new Page(ctx, hud, {
             title: ctx.spec.title, what: 'cluster',
-            look: { name: 'Themes', style: 'hero', tags: { gt3: 'race dash', m: 'M8 style', mview: 'M3 / M5 look', vector: 'music panel', sport: 'Live Cockpit', minimal: 'just the speed', track: 'tyres + temps', drag: '0-60 timer', rally: 'rev arc · G-meter', retro80s: '80s digital', cruise: 'calm · trip', dyno: 'safety tiles', ribbon: 'calm · holidays' } },
-            tabs: ['look', 'readouts', 'map', 'settings'],
-            settings: ['units', 'clock', 'timeZone', 'nightDim', 'cameraNotch', 'keepStrip', 'autoStart', 'demo'],
+            look: { name: 'Designs', style: 'hero', tags: {
+                x5_essence: 'Clear · balanced', x5_horizon: 'Wide · calm', x5_pulse: 'Live · compact',
+                x5_split: 'Dual · modern', x5_hybrid: 'EV · battery', x5_digital: 'Large · direct',
+                x5_touring: 'Trip · range', x5_vector: 'Angular · clean', x5_night: 'Amber · dim',
+                x5_precision: 'Fine · focused',
+            } },
+            tabs: ['look', 'settings'],
+            settings: ['units', 'keepStrip', 'autoStart', 'demo'],
             // the drive mode check's candidates this app's app.json listens to (issue #8; shared/hud.js modeDiagLines)
             modeCheck: ['HMI', 'MDrive', 'Engine', 'Sport2'],
         }).start();

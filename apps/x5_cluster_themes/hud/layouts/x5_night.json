@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "name": "Night",
+  "theme": "x5_night",
+  "packWaste": 5,
+  "_about": "Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.",
+  "widgets": [
+    {
+      "id": "background",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 660,
+      "color": "bg"
+    },
+    {
+      "id": "speed_line",
+      "type": "meter",
+      "class": "content",
+      "z": 2,
+      "x": 610,
+      "y": 178,
+      "w": 700,
+      "h": 4,
+      "signal": "speed",
+      "min": 0,
+      "max": 260,
+      "segments": 52,
+      "gap": 2,
+      "colors": [
+        "accent",
+        "accent",
+        "hot"
+      ],
+      "at": [
+        0.72,
+        0.9
+      ],
+      "trackColor": "track",
+      "vertical": false
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "z": 5,
+      "x": 610,
+      "y": 240,
+      "w": 700,
+      "h": 155,
+      "text": "{{speed}}",
+      "font": "n_speed",
+      "color": "fg",
+      "align": "center"
+    },
+    {
+      "id": "speed_unit",
+      "type": "text",
+      "z": 5,
+      "x": 840,
+      "y": 395,
+      "w": 240,
+      "h": 28,
+      "text": "{{u:speedLc}}",
+      "font": "r_label",
+      "color": "accent",
+      "align": "center"
+    },
+    {
+      "id": "left_rule",
+      "type": "fill",
+      "class": "content",
+      "z": 2,
+      "x": 610,
+      "y": 475,
+      "w": 240,
+      "h": 2,
+      "color": "line"
+    },
+    {
+      "id": "right_rule",
+      "type": "fill",
+      "class": "content",
+      "z": 2,
+      "x": 1070,
+      "y": 475,
+      "w": 240,
+      "h": 2,
+      "color": "line"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "z": 5,
+      "x": 860,
+      "y": 462,
+      "w": 160,
+      "h": 68,
+      "text": "{{gearnum}}",
+      "font": "n_gear",
+      "color": "accent",
+      "align": "center"
+    },
+    {
+      "id": "gear_label",
+      "type": "text",
+      "z": 5,
+      "x": 860,
+      "y": 528,
+      "w": 160,
+      "h": 24,
+      "text": "GEAR",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    },
+    {
+      "id": "mode",
+      "type": "text",
+      "z": 5,
+      "x": 700,
+      "y": 568,
+      "w": 520,
+      "h": 27,
+      "text": "{{mode}}",
+      "font": "r_label",
+      "color": "dim",
+      "align": "center"
+    }
+  ]
+}
