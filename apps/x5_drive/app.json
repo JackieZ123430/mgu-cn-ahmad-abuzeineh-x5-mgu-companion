@@ -1,8 +1,8 @@
 {
   "id": "x5_drive",
   "title": "X5 Drive",
-  "description": "A calm speed display and a small private trip log for the BMW X5 xDrive45e (iDrive 7)",
-  "version": "1.0.3",
+  "description": "A customizable speed dashboard and a small private trip log for the BMW X5 xDrive45e (iDrive 7)",
+  "version": "1.0.4",
   "vendor": "X5 Drive contributors",
   "loggingId": "OX51",
   "iconGlyph": "gauge",
@@ -35,11 +35,18 @@
       "key": "speedStyle",
       "label": "Speed display",
       "type": "choice",
-      "default": "radial",
+      "default": "horizon",
       "options": [
         ["radial", "Sport dial"],
         ["needle", "Classic needle"],
-        ["digital", "Large digital"]
+        ["digital", "Large digital"],
+        ["ring", "Circular ring"],
+        ["bar", "Sport bar"],
+        ["segments", "Segmented bar"],
+        ["clean", "Clean arc"],
+        ["horizon", "Horizon scale"],
+        ["vertical", "Vertical scale"],
+        ["minimal", "Minimal digital"]
       ]
     },
     {

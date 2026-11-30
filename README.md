@@ -6,7 +6,7 @@
 
 ## What it does
 
-- Three speed layouts: sport dial, classic needle and large digital.
+- Ten speed layouts in one settings menu: a modern horizon scale (the default), sport dial, classic needle, large digital, circular ring, sport bar, segmented bar, clean arc, vertical scale and minimal digital.
 - Four restrained colour themes, km/h or mph, and a selectable dial scale.
 - A compact trip log: distance, moving time, top speed and up to ten completed drives.
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
@@ -34,7 +34,7 @@ The open-source MGU app kit has an X5 45e battery-read configuration for the sam
 1. In MGU Store, add the upstream source `cauliflowermossgrape/idrive7-apps` and refresh it.
 2. Add this repository as a source: `ahmad-abuzeineh/x5-mgu-companion`, branch `main`, then refresh the source.
 3. Select **X5 Drive** and install it. MGU Store builds the OAP package on the head unit using that unit's own BMW SDK donor; follow any dependency prompts it shows.
-4. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. A trip starts after two consecutive live speed readings of at least 3 km/h; the battery reading starts only while the screen is open.
+4. Open the **X5 Drive** tile. Choose one of the ten speed layouts, the speed unit and appearance while parked. After an update, an earlier saved layout may stay selected; choose **Horizon scale** in Settings to use the new default. A trip starts from one live speed reading of at least 3 km/h; the battery reading starts only while the screen is open.
 
 The red **Stop all** row is a shared MGU kit emergency stop, not an X5 Drive setting. The first press arms it; a second press within five seconds stops the kit apps' work with the car. Press the red resume row once to continue. It does not uninstall apps or erase trip history. X5 Drive honors this stop by pausing battery queries.
 
@@ -57,6 +57,8 @@ With Python 3.12 and Node.js installed:
 python kit/tools/build.py --preview-only x5_drive
 node kit/tools/preview.js dist/x5_drive preview wait=6 render BTN_PAGE render BTN_PAGE render
 node tests/test_trip.js
+node tests/test_format.js
+node tests/test_speed_styles.js
 node tests/test_readonly_diag.js
 node tests/test_battery_view.js
 node tests/test_store_manifest.js
@@ -68,7 +70,7 @@ node tests/test_store_manifest.js
 
 - **Waze:** continue using it through Apple CarPlay. X5 Drive does not mirror a phone map into the MGU or alter the instrument cluster/HUD. A separate community app, [Waze HUD](https://github.com/JustAnotherPU/waze-hud), reports a test on one X5 G05 with the same MGU firmware and can show CarPlay map/navigation on the cluster and HUD. It requires a 12.3-inch cluster coded `KI_KOMBI_VARIANT 7`, compatible CarPlay builds, another renderer component and an MGU restart. The author says the route features have not been validated on a drive and the arrow read from the screen can be wrong or late. This is separate from X5 Drive and is not installed or enabled by it.
 - **360° cameras / dashcam:** the car's camera picture uses BMW's AVB video path; an ordinary MGU app cannot directly record that stream. BMW's own Drive Recorder is the preferred option when equipped: BMW says OS 7 vehicles need Parking Assistant Plus (`SA 5DN`) and Drive Recorder (`SA 6DR`), or a market-dependent ConnectedDrive upgrade. It records the vehicle surroundings and can export clips to USB. Check **Apps → All apps → Drive Recorder** or the ConnectedDrive Store; having a 360° camera does not by itself confirm that the recorder is enabled. Without BMW's recording service and signed provisioning, X5 Drive does not capture camera video. [BMW Drive Recorder requirements](https://bmw-digital.my.site.com/bmwlt/s/article/Apps-OAP-BMW-Drive-Recorder-Operating-principle-fWDTB) · [BMW activation steps](https://faq.bmwusa.com/s/article/How-do-I-activate-BMW-Drive-Recorder-BWpeE?language=en_US).
-- **Exterior lights:** you confirmed that you use the community **Light Show** app. Its guide says each MGU diagnostic light command takes about 100–500 ms and runs sequentially, so selecting many lamps makes the pattern lag; lowering its **Step time** cannot bypass that transport delay. For a simple show, test and select only a few lamps marked **Visible, quiet**, then try **Chase**. Keep its P/zero-speed checks enabled and leave the advanced “headlamp modules ignore bus messages” option off. If it says “transport busy,” close other apps that are querying diagnostics. On an X5, several G05 light functions are based on BMW data and have not all been tested on this exact car. Use it only in P on private ground, with nobody in front of the vehicle; do not look into the lights. [Light Show guide and limits](https://github.com/NamelsMissing/mgu-apps/blob/main/apps/light_show/README.md).
+- **Exterior lights:** you confirmed that you use the community **Light Show** app. Its guide says each MGU diagnostic light command takes about 100–500 ms and runs sequentially, so selecting many lamps makes the pattern lag; lowering its **Step time** cannot bypass that transport delay. For a simple show, test and select only a few lamps marked **Lit, quiet**, then try **Chase**. Keep the P/zero-speed checks in place and leave the advanced “headlamp modules ignore bus messages” option off. If it says “transport busy,” close other apps that are querying diagnostics. On an X5, several G05 light functions come from BMW data and have not all been tested on this exact car. Use it only in P on private ground, with nobody in front of the vehicle; do not look into the lights. [Light Show guide and limits](https://github.com/NamelsMissing/mgu-apps/blob/main/apps/light_show/README.md).
 - **YouTube/video:** RideTube's maintainer reports a test on one X5 xDrive45e G05 with firmware `P18_23w44.2-1-3`, matching the owner's MGU version. It is a separate experimental app, not part of X5 Drive. Its parked gate checks speed only (a reading older than five seconds is treated as driving), so it does not verify P; its video-while-driving setting must stay off. This compatibility report is not a test on the owner's car. [RideTube and its test notes](https://github.com/JustAnotherPU/ridetube).
 - **Stricter parked-video option:** [MGU Media Client](https://github.com/leschi/mgu-media-client) hides the picture unless speed is below 1 km/h and the selector is in P; missing or stale vehicle data counts as not parked. It plays from a Jellyfin server. Its optional YouTube AirPlay route is documented as not yet tried in a car, and this project has not been checked on the owner's X5. It is a candidate to evaluate if a P-only video gate matters more than direct YouTube playback.
 - **Cabin lights:** interior light control is a separate, model-dependent integration and is not included.
@@ -86,7 +88,8 @@ The MGU Store catalog and the app manifest are `mgu-repo.json` and `apps/x5_driv
 
 ## Version history
 
-- **1.0.3** — Require two consecutive moving samples before starting a trip, discard unconfirmed starts carried over from older builds, and pause battery polling while the shared MGU Stop all is active. The owner has since confirmed that 1.0.2 opens on the target car; this release still needs an in-car update check.
+- **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
+- **1.0.3** — Require two consecutive moving samples before starting a trip, discard unconfirmed starts carried over from older builds, and pause battery polling while the shared MGU Stop all is active. The owner confirmed that 1.0.2 opens on the target car; the 1.0.3 changes still need an in-car update check.
 - **1.0.2** — Hide hybrid charge readings after two minutes without an update and add a freshness check plus a simple in-car checklist.
 - **1.0.1** — Put the battery query behind the read-only diagnostic allow-list, make the renderer optional, and validate the MGU Store catalog in CI.
 - **1.0.0** — Initial ID7 source package: three speed layouts, four themes, local trip summaries and optional low-rate read-only hybrid charge display.

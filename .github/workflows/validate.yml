@@ -22,6 +22,10 @@ jobs:
           python -m py_compile kit/tools/build.py kit/tools/localize.py kit/tools/pack_data.py
       - name: Check trip accounting
         run: node tests/test_trip.js
+      - name: Check short trip formatting
+        run: node tests/test_format.js
+      - name: Check speed display choices
+        run: node tests/test_speed_styles.js
       - name: Check read-only diagnostic guard
         run: node tests/test_readonly_diag.js
       - name: Check battery freshness display

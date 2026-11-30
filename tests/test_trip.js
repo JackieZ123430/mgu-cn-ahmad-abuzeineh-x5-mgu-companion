@@ -15,6 +15,7 @@ try {
     const journey = new Journey(root, log, clock);
     journey.setSoc(80, now - 1000);
     journey.sample(36, now, false);
+    assert.strictEqual(journey.snapshot(now).current.maxSpeedKmh, 36, 'one confirmed speed sample starts a trip');
     for (let i = 1; i <= 10; i++) journey.sample(36, now + i * 1000, false);
 
     let view = journey.snapshot(now + 10000);
@@ -23,16 +24,12 @@ try {
     assert(Math.abs(view.current.movingSec - 10) < 0.001, 'moving time integrates valid samples');
     assert.strictEqual(view.current.socStart, 80, 'the trip keeps its starting battery state');
 
-    const noise = new Journey(null, log, clock);
-    noise.sample(4, now, false);
-    noise.sample(0, now + 1000, false);
-    assert.strictEqual(noise.snapshot(now + 1000).current, null, 'one brief low-speed spike does not start a trip');
-    noise.sample(4, now + 2000, false);
-    noise.sample(5, now + 3000, false);
-    view = noise.snapshot(now + 3000);
-    assert(view.current, 'two consecutive moving samples confirm a trip');
-    assert.strictEqual(view.current.maxSpeedKmh, 5, 'top speed is set after movement is confirmed');
-    assert(view.current.distanceKm > 0 && view.current.movingSec > 0, 'confirmed trips have real movement');
+    const short = new Journey(null, log, clock);
+    short.sample(4, now, false);
+    assert.strictEqual(short.snapshot(now).current.maxSpeedKmh, 4, 'a deliberate 4 km/h test is retained');
+    short.sample(4, now + 1000, false);
+    view = short.snapshot(now + 1000);
+    assert(view.current.distanceKm > 0 && view.current.movingSec === 1, 'short low-speed movement is measured');
 
     journey.setSoc(75, now + 11000);
     view = journey.snapshot(now + 11000);
@@ -54,16 +51,6 @@ try {
     const restored = new Journey(root, log, clock).snapshot(now);
     assert.strictEqual(restored.recent.length, 1, 'trip history survives an app restart');
     assert(Math.abs(restored.recent[0].distanceKm - 0.1) < 0.00001, 'the saved distance remains intact');
-
-    const legacy = path.join(root, 'legacy');
-    fs.mkdirSync(legacy);
-    fs.writeFileSync(path.join(legacy, 'journey.json'), JSON.stringify({
-        schema: 1,
-        current: { startedAt: now, lastMoveAt: now, distanceKm: 0, movingSec: 0, maxSpeedKmh: 4 },
-        recent: [], soc: null, socAt: 0
-    }));
-    assert.strictEqual(new Journey(legacy, log, clock).snapshot(now).current, null,
-        'unconfirmed zero-distance trips from earlier versions are discarded');
 
     const invalid = new Journey(null, log, clock);
     invalid.sample(401, now, false);
