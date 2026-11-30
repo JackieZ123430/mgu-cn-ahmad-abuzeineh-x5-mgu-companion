@@ -651,6 +651,18 @@ class Page {
             while (t.length > 8 && cv.textWidth(t, 15, { literal: true }) > colW) t = t.slice(0, -1);
             cv.text(t, CX + colW + 24, dy + 20 * i, 15, C.label, { literal: true });
         });
+        // Keep a way to share the car-side renderer log on apps with a custom canvas settings page.
+        // This app has no BTN_SETTINGS HMI control, so its generic QR-log row is otherwise unreachable.
+        if (this.cfg.what === 'cluster' && typeof this.ctx.qrLog === 'function') {
+            const x = CX, y = 84 + per * pitch + 10, dh = 58;
+            if (y + dh <= bottom - 24) {
+                glass(cv, x, y, colW, dh, false);
+                cv.text('Diagnostic log', x + 18, y + 25, 18, C.text, { font: 'bold', literal: true });
+                cv.text('QR · photograph every page', x + 18, y + 46, 14, C.dim, { literal: true });
+                chevron(cv, x + colW - 22, y + dh / 2, C.dim);
+                cv.target(x, y, colW, dh, () => this.ctx.qrLog(), 'diagnostic:qr-log', 14);
+            }
+        }
     }
 
     /* ---------- rows ---------- */

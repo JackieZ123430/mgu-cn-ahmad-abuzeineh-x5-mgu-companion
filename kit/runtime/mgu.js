@@ -805,6 +805,8 @@ async function runInner(impl) {
         settingsRow(row) { if (row && row.label) settingsRows.push(row); },
         /** Show a sheet (sheet.js) over the page; false where it can't be (software path, other renderers). */
         sheet(sh) { return display.openSheet(sh); },
+        /** Show this app's recent log as QR pages for a phone photo (VINs are redacted by qrlog.js). */
+        qrLog() { return display.openSheet(qrLogSheet({ file: LOG_FILE, app: SPEC.id, version: SPEC.version })); },
         /** hideButton(id): leave bar button id out where the kit runs the screen (its job is on the page there). */
         hideButton(id) { display.hideButton(id); },
         /**
