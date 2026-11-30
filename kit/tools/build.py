@@ -663,6 +663,14 @@ def build(app_id, language='en', preview_only=False):
             # a committed pack (e.g. dtc_scanner/dtc_db.pack); a local folder of the same name replaces it
             shutil.copy(os.path.join(adir, f), os.path.join(src, 'javascript', f))
             print('  %s (committed)' % f)
+    # Optional app.json "shared" files let apps use a common set of JavaScript modules
+    # without copying them into every app folder (for example, the cluster-render client).
+    for name in spec.get('shared', []):
+        shared_path = os.path.join(ROOT, 'shared', name)
+        if not name.endswith('.js') or os.path.basename(name) != name or not os.path.isfile(shared_path):
+            raise SystemExit('%s: app.json "shared" lists %r, which is not a .js file in shared/' % (app_id, name))
+        if not os.path.exists(os.path.join(adir, name)):
+            shutil.copy(shared_path, os.path.join(src, 'javascript', name))
     # kit runtime
     if app_id == 'dtc_scanner' and language in ('zh-CN', 'ru'):
         module = 'build_diagnostic_zh' if language == 'zh-CN' else 'build_diagnostic_ru'

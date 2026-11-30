@@ -10,6 +10,7 @@
       "sdk": "oap-sdk",
       "output": "dist/{id}@{version}.tgz",
       "shared": [
+        "shared",
         "kit/runtime",
         "kit/platform",
         "kit/localization",
