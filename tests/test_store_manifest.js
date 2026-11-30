@@ -34,7 +34,7 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.3.0', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.3.1', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_vantage', 'cluster app starts with its dual-arc hybrid design');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
@@ -78,6 +78,8 @@ const vantage = readJson('apps/x5_cluster_themes/hud/layouts/x5_vantage.json');
 assert(vantage.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'rpm'), 'Vantage Hybrid has a live engine RPM arc');
 assert(vantage.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'speed'), 'Vantage Hybrid has a live speed arc');
 assert(vantage.widgets.some((widget) => widget.type === 'atext' && widget.text === '{{speed}}'), 'Vantage Hybrid uses atlas text for its live speed readout');
+const themes = require('../shared/hud_themes').THEMES;
+assert(themes.x5_apex.arcTrack[0] >= 80 && themes.x5_apex.arcTrack[3] === 255, 'X5 gauge tracks stay visible while the car is stationary');
 clusterApp.shared.forEach((name) => assert(fs.existsSync(path.join(root, 'shared', name)), 'cluster shared module exists: ' + name));
 assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/NOTICE')), 'cluster app keeps upstream third-party notices');
 assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/LICENSE')), 'cluster app keeps the upstream MIT license');

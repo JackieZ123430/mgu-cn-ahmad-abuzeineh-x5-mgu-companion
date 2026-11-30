@@ -247,7 +247,7 @@ Object.keys(X5_ACCENTS).forEach((id) => {
     const dim = [148, 160, 176, 255];
     THEMES[id] = {
         name: id.replace(/^x5_/, '').replace(/(^|_)([a-z])/g, (m, s, c) => (s ? ' ' : '') + c.toUpperCase()),
-        fg: [244, 247, 251, 255], dim, track: [43, 51, 61, 255], arc: accent,
+        fg: [244, 247, 251, 255], dim, track: [43, 51, 61, 255], arcTrack: [86, 100, 116, 255], arc: accent,
         glow: 0, stripe: false,
         bar: { low: a, mid: a, high: [255, 58, 62], midAt: 'shift' },
         rev: { from: a, to: a },

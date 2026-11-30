@@ -2418,7 +2418,9 @@ class HudApp {
             c.uniform(ref, 'u_peak', [-1]);
             c.uniform(ref, 'u_peakC', rgb(color(t, w.peakColor || 'fg')));
             c.uniform(ref, 'u_color', rgb(color(t, w.color || 'arc')));
-            c.uniform(ref, 'u_track', rgba(t.track));
+            // X5's black background made the generic dark track almost disappear at zero speed / RPM.
+            // Keep other palettes unchanged, while giving the new X5 designs a readable resting scale.
+            c.uniform(ref, 'u_track', rgba(color(t, w.trackColor || (t.arcTrack ? 'arcTrack' : 'track'))));
             c.uniform(ref, 'u_width', [w.width || 7]);
             c.uniform(ref, 'u_start', [(w.start === undefined ? 225 : w.start) * Math.PI / 180]);
             c.uniform(ref, 'u_sweep', [(w.sweep === undefined ? 270 : w.sweep) * Math.PI / 180]);

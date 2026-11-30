@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner has reported that the previous cluster app opened but did not show useful live readings. **X5 Driver Display 1.3.0** adds a fourth original hybrid-sport composition, **Vantage Hybrid**, with opposed live RPM and speed arcs, central gear and speed, and side battery/range readouts. It uses atlas-rendered text through the MGU graphics path. This is a rendering-path improvement, not proof that live values work on the owner's X5 xDrive45e; the release still needs an in-car check.
+The owner reported that custom cluster scales were too faint while the vehicle was stationary. **X5 Driver Display 1.3.1** raises the contrast of the resting arcs on the new X5 designs; the active portion still follows read-only vehicle speed/RPM signals. The car photos show live text and values, but this contrast change still needs an in-car check on the owner's X5 xDrive45e.
 
 ## Install through MGU Store
 
@@ -89,6 +89,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
+- **X5 Driver Display 1.3.1** — Increase the visibility of the stationary arc scales on the original X5 designs. The target X5 still needs an in-car verification.
 - **X5 Driver Display 1.3.0** — Add Vantage Hybrid, a dual-arc sport layout with hybrid battery, range, speed and engine RPM, using the renderer's atlas-text effect path. Fourteen original designs total. The target X5 still needs an in-car verification.
 - **X5 Driver Display 1.2.0** — Add three original hybrid-ring, sport-arc and geometric cluster designs, for thirteen total; make Halo Hybrid the default. Live readings and on-car compatibility still require verification on the target X5.
 - **X5 Driver Display 1.1.0** — Add ten original driver-cluster designs, a simplified selector page, live-speed availability status, and conservative defaults. Requires `cluster-render` and an in-car X5 45e check before compatibility is confirmed.
