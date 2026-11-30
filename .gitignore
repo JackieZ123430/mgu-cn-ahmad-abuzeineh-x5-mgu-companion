@@ -1,0 +1,7 @@
+dist/
+oap-sdk/
+preview/
+preview-data/
+__pycache__/
+*.py[cod]
+*.tmp

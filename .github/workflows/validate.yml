@@ -1,0 +1,33 @@
+name: Validate MGU app
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check manifest and source catalog
+        run: |
+          python -m json.tool apps/x5_drive/app.json > /dev/null
+          python -m json.tool mgu-repo.json > /dev/null
+          python -m py_compile kit/tools/build.py kit/tools/localize.py kit/tools/pack_data.py
+      - name: Check trip accounting
+        run: node tests/test_trip.js
+      - name: Build the offline MGU preview
+        run: python kit/tools/build.py --preview-only x5_drive
+      - name: Render the preview on the desktop stub
+        run: node kit/tools/preview.js dist/x5_drive preview BTN_PAGE render BTN_PAGE render
+      - name: Save preview frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: x5-drive-desktop-preview
+          path: preview/*.png
