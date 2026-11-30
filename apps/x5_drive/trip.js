@@ -5,6 +5,7 @@ const path = require('path');
 
 const IDLE_MS = 10 * 60 * 1000;
 const MAX_SAMPLE_GAP_MS = 2500;
+const START_SPEED_KMH = 3;
 const MAX_RECENT = 10;
 
 function number(value) {
@@ -19,9 +20,18 @@ class Journey {
         this.data = { schema: 1, current: null, recent: [], soc: null, socAt: 0 };
         this.lastSampleAt = 0;
         this.lastSpeedKmh = null;
+        this.pendingMove = null;
         this.lastSaveAt = 0;
         this._load();
-        const current = this.data.current;
+        let current = this.data.current;
+        // Older builds started a trip from one speed event. Drop an unconfirmed start left by
+        // those builds; it can show a small top speed with no real distance or moving time.
+        if (current && (!(number(current.distanceKm) && current.distanceKm > 0) ||
+            !(number(current.movingSec) && current.movingSec > 0))) {
+            this.data.current = null;
+            current = null;
+            this._save(true);
+        }
         if (current && this.now() - current.lastMoveAt >= IDLE_MS) this._finish(this.now());
     }
 
@@ -66,6 +76,7 @@ class Journey {
         };
         this.lastSampleAt = 0;
         this.lastSpeedKmh = null;
+        this.pendingMove = null;
         this._save(true);
     }
 
@@ -87,6 +98,7 @@ class Journey {
         this.data.current = null;
         this.lastSampleAt = 0;
         this.lastSpeedKmh = null;
+        this.pendingMove = null;
         this._save(true);
     }
 
@@ -94,13 +106,21 @@ class Journey {
         if (demo || !number(speedKmh) || speedKmh < 0 || speedKmh > 400) return;
         const now = number(at) ? at : this.now();
         this.tick(now);
-        if (!this.data.current && speedKmh >= 3) this._start(now, speedKmh);
-        const current = this.data.current;
-        if (!current) {
-            this.lastSampleAt = 0;
-            this.lastSpeedKmh = null;
-            return;
+        if (!this.data.current) {
+            if (speedKmh < START_SPEED_KMH) {
+                this.pendingMove = null;
+                return;
+            }
+            const pending = this.pendingMove;
+            if (!pending || now <= pending.at || now - pending.at > MAX_SAMPLE_GAP_MS) {
+                this.pendingMove = { at: now, speedKmh: speedKmh };
+                return;
+            }
+            this._start(pending.at, pending.speedKmh);
+            this.lastSampleAt = pending.at;
+            this.lastSpeedKmh = pending.speedKmh;
         }
+        const current = this.data.current;
 
         if (this.lastSampleAt && this.lastSpeedKmh !== null) {
             const dtMs = now - this.lastSampleAt;

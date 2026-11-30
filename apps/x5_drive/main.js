@@ -25,6 +25,7 @@ function batteryCandidates(spec) {
 function background(bg) {
     const journey = new Journey(bg.dataDir, bg.log);
     let visible = false;
+    let stopAll = false;
     let busy = false;
     let reader = null;
     let diagInit = null;
@@ -54,11 +55,11 @@ function background(bg) {
     }
 
     async function readBattery() {
-        if (!visible || busy || !candidates.length) return;
+        if (!visible || stopAll || busy || !candidates.length) return;
         busy = true;
         try {
             await ensureReader();
-            if (!visible) return;
+            if (!visible || stopAll) return;
             if (!diag.available) {
                 if (!availabilityTimer) {
                     availabilityTimer = setTimeout(function () {
@@ -69,32 +70,50 @@ function background(bg) {
                 return;
             }
             const soc = await reader.value('soc', candidates);
-            if (isNum(soc)) journey.setSoc(soc, Date.now());
+            if (isNum(soc) && !stopAll) journey.setSoc(soc, Date.now());
         } catch (error) {
             bg.log.warn('read-only battery status: ' + (error && error.message || error));
         } finally { busy = false; }
     }
 
+    function stopPolling() {
+        if (pollTimer) {
+            clearInterval(pollTimer);
+            pollTimer = null;
+        }
+        if (availabilityTimer) {
+            clearTimeout(availabilityTimer);
+            availabilityTimer = null;
+        }
+    }
+
+    function startPolling() {
+        if (!visible || stopAll || pollTimer) return;
+        pollTimer = setInterval(readBattery, BATTERY_POLL_MS);
+        if (pollTimer.unref) pollTimer.unref();
+    }
+
     function setVisible(on) {
         visible = !!on;
-        if (visible) {
-            if (!pollTimer) {
-                pollTimer = setInterval(readBattery, BATTERY_POLL_MS);
-                if (pollTimer.unref) pollTimer.unref();
-            }
+        if (visible && !stopAll) {
+            startPolling();
             readBattery();
         } else {
-            if (pollTimer) {
-                clearInterval(pollTimer);
-                pollTimer = null;
-            }
-            if (availabilityTimer) {
-                clearTimeout(availabilityTimer);
-                availabilityTimer = null;
-            }
+            stopPolling();
             diag.cancel();
         }
     }
+
+    if (typeof bg.onPanic === 'function') bg.onPanic(function (on) {
+        stopAll = !!on;
+        if (stopAll) {
+            stopPolling();
+            diag.cancel();
+        } else if (visible) {
+            startPolling();
+            readBattery();
+        }
+    });
 
     return {
         journey: journey,
@@ -180,7 +199,7 @@ function renderDrive(cv, t, speed, mph, maxSpeed, style, snapshot) {
     card(cv, t, 1174, 104, colW, 164, 'Moving time', formatDuration(trip.movingSec), '', t.text);
     card(cv, t, 790, 286, colW, 164, 'Top speed', speedText(trip.maxSpeedKmh, mph), mph ? 'mph' : 'km/h', t.text);
     card(cv, t, 1174, 286, colW, 164, 'Battery', isNum(battery.soc) ? battery.soc.toFixed(0) : '--', '%', t.accent2);
-    cv.text(snapshot.current ? 'Trip data is stored on this head unit.' : 'Trip tracking starts above 3 km/h.', 790, 478, 17, t.dim);
+    cv.text(snapshot.current ? 'Trip data is stored on this head unit.' : 'Trip starts after movement is confirmed.', 790, 478, 17, t.dim);
 }
 
 function renderJourney(cv, t, mph, snapshot) {

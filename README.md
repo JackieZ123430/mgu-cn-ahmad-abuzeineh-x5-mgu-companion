@@ -27,18 +27,20 @@
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The open-source MGU app kit has an X5 45e battery-read configuration for the same MGU firmware family. The dashboard uses the same read-only vehicle speed signal. **This project has not yet been installed or exercised on the owner's physical vehicle.** Desktop build and preview checks cannot verify the car's live SOME/IP/UDS responses, MGU Store build, screen scaling or autostart behavior. Keep the stock speedometer visible until an on-car check is complete.
+The open-source MGU app kit has an X5 45e battery-read configuration for the same MGU firmware family. The dashboard uses the same read-only vehicle speed signal. The owner has completed an initial in-car check on the target X5: supplied photos show X5 Drive **1.0.2** open with no DEMO badge, the speed screen at **0 km/h** with **62%** battery, plus the Journey and Settings screens. This verifies launch and rendering on this head unit. It does not yet verify the exact battery value against BMW's own display, speed accuracy while moving, saved trips after the ten-minute parked timeout, or autostart after an MGU restart. Keep the stock speedometer visible during further checks.
 
 ## Install through MGU Store
 
 1. In MGU Store, add the upstream source `cauliflowermossgrape/idrive7-apps` and refresh it.
 2. Add this repository as a source: `ahmad-abuzeineh/x5-mgu-companion`, branch `main`, then refresh the source.
 3. Select **X5 Drive** and install it. MGU Store builds the OAP package on the head unit using that unit's own BMW SDK donor; follow any dependency prompts it shows.
-4. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. Trip tracking starts with the app platform; the battery reading starts only while the screen is open.
+4. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. A trip starts after two consecutive live speed readings of at least 3 km/h; the battery reading starts only while the screen is open.
+
+The red **Stop all** row is a shared MGU kit emergency stop, not an X5 Drive setting. The first press arms it; a second press within five seconds stops the kit apps' work with the car. Press the red resume row once to continue. It does not uninstall apps or erase trip history. X5 Drive honors this stop by pausing battery queries.
 
 ### First check in the car
 
-- While parked, open the app and confirm the three pages appear without a `DEMO` badge.
+- While parked, open the app and confirm the three pages appear without a `DEMO` badge. Compare the speed and battery figures with the factory displays.
 - On Hybrid, `--` or “Waiting for battery data” means no live reading arrived; the app does not guess a value.
 - Keep the factory instrument cluster visible. After a normal drive without touching the screen, review the trip summary once parked.
 - If the app does not open, share the MGU Store error text or a screen photo; do not send your VIN or SDK files.
@@ -64,14 +66,13 @@ node tests/test_store_manifest.js
 
 ## Known limits and excluded integrations
 
-- **Waze:** continue using it through Apple CarPlay. X5 Drive does not mirror a phone map into the MGU or alter the instrument cluster/HUD.
-- **360° cameras / dashcam:** the MGU app cannot tap the car's AVB camera stream. BMW's Drive Recorder service also needs its own coding and signed BMW provisioning. Having surround-view cameras or a jailbroken MGU alone does not confirm that service is enabled, so camera recording is not advertised or bundled.
-- **Exterior lights:** you confirmed that you use the community **Light Show** app. It checks for both P and zero speed before each command. Its author notes that lights run one at a time over MGU diagnostics, often taking about 100–500 ms per step; a show with many selected lights therefore looks slower. Try a small set of lights and a simple effect such as Chase, keep P/zero-speed checks enabled, and close other apps that are polling diagnostics if the app reports “transport busy.” On an X5, test only lights the app marks as visible and quiet; several G05 functions are based on BMW data rather than a full test on this car. Use it on private ground, with nobody in front of the vehicle. [Light Show guide and limits](https://github.com/NamelsMissing/mgu-apps/blob/main/apps/light_show/README.md).
+- **Waze:** continue using it through Apple CarPlay. X5 Drive does not mirror a phone map into the MGU or alter the instrument cluster/HUD. A separate community app, [Waze HUD](https://github.com/JustAnotherPU/waze-hud), reports a test on one X5 G05 with the same MGU firmware and can show CarPlay map/navigation on the cluster and HUD. It requires a 12.3-inch cluster coded `KI_KOMBI_VARIANT 7`, compatible CarPlay builds, another renderer component and an MGU restart. The author says the route features have not been validated on a drive and the arrow read from the screen can be wrong or late. This is separate from X5 Drive and is not installed or enabled by it.
+- **360° cameras / dashcam:** the car's camera picture uses BMW's AVB video path; an ordinary MGU app cannot directly record that stream. BMW's own Drive Recorder is the preferred option when equipped: BMW says OS 7 vehicles need Parking Assistant Plus (`SA 5DN`) and Drive Recorder (`SA 6DR`), or a market-dependent ConnectedDrive upgrade. It records the vehicle surroundings and can export clips to USB. Check **Apps → All apps → Drive Recorder** or the ConnectedDrive Store; having a 360° camera does not by itself confirm that the recorder is enabled. Without BMW's recording service and signed provisioning, X5 Drive does not capture camera video. [BMW Drive Recorder requirements](https://bmw-digital.my.site.com/bmwlt/s/article/Apps-OAP-BMW-Drive-Recorder-Operating-principle-fWDTB) · [BMW activation steps](https://faq.bmwusa.com/s/article/How-do-I-activate-BMW-Drive-Recorder-BWpeE?language=en_US).
+- **Exterior lights:** you confirmed that you use the community **Light Show** app. Its guide says each MGU diagnostic light command takes about 100–500 ms and runs sequentially, so selecting many lamps makes the pattern lag; lowering its **Step time** cannot bypass that transport delay. For a simple show, test and select only a few lamps marked **Visible, quiet**, then try **Chase**. Keep its P/zero-speed checks enabled and leave the advanced “headlamp modules ignore bus messages” option off. If it says “transport busy,” close other apps that are querying diagnostics. On an X5, several G05 light functions are based on BMW data and have not all been tested on this exact car. Use it only in P on private ground, with nobody in front of the vehicle; do not look into the lights. [Light Show guide and limits](https://github.com/NamelsMissing/mgu-apps/blob/main/apps/light_show/README.md).
 - **YouTube/video:** RideTube's maintainer reports a test on one X5 xDrive45e G05 with firmware `P18_23w44.2-1-3`, matching the owner's MGU version. It is a separate experimental app, not part of X5 Drive. Its parked gate checks speed only (a reading older than five seconds is treated as driving), so it does not verify P; its video-while-driving setting must stay off. This compatibility report is not a test on the owner's car. [RideTube and its test notes](https://github.com/JustAnotherPU/ridetube).
 - **Stricter parked-video option:** [MGU Media Client](https://github.com/leschi/mgu-media-client) hides the picture unless speed is below 1 km/h and the selector is in P; missing or stale vehicle data counts as not parked. It plays from a Jellyfin server. Its optional YouTube AirPlay route is documented as not yet tried in a car, and this project has not been checked on the owner's X5. It is a candidate to evaluate if a P-only video gate matters more than direct YouTube playback.
 - **Cabin lights:** interior light control is a separate, model-dependent integration and is not included.
-- **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
-- **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
+- **HUD:** X5 Drive does not modify HUD or cluster coding. The Waze HUD project is the separate community option described above; its cluster-coding and CarPlay-build requirements must be checked on this car before considering it.
 
 ## Safety, privacy and removal
 
@@ -85,6 +86,7 @@ The MGU Store catalog and the app manifest are `mgu-repo.json` and `apps/x5_driv
 
 ## Version history
 
+- **1.0.3** — Require two consecutive moving samples before starting a trip, discard unconfirmed starts carried over from older builds, and pause battery polling while the shared MGU Stop all is active. The owner has since confirmed that 1.0.2 opens on the target car; this release still needs an in-car update check.
 - **1.0.2** — Hide hybrid charge readings after two minutes without an update and add a freshness check plus a simple in-car checklist.
 - **1.0.1** — Put the battery query behind the read-only diagnostic allow-list, make the renderer optional, and validate the MGU Store catalog in CI.
 - **1.0.0** — Initial ID7 source package: three speed layouts, four themes, local trip summaries and optional low-rate read-only hybrid charge display.
