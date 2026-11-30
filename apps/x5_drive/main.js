@@ -6,6 +6,7 @@ const Car = require('./kit/car');
 const { ReadOnlyDiag } = require('./kit/readonly-diag');
 const { DidReader } = require('./kit/dids');
 const { Journey } = require('./trip');
+const { batteryView } = require('./battery-view');
 
 const WIDTH = 1600;
 const HEIGHT = 520;
@@ -173,11 +174,12 @@ function renderDrive(cv, t, speed, mph, maxSpeed, style, snapshot) {
     G.panel(cv, t, 760, 56, 812, 438, 'Drive at a glance');
     speedDial(cv, t, speed, mph, maxSpeed, style);
     const trip = tripStats(snapshot);
+    const battery = batteryView(snapshot);
     const colW = 365;
     card(cv, t, 790, 104, colW, 164, 'This drive', formatDistance(trip.distanceKm, mph), mph ? 'mi' : 'km', t.accent2);
     card(cv, t, 1174, 104, colW, 164, 'Moving time', formatDuration(trip.movingSec), '', t.text);
     card(cv, t, 790, 286, colW, 164, 'Top speed', speedText(trip.maxSpeedKmh, mph), mph ? 'mph' : 'km/h', t.text);
-    card(cv, t, 1174, 286, colW, 164, 'Battery', isNum(snapshot.soc) ? snapshot.soc.toFixed(0) : '--', '%', t.accent2);
+    card(cv, t, 1174, 286, colW, 164, 'Battery', isNum(battery.soc) ? battery.soc.toFixed(0) : '--', '%', t.accent2);
     cv.text(snapshot.current ? 'Trip data is stored on this head unit.' : 'Trip tracking starts above 3 km/h.', 790, 478, 17, t.dim);
 }
 
@@ -209,13 +211,12 @@ function renderJourney(cv, t, mph, snapshot) {
 function renderHybrid(cv, t, mph, snapshot) {
     G.panel(cv, t, 28, 56, 708, 438, 'Hybrid battery');
     G.panel(cv, t, 760, 56, 812, 438, 'This drive');
+    const battery = batteryView(snapshot);
     G.ring(cv, t, 382, 276, 168, {
-        value: snapshot.soc, min: 0, max: 100, unit: '%', decimals: 0,
+        value: battery.soc, min: 0, max: 100, unit: '%', decimals: 0,
         color: 'accent2', thick: 18, size: 86
     });
-    const age = snapshot.socAgeSec;
-    const status = age === null ? 'Waiting for battery data' : age < 120 ? 'Battery data live' : 'Battery data is stale';
-    cv.text(status.toUpperCase(), 382, 480, 17, age !== null && age < 120 ? t.ok : t.dim, { align: 'center', font: 'bold', spacing: 1.1 });
+    cv.text(battery.status.toUpperCase(), 382, 480, 17, battery.soc !== null ? t.ok : t.dim, { align: 'center', font: 'bold', spacing: 1.1 });
     const trip = tripStats(snapshot);
     let delta = '--';
     if (isNum(trip.socStart) && isNum(trip.socEnd)) {
@@ -224,7 +225,7 @@ function renderHybrid(cv, t, mph, snapshot) {
     }
     card(cv, t, 790, 112, 350, 164, 'Start of drive', isNum(trip.socStart) ? trip.socStart.toFixed(1) : '--', '%', t.text);
     card(cv, t, 1164, 112, 350, 164, 'Net change', delta, '', t.accent2);
-    card(cv, t, 790, 294, 350, 164, 'Read interval', snapshot.socAgeSec === null ? '--' : snapshot.socAgeSec + ' s ago', '', t.text);
+    card(cv, t, 790, 294, 350, 164, 'Data age', battery.ageSec === null ? '--' : battery.ageSec + ' s', '', t.text);
     card(cv, t, 1164, 294, 350, 164, 'Drive distance', formatDistance(trip.distanceKm, mph), mph ? 'mi' : 'km', t.text);
     cv.text('Read-only battery query, only while this screen is open.', 790, 480, 17, t.dim);
 }

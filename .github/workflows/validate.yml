@@ -24,6 +24,8 @@ jobs:
         run: node tests/test_trip.js
       - name: Check read-only diagnostic guard
         run: node tests/test_readonly_diag.js
+      - name: Check battery freshness display
+        run: node tests/test_battery_view.js
       - name: Check MGU Store catalog
         run: node tests/test_store_manifest.js
       - name: Build the offline MGU preview

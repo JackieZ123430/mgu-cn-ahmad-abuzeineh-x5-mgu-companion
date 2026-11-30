@@ -9,7 +9,7 @@
 - Three speed layouts: sport dial, classic needle and large digital.
 - Four restrained colour themes, km/h or mph, and a selectable dial scale.
 - A compact trip log: distance, moving time, top speed and up to ten completed drives.
-- Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If the unit does not answer, the battery panel remains unavailable.
+- Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
 
@@ -36,6 +36,13 @@ The open-source MGU app kit has an X5 45e battery-read configuration for the sam
 3. Select **X5 Drive** and install it. MGU Store builds the OAP package on the head unit using that unit's own BMW SDK donor; follow any dependency prompts it shows.
 4. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. Trip tracking starts with the app platform; the battery reading starts only while the screen is open.
 
+### First check in the car
+
+- While parked, open the app and confirm the three pages appear without a `DEMO` badge.
+- On Hybrid, `--` or “Waiting for battery data” means no live reading arrived; the app does not guess a value.
+- Keep the factory instrument cluster visible. After a normal drive without touching the screen, review the trip summary once parked.
+- If the app does not open, share the MGU Store error text or a screen photo; do not send your VIN or SDK files.
+
 The GPU renderer is optional. If it is already installed, X5 Drive can use it for smoother animation; without it, the app falls back to the MGU's software display path. The app does not require an extra system component.
 
 The repository intentionally does not contain BMW's proprietary OAP SDK or an app package built from someone else's donor. A desktop preview is not an installable `.mgu` package. MGU Store's on-unit build is the supported install path for this source.
@@ -49,6 +56,7 @@ python kit/tools/build.py --preview-only x5_drive
 node kit/tools/preview.js dist/x5_drive preview wait=6 render BTN_PAGE render BTN_PAGE render
 node tests/test_trip.js
 node tests/test_readonly_diag.js
+node tests/test_battery_view.js
 node tests/test_store_manifest.js
 ```
 
@@ -64,7 +72,6 @@ node tests/test_store_manifest.js
 - **Cabin lights:** interior light control is a separate, model-dependent integration and is not included.
 - **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
 - **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
-- **YouTube/video:** no video player is included. Keep video playback out of the driving workflow; any parked-only media app should be installed and reviewed separately.
 
 ## Safety, privacy and removal
 
@@ -78,6 +85,7 @@ The MGU Store catalog and the app manifest are `mgu-repo.json` and `apps/x5_driv
 
 ## Version history
 
+- **1.0.2** — Hide hybrid charge readings after two minutes without an update and add a freshness check plus a simple in-car checklist.
 - **1.0.1** — Put the battery query behind the read-only diagnostic allow-list, make the renderer optional, and validate the MGU Store catalog in CI.
 - **1.0.0** — Initial ID7 source package: three speed layouts, four themes, local trip summaries and optional low-rate read-only hybrid charge display.
 
