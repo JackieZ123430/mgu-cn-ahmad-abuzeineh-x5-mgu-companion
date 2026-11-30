@@ -2,15 +2,12 @@
   "id": "x5_drive",
   "title": "X5 Drive",
   "description": "A calm speed display and a small private trip log for the BMW X5 xDrive45e (iDrive 7)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "vendor": "X5 Drive contributors",
   "loggingId": "OX51",
   "iconGlyph": "gauge",
   "autostart": true,
   "mguHmi": ["ID7"],
-  "requires": {
-    "idrive7-renderd": "2.1.15"
-  },
   "signals": {
     "de.bmw.infotainment.vehicle.Vehicle2": {
       "statusCarSpeed2": "rs"

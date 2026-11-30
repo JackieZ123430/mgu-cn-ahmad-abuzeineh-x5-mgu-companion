@@ -22,6 +22,10 @@ jobs:
           python -m py_compile kit/tools/build.py kit/tools/localize.py kit/tools/pack_data.py
       - name: Check trip accounting
         run: node tests/test_trip.js
+      - name: Check read-only diagnostic guard
+        run: node tests/test_readonly_diag.js
+      - name: Check MGU Store catalog
+        run: node tests/test_store_manifest.js
       - name: Build the offline MGU preview
         run: python kit/tools/build.py --preview-only x5_drive
       - name: Render the preview on the desktop stub

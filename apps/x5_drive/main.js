@@ -3,7 +3,7 @@
 const mgu = require('./kit/mgu');
 const G = require('./kit/gauges');
 const Car = require('./kit/car');
-const { Diag } = require('./kit/diag');
+const { ReadOnlyDiag } = require('./kit/readonly-diag');
 const { DidReader } = require('./kit/dids');
 const { Journey } = require('./trip');
 
@@ -12,6 +12,7 @@ const HEIGHT = 520;
 const KM_PER_MILE = 1.609344;
 const TABS = ['Drive', 'Journey', 'Hybrid'];
 const BATTERY_POLL_MS = 60000;
+const BATTERY_RETRY_MS = 5000;
 
 function isNum(value) { return typeof value === 'number' && isFinite(value); }
 
@@ -27,7 +28,8 @@ function background(bg) {
     let reader = null;
     let diagInit = null;
     let pollTimer = null;
-    const diag = new Diag(bg.signals, bg.log);
+    let availabilityTimer = null;
+    const diag = new ReadOnlyDiag(bg.signals, bg.log);
     const candidates = batteryCandidates(bg.spec);
 
     bg.signals.watch('de.bmw.infotainment.vehicle.Vehicle2', '1', {
@@ -55,15 +57,22 @@ function background(bg) {
         busy = true;
         try {
             await ensureReader();
-            if (!visible || !diag.available) return;
+            if (!visible) return;
+            if (!diag.available) {
+                if (!availabilityTimer) {
+                    availabilityTimer = setTimeout(function () {
+                        availabilityTimer = null;
+                        readBattery();
+                    }, BATTERY_RETRY_MS);
+                }
+                return;
+            }
             const soc = await reader.value('soc', candidates);
             if (isNum(soc)) journey.setSoc(soc, Date.now());
         } catch (error) {
             bg.log.warn('read-only battery status: ' + (error && error.message || error));
         } finally { busy = false; }
     }
-
-    diag.on('available', function (available) { if (available && visible) readBattery(); });
 
     function setVisible(on) {
         visible = !!on;
@@ -73,9 +82,16 @@ function background(bg) {
                 if (pollTimer.unref) pollTimer.unref();
             }
             readBattery();
-        } else if (pollTimer) {
-            clearInterval(pollTimer);
-            pollTimer = null;
+        } else {
+            if (pollTimer) {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+            if (availabilityTimer) {
+                clearTimeout(availabilityTimer);
+                availabilityTimer = null;
+            }
+            diag.cancel();
         }
     }
 

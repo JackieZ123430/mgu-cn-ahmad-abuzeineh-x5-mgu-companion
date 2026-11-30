@@ -32,10 +32,11 @@ The open-source MGU app kit has an X5 45e battery-read configuration for the sam
 ## Install through MGU Store
 
 1. In MGU Store, add the upstream source `cauliflowermossgrape/idrive7-apps` and refresh it.
-2. Install the **GPU renderer** component `idrive7-renderd` (version 2.1.15 or newer). X5 Drive declares this component so its full-screen layout can use the renderer; its software fallback remains available.
-3. Add this repository as a source: `ahmad-abuzeineh/x5-mgu-companion`, branch `main`, then refresh the source.
-4. Select **X5 Drive** and install it. MGU Store builds the OAP package on the head unit using that unit's own BMW SDK donor; follow any dependency prompts it shows.
-5. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. Trip tracking starts with the app platform; the battery reading starts only while the screen is open.
+2. Add this repository as a source: `ahmad-abuzeineh/x5-mgu-companion`, branch `main`, then refresh the source.
+3. Select **X5 Drive** and install it. MGU Store builds the OAP package on the head unit using that unit's own BMW SDK donor; follow any dependency prompts it shows.
+4. Open the **X5 Drive** tile. Set the speed unit and appearance while parked. Trip tracking starts with the app platform; the battery reading starts only while the screen is open.
+
+The GPU renderer is optional. If it is already installed, X5 Drive can use it for smoother animation; without it, the app falls back to the MGU's software display path. The app does not require an extra system component.
 
 The repository intentionally does not contain BMW's proprietary OAP SDK or an app package built from someone else's donor. A desktop preview is not an installable `.mgu` package. MGU Store's on-unit build is the supported install path for this source.
 
@@ -47,21 +48,26 @@ With Python 3.12 and Node.js installed:
 python kit/tools/build.py --preview-only x5_drive
 node kit/tools/preview.js dist/x5_drive preview wait=6 render BTN_PAGE render BTN_PAGE render
 node tests/test_trip.js
+node tests/test_readonly_diag.js
+node tests/test_store_manifest.js
 ```
 
-`--preview-only` creates a software-rendered development build without BMW's SDK; it cannot be installed in the car. GitHub Actions runs the trip accounting checks and builds/renders this preview on pushes and pull requests.
+`--preview-only` creates a software-rendered development build without BMW's SDK; it cannot be installed in the car. GitHub Actions runs the trip accounting and diagnostic-guard checks, then builds and renders this preview on pushes and pull requests.
 
 ## Known limits and excluded integrations
 
 - **Waze:** continue using it through Apple CarPlay. X5 Drive does not mirror a phone map into the MGU or alter the instrument cluster/HUD.
 - **360° cameras / dashcam:** the MGU app cannot tap the car's AVB camera stream. BMW's Drive Recorder service also needs its own coding and signed BMW provisioning. Having surround-view cameras or a jailbroken MGU alone does not confirm that service is enabled, so camera recording is not advertised or bundled.
-- **Cabin and exterior lights:** no body-control writes are made. Interior light control is a separate, model-dependent integration; exterior light control is excluded.
+- **Exterior lights:** you confirmed that you use the community **Light Show** app. It checks for both P and zero speed before each command. Its author notes that lights run one at a time over MGU diagnostics, often taking about 100–500 ms per step; a show with many selected lights therefore looks slower. Try a small set of lights and a simple effect such as Chase, keep P/zero-speed checks enabled, and close other apps that are polling diagnostics if the app reports “transport busy.” On an X5, test only lights the app marks as visible and quiet; several G05 functions are based on BMW data rather than a full test on this car. Use it on private ground, with nobody in front of the vehicle. [Light Show guide and limits](https://github.com/NamelsMissing/mgu-apps/blob/main/apps/light_show/README.md).
+- **YouTube/video:** RideTube's maintainer reports a test on one X5 xDrive45e G05 with firmware `P18_23w44.2-1-3`, matching the owner's MGU version. It is a separate experimental app, not part of X5 Drive. Its parked gate checks speed only (a reading older than five seconds is treated as driving), so it does not verify P; its video-while-driving setting must stay off. This compatibility report is not a test on the owner's car. [RideTube and its test notes](https://github.com/JustAnotherPU/ridetube).
+- **Cabin lights:** interior light control is a separate, model-dependent integration and is not included.
+- **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
 - **HUD:** X5 Drive does not modify HUD or cluster coding. A third-party cluster overlay would need a separate compatibility test on this exact car and firmware.
 - **YouTube/video:** no video player is included. Keep video playback out of the driving workflow; any parked-only media app should be installed and reviewed separately.
 
 ## Safety, privacy and removal
 
-X5 Drive declares read access to vehicle speed and the MGU's diagnostic transport. Its only diagnostic request is the battery percentage read described above; it does not send coding, actuator, fault-clear or other write services. No system partition, coding, signed provisioning or camera service is changed.
+X5 Drive declares read access to vehicle speed and the MGU's diagnostic transport. Every diagnostic call passes the kit's `ReadOnlyDiag` allow-list; the app only requests UDS `0x22 DDBC` for battery percentage. Write services are blocked before they reach the transport and covered by a test. No system partition, coding, signed provisioning or camera service is changed.
 
 The MGU stores the current trip and the latest ten completed trips locally under the app's own data directory. To remove the app, use MGU Store's **Remove** action. The trip file is removed with the app's data. An MGU firmware update or a change in the Store's donor SDK may require rebuilding or a new compatibility check.
 
@@ -71,5 +77,6 @@ The MGU Store catalog and the app manifest are `mgu-repo.json` and `apps/x5_driv
 
 ## Version history
 
+- **1.0.1** — Put the battery query behind the read-only diagnostic allow-list, make the renderer optional, and validate the MGU Store catalog in CI.
 - **1.0.0** — Initial ID7 source package: three speed layouts, four themes, local trip summaries and optional low-rate read-only hybrid charge display.
 
