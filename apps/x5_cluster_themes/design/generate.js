@@ -26,6 +26,7 @@ const designs = [
     { id: 'x5_halo', name: 'Halo Hybrid', tag: 'Twin rings · hybrid', color: '#69d8ff', kind: 'halo' },
     { id: 'x5_apex', name: 'Apex Sport', tag: 'Sport · focused', color: '#ff6578', kind: 'apex' },
     { id: 'x5_roadline', name: 'Roadline', tag: 'Wide · geometric', color: '#5abaff', kind: 'roadline' },
+    { id: 'x5_vantage', name: 'Vantage Hybrid', tag: 'Hybrid · dual scale', color: '#6ad9e8', kind: 'vantage' },
 ];
 
 const base = (name, theme, widgets) => ({
@@ -39,6 +40,14 @@ const base = (name, theme, widgets) => ({
 
 function text(id, x, y, w, h, value, font, color, align) {
     return { id, type: 'text', z: 5, x, y, w, h, text: value, font, color: color || 'fg', align: align || 'center' };
+}
+function atlasText(id, cx, cy, value, fontName, color, cells) {
+    const font = JSON.parse(fs.readFileSync(path.join(ROOT, 'hud', 'fonts', fontName + '.json'), 'utf8'));
+    const maxAdvance = Math.max.apply(null, Object.keys(font.glyphs).map((ch) => font.glyphs[ch].advance));
+    const cellW = Math.ceil(maxAdvance) + 2;
+    const w = cellW * cells, h = font.cellHeight;
+    return { id, type: 'atext', class: 'content', z: 6, x: Math.round(cx - w / 2), y: Math.round(cy - h / 2), w, h,
+        cells, text: value, font: fontName, color: color || 'fg', align: 'center' };
 }
 function fill(id, x, y, w, h, color, z) {
     return { id, type: 'fill', class: 'content', z: z === undefined ? 2 : z, x, y, w, h, color };
@@ -228,6 +237,33 @@ function widgetsFor(d) {
         w.push(text('roadline_battery', 1165, 577, 250, 40, '{{hvSoc}}%', 'c_val', 'fg', 'right'));
         w.push(meter('roadline_battery_bar', 1165, 622, 250, 6, 'hvSoc', 100));
         break;
+    case 'vantage':
+        // A plug-in hybrid sport face: opposed RPM and speed arcs frame the live gear and speed.
+        // Dynamic values use atlas text, avoiding dependence on image text layers on the cluster.
+        w.push(arc('vantage_rpm', 555, 40, 570, 'rpm', 7000, 'hot', 180, 180, 10));
+        w.push(arc('vantage_speed', 795, 40, 570, 'speed', 260, 'accent', 0, 180, 10));
+        w.push(meter('vantage_battery_bar', 225, 408, 180, 7, 'hvSoc', 100));
+        w.push(text('vantage_rpm_title', 405, 350, 145, 28, 'RPM x1000', 'r_label', 'dim', 'right'));
+        w.push(text('vantage_rpm_2', 620, 500, 50, 26, '2', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_4', 545, 310, 50, 26, '4', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_6', 620, 168, 50, 26, '6', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_7', 820, 55, 50, 26, '7', 'r_label', 'dim'));
+        w.push(text('vantage_speed_0', 1080, 55, 64, 26, '0', 'r_label', 'dim'));
+        w.push(text('vantage_speed_60', 1275, 168, 64, 26, '60', 'r_label', 'dim'));
+        w.push(text('vantage_speed_120', 1335, 310, 72, 26, '120', 'r_label', 'dim'));
+        w.push(text('vantage_speed_180', 1275, 500, 72, 26, '180', 'r_label', 'dim'));
+        w.push(text('vantage_speed_240', 1080, 575, 72, 26, '240', 'r_label', 'dim'));
+        w.push(text('vantage_battery_label', 225, 265, 180, 25, 'BATTERY', 'r_label', 'dim'));
+        w.push(atlasText('vantage_battery_value', 315, 325, '{{hvSoc}}', 'c_val', 'fg', 4));
+        w.push(text('vantage_battery_unit', 315, 362, 50, 25, '%', 'r_label', 'dim'));
+        w.push(text('vantage_range_label', 1490, 265, 240, 25, 'TOTAL RANGE', 'r_label', 'dim'));
+        w.push(atlasText('vantage_range_value', 1610, 325, '{{range}}', 'c_val', 'fg', 5));
+        w.push(text('vantage_range_unit', 1610, 362, 75, 25, '{{u:distLc}}', 'r_label', 'dim'));
+        w.push(atlasText('vantage_gear', 960, 286, '{{gear}}', 'n_gear', 'accent', 4));
+        w.push(atlasText('vantage_speed_value', 960, 389, '{{speed}}', 'c_speed', 'fg', 3));
+        w.push(text('vantage_speed_unit', 835, 454, 250, 28, '{{u:speedLc}}', 'r_label', 'dim'));
+        w.push(atlasText('vantage_mode', 960, 525, '{{mode}}', 'r_label', 'accent', 18));
+        break;
     }
     return w;
 }
@@ -321,6 +357,17 @@ function preview(d, width, height) {
         f(195, 251, 190, 2, line); f(503, 251, 190, 2, line);
         t('RANGE 330 km', 290, 270, 15, dim); t('BATTERY 72%', 598, 270, 15, dim);
         break;
+    case 'vantage':
+        cv.arc(388, 163, 112, 120, 180, 360, line); cv.arc(388, 163, 112, 120, 180, 290, '#ff6578');
+        cv.arc(500, 163, 112, 120, 0, 180, line); cv.arc(500, 163, 112, 120, 0, 90, accent);
+        f(104, 219, 112, 4, line); f(104, 219, 86, 4, accent);
+        t('BATTERY', 160, 188, 11, dim); t('72%', 160, 219, 27, fg, 'center', 'num');
+        t('TOTAL RANGE', 728, 188, 11, dim); t('330 km', 728, 219, 22, fg, 'center', 'num');
+        t('2', 285, 222, 12, dim); t('4', 258, 157, 12, dim); t('6', 285, 95, 12, dim); t('7', 388, 48, 12, dim);
+        t('0', 500, 48, 12, dim); t('60', 594, 95, 12, dim); t('120', 630, 157, 12, dim); t('180', 594, 222, 12, dim); t('240', 500, 279, 12, dim);
+        t('D3', 444, 151, 42, accent, 'center', 'num'); t('128', 444, 203, 55, fg, 'center', 'num'); t('km/h', 444, 228, 14, dim);
+        t('HYBRID SPORT', 444, 271, 13, accent);
+        break;
     }
     return { w: width, h: height, z: zlib.deflateSync(Buffer.from(cv.d)).toString('base64') };
 }
@@ -341,7 +388,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.2.0';
+app.version = '1.3.0';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];
@@ -353,11 +400,12 @@ for (const setting of app.settings) {
             ? [['same', 'Same as the drive-mode design'], ...layouts]
             : layouts;
     }
-    if (setting.key === 'hudLayout') { setting.label = 'Driver display design'; setting.default = 'x5_halo'; }
+    if (setting.key === 'hudLayout') { setting.label = 'Driver display design'; setting.default = 'x5_vantage'; }
     if (setting.key === 'inComfort') setting.default = 'x5_roadline';
     if (setting.key === 'inSport') setting.default = 'x5_apex';
     if (setting.key === 'inEco') setting.default = 'x5_touring';
-    if (setting.key === 'inHybrid' || setting.key === 'inElectric') setting.default = 'x5_halo';
+    if (setting.key === 'inHybrid') setting.default = 'x5_vantage';
+    if (setting.key === 'inElectric') setting.default = 'x5_halo';
     if (setting.key === 'autoStart') setting.default = false;
     if (setting.key === 'demo') { setting.default = 'off'; setting.label = 'Demo data (preview only)'; }
 }

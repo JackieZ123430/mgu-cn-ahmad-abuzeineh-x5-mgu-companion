@@ -239,7 +239,7 @@ const X5_ACCENTS = {
     x5_split: [189, 167, 255], x5_hybrid: [87, 214, 200], x5_digital: [242, 200, 117],
     x5_touring: [119, 175, 255], x5_vector: [255, 152, 101], x5_night: [255, 180, 84],
     x5_precision: [255, 95, 109], x5_halo: [105, 216, 255], x5_apex: [255, 101, 120],
-    x5_roadline: [90, 186, 255],
+    x5_roadline: [90, 186, 255], x5_vantage: [106, 217, 232],
 };
 Object.keys(X5_ACCENTS).forEach((id) => {
     const a = X5_ACCENTS[id];

@@ -12,7 +12,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
-- **X5 Driver Display:** thirteen original instrument-cluster designs, including hybrid rings, a sport arc and a geometric road layout. The factory bottom strip stays visible; automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
+- **X5 Driver Display:** fourteen original instrument-cluster designs, including a hybrid-sport dual-arc view. The factory bottom strip stays visible; automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
 
 <p align="center">
   <img src="docs/preview/speed.png" alt="X5 Drive speed screen, desktop preview with DEMO badge" width="100%"><br>
@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner has reported that the previous cluster app opened but did not show useful live readings. **X5 Driver Display 1.2.0** adds three original cluster compositions in a hybrid-ring, sport-arc and geometric style. It also includes a live-speed status indicator. The release has not been tested on the owner's X5 xDrive45e; compatibility is not claimed until that in-car check is complete.
+The owner has reported that the previous cluster app opened but did not show useful live readings. **X5 Driver Display 1.3.0** adds a fourth original hybrid-sport composition, **Vantage Hybrid**, with opposed live RPM and speed arcs, central gear and speed, and side battery/range readouts. It uses atlas-rendered text through the MGU graphics path. This is a rendering-path improvement, not proof that live values work on the owner's X5 xDrive45e; the release still needs an in-car check.
 
 ## Install through MGU Store
 
@@ -89,6 +89,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
+- **X5 Driver Display 1.3.0** — Add Vantage Hybrid, a dual-arc sport layout with hybrid battery, range, speed and engine RPM, using the renderer's atlas-text effect path. Fourteen original designs total. The target X5 still needs an in-car verification.
 - **X5 Driver Display 1.2.0** — Add three original hybrid-ring, sport-arc and geometric cluster designs, for thirteen total; make Halo Hybrid the default. Live readings and on-car compatibility still require verification on the target X5.
 - **X5 Driver Display 1.1.0** — Add ten original driver-cluster designs, a simplified selector page, live-speed availability status, and conservative defaults. Requires `cluster-render` and an in-car X5 45e check before compatibility is confirmed.
 - **1.0.3** — Require two consecutive moving samples before starting a trip, discard unconfirmed starts carried over from older builds, and pause battery polling while the shared MGU Stop all is active. The owner confirmed that 1.0.2 opens on the target car; the 1.0.3 changes still need an in-car update check.

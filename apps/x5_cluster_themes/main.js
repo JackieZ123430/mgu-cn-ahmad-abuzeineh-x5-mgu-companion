@@ -44,6 +44,7 @@ mgu.run({
                 x5_touring: 'Trip · range', x5_vector: 'Angular · clean', x5_night: 'Amber · dim',
                 x5_precision: 'Fine · focused', x5_halo: 'Twin rings · hybrid',
                 x5_apex: 'Sport · focused', x5_roadline: 'Wide · geometric',
+                x5_vantage: 'Hybrid · dual scale',
             } },
             tabs: ['look', 'settings'],
             settings: ['units', 'keepStrip', 'autoStart', 'demo'],
