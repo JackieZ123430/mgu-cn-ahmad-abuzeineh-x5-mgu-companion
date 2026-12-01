@@ -1,9 +1,10 @@
 'use strict';
 
-// Compact vector previews for the three BMW M-inspired X5 cluster layouts.
+// Compact vector previews for the BMW-inspired X5 cluster layouts.
 const ACCENT = {
     x5_apex: '#4fb4ff',
     x5_halo: '#377dff',
+    x5_classic: '#a9d7ff',
     x5_vantage: '#0099e0',
 };
 const FG = '#f4f7fb', DIM = '#9aa8bb', TRACK = '#455161', RED = '#e82e38';
@@ -42,17 +43,21 @@ function draw(cv, name, x, y, w, h) {
     logo(78, 70);
 
     if (name === 'x5_apex') {
-        // M Power: speed at centre, rev arc around it, compact hybrid dials on the wings.
-        arc(444, 188, 111, 225, 270, 0.83, A, 11);
-        cv.arc(X(444), Y(188), 105.5 * s, 116.5 * s, 430, 495, RED, { round: true });
-        dial(180, 195, 43, 'BATTERY', '72%', A);
-        dial(708, 195, 43, 'RANGE', '330', A);
-        text('ENGINE RPM', 444, 111, 11, DIM, 'center', 'bold');
-        text('4200', 444, 135, 17, FG, 'center', 'bold');
-        speed(444, 193, 55);
-        text('D', 444, 239, 27, A, 'center', 'bold');
-        text('COMFORT', 444, 264, 11, DIM);
-        text('ENGINE  92°', 300, 306, 12, FG); text('OIL  88°', 588, 306, 12, FG);
+        // M Digital: the angular speed and rev chevrons from BMW's M cluster language.
+        const blue = '#4b8fff', red = '#e82e38';
+        cv.polyline([[246, 91], [207, 118], [207, 244], [273, 282], [345, 282]].map((p) => [X(p[0]), Y(p[1])]), Math.max(2, 5 * s), blue);
+        cv.polyline([[642, 91], [681, 118], [681, 244], [615, 282], [543, 282]].map((p) => [X(p[0]), Y(p[1])]), Math.max(2, 5 * s), red);
+        line(248, 102, 354, 102, 2, blue); line(640, 102, 534, 102, 2, red);
+        line(278, 278, 374, 278, 2, blue); line(610, 278, 514, 278, 2, red);
+        for (let i = 0; i < 26; i++) {
+            const yy = 122 + i * 4.5, xx = 216 + Math.abs(yy - 218) * 0.2;
+            f(xx, yy, 3, 2, i > 22 ? red : blue); f(888 - xx - 3, yy, 3, 2, i > 22 ? red : blue);
+        }
+        dial(136, 190, 37, 'BATTERY', '72%', blue); dial(752, 190, 37, 'RANGE', '330', blue);
+        t('M POWER', 444, 82, 15, fg, 'center', 'bold');
+        t('128', 444, 173, 68, fg, 'center', 'bold'); t('km/h', 444, 199, 14, dim);
+        t('D3', 444, 235, 29, blue, 'center', 'bold'); t('COMFORT', 444, 260, 11, dim);
+        t('FUEL  72%', 250, 302, 11, fg); t('OIL  88°', 638, 302, 11, fg);
     } else if (name === 'x5_halo') {
         // M Track: two clear, independent gauges; the center remains reserved for Waze.
         dial(300, 174, 81, 'SPEED', '128', A, 0.7);
@@ -62,6 +67,13 @@ function draw(cv, name, x, y, w, h) {
         dial(110, 183, 38, 'BATTERY', '72%', A); dial(778, 183, 38, 'RANGE', '330', A);
         text('D', 444, 244, 31, A, 'center', 'bold'); text('COMFORT', 444, 270, 11, DIM);
         text('ENGINE  92°', 300, 306, 12, FG); text('OIL  88°', 588, 306, 12, FG);
+    } else if (name === 'x5_classic') {
+        // E46-inspired analogue twin dials, with a clear centre and restrained chrome-blue trim.
+        dial(265, 183, 91, 'SPEED', '128', '#dce7f3', 0.7);
+        dial(623, 183, 91, 'RPM x1000', '4.2', RED, 0.56);
+        dial(112, 185, 34, 'BATTERY', '72%', '#77ccff'); dial(776, 185, 34, 'RANGE', '330', '#77ccff');
+        t('E46  M3', 444, 98, 16, fg, 'center', 'bold'); t('D3', 444, 204, 34, RED, 'center', 'bold');
+        t('COMFORT', 444, 235, 11, dim); t('ENGINE  92°  ·  OIL  88°', 444, 302, 11, fg);
     } else if (name === 'x5_vantage') {
         // M Hybrid: Waze has a reserved central window; speed and gear sit below it.
         dial(163, 178, 48, 'BATTERY', '72%', A); dial(725, 178, 48, 'RANGE', '330', A);

@@ -1,8 +1,8 @@
 {
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
-  "description": "Three sporty BMW M-inspired, read-only cluster designs with hybrid readings and a centred Waze map",
-  "version": "1.5.0",
+  "description": "Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map",
+  "version": "1.6.0",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,
@@ -122,15 +122,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2
@@ -154,15 +158,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2
@@ -179,15 +187,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2
@@ -204,15 +216,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2
@@ -233,15 +249,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2
@@ -262,15 +282,19 @@
         ],
         [
           "x5_apex",
-          "M Power"
+          "M Digital"
         ],
         [
           "x5_halo",
           "M Track"
         ],
         [
+          "x5_classic",
+          "E46 Classic"
+        ],
+        [
           "x5_vantage",
-          "M Hybrid"
+          "Hybrid Map"
         ]
       ],
       "reset": 2

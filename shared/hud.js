@@ -2014,10 +2014,15 @@ class HudApp {
                 bg.h = keepStrip ? strip.visibleHeight : strip.coveredHeight;
                 bg.clear = keepStrip ? [0, 0, 0, 0] : strip.clear;
             }
+            const surface = layout.widgets.find((w) => w.id === strip.overlay && w.type === 'sdash');
+            if (surface) {
+                surface.h = keepStrip ? strip.visibleHeight : strip.coveredHeight;
+                surface.clear = keepStrip ? [0, 0, 0, 0] : strip.clear;
+            }
         }
-        // A layout may declare bottomStrip to resize its existing backdrop for the keepStrip choice without spending an
-        // extra compositor layer. X5 Driver Display's clear rectangle keeps BMW's seat-belt lamp visible. Other layouts
-        // can use stripRow widgets, which are omitted when keepStrip is on. Copies, since the strip row's connection is set below.
+        // A layout may resize its backdrop and a full-screen shader surface for the keepStrip choice. X5 Driver Display's
+        // clear rectangle keeps BMW's seat-belt lamp visible. Other layouts can use stripRow widgets, which are omitted
+        // when keepStrip is on. Copies, since the strip row's connection is set below.
         const shown = layout.widgets.filter((w) => !(w.toggle && !this._toggleOn(w.toggle)) && !(w.themes && w.themes.indexOf(this.themeName) < 0)
             && !(keepStrip && w.stripRow))
             .map((w) => (w.stripRow ? Object.assign({}, w) : w));
@@ -2235,6 +2240,7 @@ class HudApp {
         else if (w.type === 'icon') this._blit(x, null, paintIcon(w.icon, w.w, w.h, color(t, w.color || 'fg')));
         else if (w.type === 'sdash') {
             c.uniform(ref, 'u_size', [w.w, w.h]);
+            c.uniform(ref, 'u_clear', w.clear || [0, 0, 0, 0]);
             c.uniform(ref, 'u_geo', w.geo);
             c.uniform(ref, 'u_k', w.k);
             c.uniform(ref, 'u_w', [w.band]);

@@ -756,6 +756,7 @@ precision mediump float;
 #endif
 varying vec2 v_uv;
 uniform vec2 u_size;
+uniform vec4 u_clear;     // optional transparent safety opening: x, y, width, height
 uniform vec4 u_geo;       // outer line: y at the top, y at the bend, y at the bottom, x at the bend (left side)
 uniform vec3 u_k;         // x per y px above the bend, below it, bend roundness px
 uniform float u_w;        // band width
@@ -913,6 +914,10 @@ void main() {
         float div = cov(abs(mod(p.x - (u_strip.z - sy) * 0.45, 150.0) - 75.0) - 73.8);
         c = over(vec4(0.02, 0.03, 0.08, 0.5 * inside * div), c);
         c = over(vec4(1.0, 1.0, 1.0, 0.25 * inside * cov(abs(sy) - 1.0)), c);
+    }
+    if (u_clear.z > 0.0 && u_clear.w > 0.0) {
+        vec2 q = abs(p - (u_clear.xy + u_clear.zw * 0.5)) - u_clear.zw * 0.5;
+        c.a *= clamp(max(q.x, q.y) + 0.5, 0.0, 1.0);
     }
     gl_FragColor = c;
 }

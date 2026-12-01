@@ -1,16 +1,17 @@
 # X5 Driver Display
 
-An MGU Store app for BMW iDrive 7 with three redesigned cluster layouts:
+An MGU Store app for BMW iDrive 7 with four sporty, readable cluster designs:
 
-- **M Sport** — a large circular speed gauge with separate battery and range dials.
-- **Neo Twin** — side-by-side circular speed and engine-RPM gauges.
-- **Hybrid Map** — a centred Waze map window, side battery and range dials, and speed below the map.
+- **M Digital** — angular blue and red speed/RPM scales, central speed and gear, and compact hybrid readings. The 46 scale intervals are drawn together in one renderer layer; they are not 46 separate layers.
+- **M Track** — central speed with a tachometer ring and battery/range side gauges.
+- **E46 Classic** — twin speed and RPM dials inspired by the E46 M3, with a clear centre for the gear or map.
+- **Hybrid Map** — centred Waze window with battery and range gauges at the sides.
 
-All three layouts reserve a centred Waze window. Turn on **Show Waze map inside the theme** in the Map tab; a compatible Waze-on-Cluster and `cluster-render` installation is required. Waze is displayed above BMW's own map view and the design returns when Waze leaves the cluster.
+All designs use a dark, opaque dashboard field so the original BMW readings do not show through. A small opening remains for the seat-belt warning. Turn on **Show Waze map inside the theme** in the Map tab; compatible Waze-on-Cluster and `cluster-render` installations are required. The map appears in the centre window.
 
-The Settings tab has independent switches for the clock, hybrid battery gauge, and engine/oil temperatures. The readings are read-only. A value appears as `--` when the car or renderer has not supplied it. The original BMW bottom-strip readouts remain covered by default, with a clear opening for the seat-belt warning; Settings can restore the strip. Demo values and automatic startup are off by default. Select **BMW's original display** to remove the overlay.
+The Settings tab has independent switches for the clock, battery gauge, and engine/oil temperatures. Readings are read-only. A value appears as `--` when the car or renderer has not supplied it. Demo values and automatic startup are off by default. Select **BMW's original display** to remove the overlay.
 
-This app cannot access the car's live front, rear, or side camera video, nor the turn-signal state. Camera views therefore are not offered as dashboard widgets. MGU Store apps do not receive the BMW camera stream through this app's vehicle-signal interface; camera video remains under the car's own camera system and safety rules.
+This app cannot access the car's live front, rear, or side camera video, nor the turn-signal state. Camera views therefore are not offered as dashboard widgets. Camera video remains under the car's own camera system and safety rules.
 
 ## Requirements
 
@@ -18,9 +19,9 @@ This app cannot access the car's live front, rear, or side camera video, nor the
 - `cluster-render` from `robertnisipeanu/idrive-apps`.
 - For the map: compatible **Waze on Cluster** and `cluster-render` versions, as reported in the app's Map tab.
 
-## Verification status
+## Build and in-car review
 
-The 1.4.0 drawings and previews are generated from `design/generate.js`. A desktop build can check package preparation, but it cannot confirm the cluster's actual geometry, brightness, signal availability, map placement, or warning visibility in a specific X5. Keep BMW's original display available and make any in-car check while parked.
+The drawings and picker previews are generated from `design/generate.js`. A desktop preview build checks package preparation, but it cannot confirm the cluster's actual geometry, brightness, sensor availability, map placement, or warning visibility in a specific X5. Keep BMW's original display available and make any in-car review while parked.
 
 The centre-screen picker and some rendering code are adapted from the MIT-licensed [bimmer-lab/apps Cluster Themes](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes); the `cluster-render` client has its own license. See `LICENSE` and `NOTICE` for attribution.
 
