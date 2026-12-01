@@ -31,21 +31,23 @@
           "cx": 285,
           "cy": 285,
           "r": 278,
-          "width": 14,
+          "width": 16,
           "start": 180,
           "sweep": 180,
           "segments": 40,
-          "gap": 1
+          "gap": 1,
+          "color": "#76364a"
         },
         {
           "cx": 525,
           "cy": 285,
           "r": 278,
-          "width": 14,
+          "width": 16,
           "start": 0,
           "sweep": 180,
           "segments": 40,
-          "gap": 1
+          "gap": 1,
+          "color": "#24647a"
         }
       ],
       "conn": 1
@@ -65,7 +67,7 @@
       "color": "hot",
       "start": 180,
       "sweep": 180,
-      "width": 10,
+      "width": 16,
       "trackColor": [
         0,
         0,
@@ -88,7 +90,7 @@
       "color": "accent",
       "start": 0,
       "sweep": 180,
-      "width": 10,
+      "width": 16,
       "trackColor": [
         0,
         0,
