@@ -91,7 +91,7 @@ function draw(cv, name, x, y, w, h) {
         speed(444, 166, 61); gear(444, 230, 'D', 31); text('RANGE 330 km', 444, 274, 15, DIM);
         break;
     case 'x5_vantage':
-        arc(388, 163, 102, 90, 180, 0.64, RED, 10); arc(500, 163, 102, 270, 180, 0.5, A, 10);
+        arc(388, 163, 120, 180, 180, 0.64, RED, 8); arc(500, 163, 120, 0, 180, 0.5, A, 8);
         text('RPM', 235, 205, 14, DIM); text('SPEED', 653, 205, 14, DIM);
         gear(444, 144, 'D', 36); speed(444, 196, 50); text('BAT 72%  ·  RANGE 330 km', 444, 280, 15, DIM);
         break;

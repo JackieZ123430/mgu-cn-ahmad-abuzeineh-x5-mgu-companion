@@ -243,8 +243,8 @@ function widgetsFor(d) {
         // This keeps the dials visible at zero and if an effect layer is unavailable on a given MGU build.
         w.push({ id: 'vantage_arc_tracks', type: 'arcTrack', class: 'content', z: 1, x: 555, y: 40, w: 810, h: 570,
             color: 'arcTrack', arcs: [
-                { cx: 285, cy: 285, r: 278, width: 16, start: 180, sweep: 180, segments: 40, gap: 1, color: '#76364a' },
-                { cx: 525, cy: 285, r: 278, width: 16, start: 0, sweep: 180, segments: 40, gap: 1, color: '#24647a' },
+                { cx: 285, cy: 285, r: 276, width: 16, start: 180, sweep: 180, segments: 40, gap: 1, color: '#a33655' },
+                { cx: 525, cy: 285, r: 276, width: 16, start: 0, sweep: 180, segments: 40, gap: 1, color: '#157a9d' },
             ], conn: 1 });
         // Dynamic values use atlas text, avoiding dependence on image text layers on the cluster.
         w.push(Object.assign(arc('vantage_rpm', 555, 40, 570, 'rpm', 7000, 'hot', 180, 180, 16), { trackColor: [0, 0, 0, 0] }));
@@ -378,14 +378,14 @@ function preview(d, width, height) {
         t('RANGE 330 km', 290, 270, 15, dim); t('BATTERY 72%', 598, 270, 15, dim);
         break;
     case 'vantage':
-        for (const [cx, start, track] of [[388, 90, '#76364a'], [500, 270, '#24647a']]) {
+        for (const [cx, start, track] of [[388, 180, '#a33655'], [500, 0, '#157a9d']]) {
             for (let i = 0; i < 28; i++) {
                 const step = 180 / 28, gap = 1.2;
                 cv.arc(cx, 163, 112, 120, start + i * step + gap / 2, start + (i + 1) * step - gap / 2, track, { round: true });
             }
         }
-        cv.arc(388, 163, 112, 120, 90, 220, '#ff6578');
-        cv.arc(500, 163, 112, 120, 270, 350, accent);
+        cv.arc(388, 163, 112, 120, 180, 290, '#ff6578');
+        cv.arc(500, 163, 112, 120, 0, 90, accent);
         f(104, 219, 112, 4, line); f(104, 219, 86, 4, accent);
         t('BATTERY', 160, 188, 11, dim); t('72%', 160, 219, 27, fg, 'center', 'num');
         t('TOTAL RANGE', 728, 188, 11, dim); t('330 km', 728, 219, 22, fg, 'center', 'num');
@@ -414,7 +414,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.3.5';
+app.version = '1.3.6';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];

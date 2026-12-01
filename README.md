@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner's QR log showed the cause of missing graphics: **Vantage Hybrid** requested 10 layers on one renderer connection, while this car's renderer allows 8 per connection. **X5 Driver Display 1.3.3** moves the isolated battery and range readouts onto a second connection; **Roadline** moves its text sheets there as well. Version **1.3.4** added static gauge tracks and vector picker previews. Version **1.3.5** aligns the static tracks with the live arc shader and gives the RPM and speed tracks separate warm and cool colors, addressing the overlap and faint colors reported on the first in-car trial. The renderer log also recorded temporary interruptions while BMW popups covered the cluster; those are separate from the layer limit.
+The owner's QR log showed the cause of missing graphics: **Vantage Hybrid** requested 10 layers on one renderer connection, while this car's renderer allows 8 per connection. **X5 Driver Display 1.3.3** moves the isolated battery and range readouts onto a second connection; **Roadline** moves its text sheets there as well. Version **1.3.4** added static gauge tracks and vector picker previews. The owner's 1.3.5 in-car photo showed that the static tracks had been rotated by 90 degrees in the wrong direction. Version **1.3.6** removes that conversion, matches the renderer's clockwise-from-12 angle convention and centerline radius, and increases the resting track contrast. The latest fix passes the renderer geometry and app checks; the owner still needs to verify its appearance on the car. The renderer log also recorded temporary interruptions while BMW popups covered the cluster; those are separate from the layer limit.
 
 ## Install through MGU Store
 
@@ -89,7 +89,8 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
-- **X5 Driver Display 1.3.5** — Align the segmented static tracks to the live arc angles, separate the twin gauges, and make their resting colors visibly distinct after the first in-car trial showed overlap and faint color.
+- **X5 Driver Display 1.3.6** — Remove the incorrect 90-degree rotation from the static gauge tracks, match their radius to the live shader, and strengthen the warm RPM and cool speed colors after the owner's in-car check showed the prior fix was still wrong.
+- **X5 Driver Display 1.3.5** — Added distinct colors to the segmented tracks; the in-car check then showed their angles did not match the live arcs. Corrected in 1.3.6.
 - **X5 Driver Display 1.3.4** — Add static segmented gauge tracks behind Vantage's live speed and RPM arcs and draw the cluster picker previews as native vectors.
 - **X5 Driver Display 1.3.3** — Fix a layer-budget issue by spreading Vantage and Roadline across renderer connections within the car's per-connection layer limit. Needs confirmation on the target X5.
 - **X5 Driver Display 1.3.2** — Add an in-app QR log entry to diagnose the missing cluster arcs reported on the target X5.

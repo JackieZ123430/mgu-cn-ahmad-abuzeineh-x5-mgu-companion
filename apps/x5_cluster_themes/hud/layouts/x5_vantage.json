@@ -30,24 +30,24 @@
         {
           "cx": 285,
           "cy": 285,
-          "r": 278,
+          "r": 276,
           "width": 16,
           "start": 180,
           "sweep": 180,
           "segments": 40,
           "gap": 1,
-          "color": "#76364a"
+          "color": "#a33655"
         },
         {
           "cx": 525,
           "cy": 285,
-          "r": 278,
+          "r": 276,
           "width": 16,
           "start": 0,
           "sweep": 180,
           "segments": 40,
           "gap": 1,
-          "color": "#24647a"
+          "color": "#157a9d"
         }
       ],
       "conn": 1

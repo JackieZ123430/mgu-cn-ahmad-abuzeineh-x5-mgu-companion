@@ -2,7 +2,7 @@
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
   "description": "Original, read-only driver display designs for BMW X5 iDrive 7 MGU",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,

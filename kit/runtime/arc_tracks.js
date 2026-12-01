@@ -16,9 +16,8 @@ function paint(widget, colour) {
         const gap = Math.max(0, Math.min(step * 0.8, Number(arc.gap) || 1));
         const width = Math.max(1, Number(arc.width) || 12);
         const radius = Math.max(width, Number(arc.r) || 0);
-        // Canvas uses 0° at 3 o'clock; the cluster ARC shader uses 0° at 12 o'clock.
-        // Rotate the static track so it sits exactly under the live shader arc.
-        const canvasStart = Number(arc.start) - 90;
+        // Canvas and the cluster ARC shader both measure clockwise from 12 o'clock.
+        const canvasStart = Number(arc.start);
         const arcColour = arc.color || colour;
         for (let i = 0; i < count; i++) {
             const start = canvasStart + i * step + gap / 2;
