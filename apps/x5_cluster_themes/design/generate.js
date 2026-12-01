@@ -69,7 +69,7 @@ function commonSpeed(x, y, w, h, font) {
 }
 function commonGear(x, y, w, h, align) {
     return [text('gear', x, y, w, h, '{{gearnum}}', 'n_gear', 'accent', align || 'center'),
-        text('gear_label', x, y + h - 2, w, 24, 'GEAR', 'r_label', 'dim')];
+        text('gear_label', x, y + h + 10, w, 24, 'GEAR', 'r_label', 'dim')];
 }
 function commonMode(x, y, w) { return text('mode', x, y, w, 26, '{{mode}}', 'r_label', 'dim'); }
 
@@ -93,7 +93,7 @@ function widgetsFor(d) {
         w.push(text('speed', 570, 208, 590, 160, '{{speed}}', 'n_speed', 'fg', 'left'));
         w.push(text('speed_unit', 585, 370, 250, 30, '{{u:speedLc}}', 'r_label', 'dim', 'left'));
         w.push(...commonGear(1260, 250, 170, 92));
-        w.push(commonMode(1235, 375, 230));
+        w.push(commonMode(1235, 392, 230));
         w.push(meter('speed_line', 580, 454, 800, 6, 'speed', 240));
         w.push(text('range', 580, 510, 330, 38, 'RANGE  {{range}} {{u:dist}}', 'r_label', 'fg', 'left'));
         w.push(text('ambient', 1010, 510, 320, 38, 'OUT  {{ambient}}°', 'r_label', 'dim', 'right'));
@@ -113,9 +113,9 @@ function widgetsFor(d) {
         w.push(fill('divider', 954, 128, 2, 420, 'line'));
         w.push(fill('top_accent', 540, 146, 840, 3, 'accent'));
         w.push(text('speed_label', 575, 204, 700, 25, 'VEHICLE SPEED', 'r_label', 'dim'));
-        w.push(...commonSpeed(550, 240, 780, 140, 'n_speed'));
+        w.push(...commonSpeed(600, 240, 680, 140, 'n_speed'));
         w.push(...commonGear(1325, 276, 250, 110));
-        w.push(text('gear_mode', 1260, 425, 380, 30, '{{mode}}', 'r_label', 'dim'));
+        w.push(text('gear_mode', 1260, 435, 380, 30, '{{mode}}', 'r_label', 'dim'));
         w.push(meter('speed_line', 550, 477, 815, 8, 'speed', 260));
         w.push(text('range', 700, 535, 520, 34, 'RANGE  {{range}} {{u:dist}}', 'r_label', 'dim'));
         break;
@@ -123,7 +123,7 @@ function widgetsFor(d) {
         w.push(text('hybrid_label', 600, 120, 720, 32, 'PLUG-IN HYBRID', 'r_label', 'accent'));
         w.push(...commonSpeed(660, 194, 560, 140, 'n_speed'));
         w.push(...commonGear(1385, 263, 180, 90));
-        w.push(meter('speed_line', 590, 365, 740, 7, 'speed', 240));
+        w.push(meter('speed_line', 590, 395, 740, 7, 'speed', 240));
         w.push(fill('battery_track', 660, 470, 600, 4, 'track'));
         w.push(meter('battery', 660, 470, 600, 4, 'hvSoc', 100));
         w.push(text('battery_label', 660, 496, 280, 28, 'HIGH-VOLTAGE BATTERY', 'r_label', 'dim', 'left'));
@@ -132,21 +132,21 @@ function widgetsFor(d) {
         break;
     case 'digital':
         w.push(fill('frame_top', 520, 160, 880, 2, 'line'));
-        w.push(fill('frame_bottom', 520, 515, 880, 2, 'line'));
+        w.push(fill('frame_bottom', 520, 560, 880, 2, 'line'));
         w.push(text('display_label', 650, 185, 620, 26, 'SPEED', 'r_label', 'accent'));
         w.push(...commonSpeed(600, 220, 720, 155, 'n_speed'));
         w.push(text('gear_caption', 760, 420, 200, 24, 'SELECTOR', 'r_label', 'dim'));
-        w.push(...commonGear(760, 438, 200, 72));
-        w.push(text('time', 530, 559, 240, 26, '{{time}}', 'r_label', 'dim', 'left'));
-        w.push(text('mode', 850, 565, 300, 25, '{{mode}}', 'r_label', 'dim'));
-        w.push(text('ambient', 1150, 559, 240, 26, '{{ambient}}°', 'r_label', 'dim', 'right'));
+        w.push(...commonGear(760, 450, 200, 72));
+        w.push(text('time', 530, 580, 240, 26, '{{time}}', 'r_label', 'dim', 'left'));
+        w.push(text('mode', 850, 580, 300, 25, '{{mode}}', 'r_label', 'dim'));
+        w.push(text('ambient', 1150, 580, 240, 26, '{{ambient}}°', 'r_label', 'dim', 'right'));
         break;
     case 'touring':
         w.push(box('speed_well', 500, 145, 600, 390, true));
         w.push(text('speed_label', 560, 195, 480, 26, 'CURRENT SPEED', 'r_label', 'dim'));
         w.push(...commonSpeed(545, 235, 510, 145, 'n_speed'));
         w.push(...commonGear(1190, 220, 200, 90));
-        w.push(commonMode(1150, 350, 280));
+        w.push(commonMode(1150, 360, 280));
         w.push(fill('trip_line', 1150, 415, 290, 2, 'line'));
         w.push(text('range_label', 1160, 450, 270, 24, 'ESTIMATED RANGE', 'r_label', 'dim'));
         w.push(text('range', 1160, 482, 270, 44, '{{range}} {{u:dist}}', 'c_val', 'fg'));
@@ -157,9 +157,9 @@ function widgetsFor(d) {
         w.push(fill('vector_b', 1395, 212, 5, 270, 'accent'));
         w.push(fill('vector_top', 540, 150, 835, 2, 'line'));
         w.push(text('gear', 580, 205, 200, 90, '{{gearnum}}', 'n_gear', 'accent', 'left'));
-        w.push(text('gear_label', 590, 293, 170, 24, 'GEAR', 'r_label', 'dim', 'left'));
+        w.push(text('gear_label', 590, 305, 170, 24, 'GEAR', 'r_label', 'dim', 'left'));
         w.push(...commonSpeed(780, 220, 560, 135, 'c_speed'));
-        w.push(commonMode(800, 370, 520));
+        w.push(commonMode(800, 405, 520));
         w.push(meter('speed_line', 625, 450, 670, 7, 'speed', 240));
         w.push(text('range', 590, 523, 400, 30, '{{range}} {{u:dist}} RANGE', 'r_label', 'dim', 'left'));
         w.push(text('ambient', 1030, 523, 340, 30, '{{ambient}}° OUTSIDE', 'r_label', 'dim', 'right'));
@@ -171,7 +171,7 @@ function widgetsFor(d) {
         w.push(fill('left_rule', 610, 475, 240, 2, 'line'));
         w.push(fill('right_rule', 1070, 475, 240, 2, 'line'));
         w.push(...commonGear(860, 462, 160, 68));
-        w.push(text('mode', 700, 568, 520, 27, '{{mode}}', 'r_label', 'dim'));
+        w.push(text('mode', 700, 574, 520, 27, '{{mode}}', 'r_label', 'dim'));
         break;
     case 'precision':
         w.push(box('left_panel', 500, 145, 340, 400, false));
@@ -195,16 +195,16 @@ function widgetsFor(d) {
         w.push(arc('range_ring', 1296, 240, 192, 'range', 600, 'accent', 225, 270, 7));
         w.push(...commonSpeed(765, 235, 390, 132, 'n_speed'));
         w.push(...commonGear(850, 405, 220, 80));
-        w.push(text('speed_zero', 716, 448, 65, 26, '0', 'r_label', 'dim'));
-        w.push(text('speed_60', 753, 161, 65, 26, '60', 'r_label', 'dim'));
-        w.push(text('speed_120', 927, 91, 72, 26, '120', 'r_label', 'dim'));
-        w.push(text('speed_180', 1103, 161, 72, 26, '180', 'r_label', 'dim'));
-        w.push(text('speed_240', 1140, 448, 72, 26, '240', 'r_label', 'dim'));
+        w.push(text('speed_zero', 751, 428, 65, 26, '0', 'r_label', 'dim'));
+        w.push(text('speed_60', 780, 187, 65, 26, '60', 'r_label', 'dim'));
+        w.push(text('speed_120', 927, 124, 72, 26, '120', 'r_label', 'dim'));
+        w.push(text('speed_180', 1075, 187, 72, 26, '180', 'r_label', 'dim'));
+        w.push(text('speed_240', 1104, 428, 72, 26, '240', 'r_label', 'dim'));
         w.push(text('battery_label', 442, 300, 172, 24, 'BATTERY', 'r_label', 'dim'));
         w.push(text('battery_value', 442, 328, 172, 54, '{{hvSoc}}%', 'c_val', 'fg'));
         w.push(text('range_label', 1306, 300, 172, 24, 'RANGE', 'r_label', 'dim'));
         w.push(text('range_value', 1306, 328, 172, 54, '{{range}}', 'c_val', 'fg'));
-        w.push(text('range_unit', 1306, 380, 172, 22, '{{u:dist}}', 'r_label', 'dim'));
+        w.push(text('range_unit', 1306, 392, 172, 22, '{{u:dist}}', 'r_label', 'dim'));
         w.push(commonMode(785, 548, 350));
         break;
     case 'apex':
@@ -212,8 +212,8 @@ function widgetsFor(d) {
         w.push(arc('speed_arc_outer', 650, 45, 620, 'speed', 260, 'accent', 220, 280, 11));
         w.push(arc('speed_arc_inner', 682, 77, 556, 'speed', 260, 'line', 220, 280, 2));
         w.push(...commonSpeed(770, 220, 380, 128, 'n_speed'));
-        w.push(text('sport_gear', 855, 386, 210, 82, '{{gearnum}}', 'n_gear', 'accent'));
-        w.push(text('sport_mode', 800, 477, 320, 28, '{{mode}}', 'r_label', 'dim'));
+        w.push(text('sport_gear', 855, 400, 210, 82, '{{gearnum}}', 'n_gear', 'accent'));
+        w.push(text('sport_mode', 800, 500, 320, 28, '{{mode}}', 'r_label', 'dim'));
         w.push(text('sport_left_label', 390, 270, 250, 26, 'TOTAL RANGE', 'r_label', 'dim', 'right'));
         w.push(text('sport_left_value', 390, 303, 250, 48, '{{range}} {{u:dist}}', 'c_val', 'fg', 'right'));
         w.push(text('sport_right_label', 1280, 270, 250, 26, 'BATTERY', 'r_label', 'dim', 'left'));
@@ -230,7 +230,7 @@ function widgetsFor(d) {
         w.push(meter('roadline_speed', 560, 174, 800, 8, 'speed', 260));
         w.push(text('roadline_label', 575, 210, 770, 24, 'X5  ·  DRIVER DISPLAY', 'r_label', 'dim'));
         w.push(...commonSpeed(610, 242, 700, 140, 'n_speed'));
-        w.push(...commonGear(835, 406, 250, 86));
+        w.push(...commonGear(835, 432, 250, 86));
         w.push(text('roadline_range_label', 515, 548, 250, 22, 'RANGE', 'r_label', 'dim', 'left'));
         w.push(text('roadline_range', 515, 577, 250, 40, '{{range}} {{u:dist}}', 'c_val', 'fg', 'left'));
         w.push(text('roadline_battery_label', 1165, 548, 250, 22, 'BATTERY', 'r_label', 'dim', 'right'));
@@ -241,25 +241,25 @@ function widgetsFor(d) {
         // A plug-in hybrid sport face: opposed RPM and speed arcs frame the live gear and speed.
         // Static segmented tracks use the image path; the shaders above them only paint live values.
         // This keeps the dials visible at zero and if an effect layer is unavailable on a given MGU build.
-        w.push({ id: 'vantage_arc_tracks', type: 'arcTrack', class: 'content', z: 1, x: 555, y: 40, w: 810, h: 570,
+        w.push({ id: 'vantage_arc_tracks', type: 'arcTrack', class: 'content', z: 1, x: 480, y: 105, w: 960, h: 440,
             color: 'arcTrack', arcs: [
-                { cx: 285, cy: 285, r: 276, width: 16, start: 180, sweep: 180, segments: 40, gap: 1, color: '#a33655' },
-                { cx: 525, cy: 285, r: 276, width: 16, start: 0, sweep: 180, segments: 40, gap: 1, color: '#157a9d' },
+                { cx: 220, cy: 220, r: 211, width: 16, start: 180, sweep: 180, segments: 40, gap: 1, color: '#a33655' },
+                { cx: 740, cy: 220, r: 211, width: 16, start: 0, sweep: 180, segments: 40, gap: 1, color: '#157a9d' },
             ], conn: 1 });
         // Dynamic values use atlas text, avoiding dependence on image text layers on the cluster.
-        w.push(Object.assign(arc('vantage_rpm', 555, 40, 570, 'rpm', 7000, 'hot', 180, 180, 16), { trackColor: [0, 0, 0, 0] }));
-        w.push(Object.assign(arc('vantage_speed', 795, 40, 570, 'speed', 260, 'accent', 0, 180, 16), { trackColor: [0, 0, 0, 0] }));
+        w.push(Object.assign(arc('vantage_rpm', 480, 105, 440, 'rpm', 7000, 'hot', 180, 180, 16), { trackColor: [0, 0, 0, 0] }));
+        w.push(Object.assign(arc('vantage_speed', 1000, 105, 440, 'speed', 260, 'accent', 0, 180, 16), { trackColor: [0, 0, 0, 0] }));
         w.push(meter('vantage_battery_bar', 225, 408, 180, 7, 'hvSoc', 100));
         w.push(text('vantage_rpm_title', 405, 350, 145, 28, 'RPM x1000', 'r_label', 'dim', 'right'));
-        w.push(text('vantage_rpm_2', 620, 500, 50, 26, '2', 'r_label', 'dim'));
-        w.push(text('vantage_rpm_4', 545, 310, 50, 26, '4', 'r_label', 'dim'));
-        w.push(text('vantage_rpm_6', 620, 168, 50, 26, '6', 'r_label', 'dim'));
-        w.push(text('vantage_rpm_7', 820, 55, 50, 26, '7', 'r_label', 'dim'));
-        w.push(text('vantage_speed_0', 1080, 55, 64, 26, '0', 'r_label', 'dim'));
-        w.push(text('vantage_speed_60', 1275, 168, 64, 26, '60', 'r_label', 'dim'));
-        w.push(text('vantage_speed_120', 1335, 310, 72, 26, '120', 'r_label', 'dim'));
-        w.push(text('vantage_speed_180', 1275, 500, 72, 26, '180', 'r_label', 'dim'));
-        w.push(text('vantage_speed_240', 1080, 575, 72, 26, '240', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_2', 556, 416, 50, 26, '2', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_4', 525, 311, 50, 26, '4', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_6', 554, 223, 50, 26, '6', 'r_label', 'dim'));
+        w.push(text('vantage_rpm_7', 678, 162, 50, 26, '7', 'r_label', 'dim'));
+        w.push(text('vantage_speed_0', 1207, 163, 64, 26, '0', 'r_label', 'dim'));
+        w.push(text('vantage_speed_60', 1315, 231, 64, 26, '60', 'r_label', 'dim'));
+        w.push(text('vantage_speed_120', 1334, 311, 72, 26, '120', 'r_label', 'dim'));
+        w.push(text('vantage_speed_180', 1300, 407, 72, 26, '180', 'r_label', 'dim'));
+        w.push(text('vantage_speed_240', 1204, 461, 72, 26, '240', 'r_label', 'dim'));
         w.push(text('vantage_battery_label', 225, 265, 180, 25, 'BATTERY', 'r_label', 'dim'));
         w.push(atlasText('vantage_battery_value', 315, 325, '{{hvSoc}}', 'c_val', 'fg', 4));
         w.push(text('vantage_battery_unit', 315, 362, 50, 25, '%', 'r_label', 'dim'));
@@ -378,19 +378,19 @@ function preview(d, width, height) {
         t('RANGE 330 km', 290, 270, 15, dim); t('BATTERY 72%', 598, 270, 15, dim);
         break;
     case 'vantage':
-        for (const [cx, start, track] of [[388, 180, '#a33655'], [500, 0, '#157a9d']]) {
+        for (const [cx, start, track] of [[340, 180, '#a33655'], [548, 0, '#157a9d']]) {
             for (let i = 0; i < 28; i++) {
                 const step = 180 / 28, gap = 1.2;
-                cv.arc(cx, 163, 112, 120, start + i * step + gap / 2, start + (i + 1) * step - gap / 2, track, { round: true });
+                cv.arc(cx, 163, 93, 101, start + i * step + gap / 2, start + (i + 1) * step - gap / 2, track, { round: true });
             }
         }
-        cv.arc(388, 163, 112, 120, 180, 290, '#ff6578');
-        cv.arc(500, 163, 112, 120, 0, 90, accent);
-        f(104, 219, 112, 4, line); f(104, 219, 86, 4, accent);
+        cv.arc(340, 163, 93, 101, 180, 290, '#ff6578');
+        cv.arc(548, 163, 93, 101, 0, 90, accent);
+        f(104, 247, 112, 4, line); f(104, 247, 86, 4, accent);
         t('BATTERY', 160, 188, 11, dim); t('72%', 160, 219, 27, fg, 'center', 'num');
         t('TOTAL RANGE', 728, 188, 11, dim); t('330 km', 728, 219, 22, fg, 'center', 'num');
-        t('2', 285, 222, 12, dim); t('4', 258, 157, 12, dim); t('6', 285, 95, 12, dim); t('7', 388, 48, 12, dim);
-        t('0', 500, 48, 12, dim); t('60', 594, 95, 12, dim); t('120', 630, 157, 12, dim); t('180', 594, 222, 12, dim); t('240', 500, 279, 12, dim);
+        t('2', 275, 200, 12, dim); t('4', 265, 159, 12, dim); t('6', 325, 122, 12, dim); t('7', 340, 88, 12, dim);
+        t('0', 548, 88, 12, dim); t('60', 609, 119, 12, dim); t('120', 623, 159, 12, dim); t('180', 611, 203, 12, dim); t('240', 548, 238, 12, dim);
         t('D3', 444, 151, 42, accent, 'center', 'num'); t('128', 444, 203, 55, fg, 'center', 'num'); t('km/h', 444, 228, 14, dim);
         t('HYBRID SPORT', 444, 271, 13, accent);
         break;
@@ -414,7 +414,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.3.6';
+app.version = '1.3.7';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];

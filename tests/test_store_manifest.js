@@ -37,7 +37,7 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.3.6', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.3.7', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_vantage', 'cluster app starts with its dual-arc hybrid design');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
@@ -93,15 +93,15 @@ vantage.widgets.filter((widget) => widget.type === 'arc').forEach((widget) => {
 });
 const trackPixels = arcTracks.paint(vantageTracks, [139, 158, 179, 255]);
 assert(trackPixels.some((value, index) => index % 4 === 3 && value > 0), 'static gauge tracks paint visible pixels');
-assert.strictEqual(trackPixels[(285 * vantageTracks.w + 405) * 4 + 3], 0, 'the centre stays clear between the tracks');
+assert.strictEqual(trackPixels[(220 * vantageTracks.w + 480) * 4 + 3], 0, 'the centre stays clear between the tracks');
 const pixelAt = (x, y) => Array.from(trackPixels.subarray((y * vantageTracks.w + x) * 4, (y * vantageTracks.w + x) * 4 + 4));
-const rpmTrackPixel = pixelAt(9, 285), speedTrackPixel = pixelAt(801, 285);
+const rpmTrackPixel = pixelAt(9, 220), speedTrackPixel = pixelAt(951, 220);
 assert(rpmTrackPixel[3] > 0, 'the RPM track follows the left semicircle, aligned to the live shader');
 assert(speedTrackPixel[3] > 0, 'the speed track follows the right semicircle, aligned to the live shader');
 assert(rpmTrackPixel[0] > rpmTrackPixel[2], 'the RPM track retains its warm color');
 assert(speedTrackPixel[2] > speedTrackPixel[0], 'the speed track retains its cool color');
 assert.deepStrictEqual(vantageTracks.arcs.map((item) => item.start), [180, 0], 'track arcs keep the shader clock angles without rotation');
-assert.deepStrictEqual(vantageTracks.arcs.map((item) => item.r), [276, 276], 'static track radii match the shader centerline');
+assert.deepStrictEqual(vantageTracks.arcs.map((item) => item.r), [211, 211], 'static track radii match the shader centerline');
 assert(vantage.widgets.some((widget) => widget.type === 'atext' && widget.text === '{{speed}}'), 'Vantage Hybrid uses atlas text for its live speed readout');
 ['vantage_arc_tracks', 'vantage_battery_value', 'vantage_range_value'].forEach((id) => {
     assert.strictEqual(vantage.widgets.find((widget) => widget.id === id).conn, 1, id + ' stays within the cluster renderer layer budget');
