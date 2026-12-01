@@ -55,10 +55,10 @@ function draw(cv, name, x, y, w, h) {
             cv.fillRect(X(888 - xx - 3), Y(yy), Math.max(2, 3 * s), Math.max(2, 2 * s), i > 22 ? red : blue);
         }
         dial(136, 190, 37, 'BATTERY', '72%', blue); dial(752, 190, 37, 'RANGE', '330', blue);
-        t('M POWER', 444, 82, 15, fg, 'center', 'bold');
-        t('128', 444, 173, 68, fg, 'center', 'bold'); t('km/h', 444, 199, 14, dim);
-        t('D3', 444, 235, 29, blue, 'center', 'bold'); t('COMFORT', 444, 260, 11, dim);
-        t('FUEL  72%', 250, 302, 11, fg); t('OIL  88°', 638, 302, 11, fg);
+        text('M POWER', 444, 82, 15, FG, 'center', 'bold');
+        text('128', 444, 173, 68, FG, 'center', 'bold'); text('km/h', 444, 199, 14, DIM);
+        text('D3', 444, 235, 29, blue, 'center', 'bold'); text('COMFORT', 444, 260, 11, DIM);
+        text('FUEL  72%', 250, 302, 11, FG); text('OIL  88°', 638, 302, 11, FG);
     } else if (name === 'x5_halo') {
         // M Track: two clear, independent gauges; the center remains reserved for Waze.
         dial(300, 174, 81, 'SPEED', '128', A, 0.7);
@@ -73,8 +73,8 @@ function draw(cv, name, x, y, w, h) {
         dial(265, 183, 91, 'SPEED', '128', '#dce7f3', 0.7);
         dial(623, 183, 91, 'RPM x1000', '4.2', RED, 0.56);
         dial(112, 185, 34, 'BATTERY', '72%', '#77ccff'); dial(776, 185, 34, 'RANGE', '330', '#77ccff');
-        t('E46  M3', 444, 98, 16, fg, 'center', 'bold'); t('D3', 444, 204, 34, RED, 'center', 'bold');
-        t('COMFORT', 444, 235, 11, dim); t('ENGINE  92°  ·  OIL  88°', 444, 302, 11, fg);
+        text('E46  M3', 444, 98, 16, FG, 'center', 'bold'); text('D3', 444, 204, 34, RED, 'center', 'bold');
+        text('COMFORT', 444, 235, 11, DIM); text('ENGINE  92°  ·  OIL  88°', 444, 302, 11, FG);
     } else if (name === 'x5_vantage') {
         // M Hybrid: Waze has a reserved central window; speed and gear sit below it.
         dial(163, 178, 48, 'BATTERY', '72%', A); dial(725, 178, 48, 'RANGE', '330', A);
