@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner reported that custom cluster scales were too faint while the vehicle was stationary. **X5 Driver Display 1.3.1** raised the contrast of the resting arcs, but the owner's latest photo still shows live demo values with no arcs. **Version 1.3.2** adds a QR log entry to the app's Settings page so the renderer failure can be diagnosed from the car. The arc issue remains unresolved pending that log.
+The owner's QR log showed the cause of missing graphics: **Vantage Hybrid** requested 10 layers on one renderer connection, while this car's renderer allows 8 per connection. **X5 Driver Display 1.3.3** moves the isolated battery and range readouts onto a second connection; **Roadline** moves its text sheets there as well. This addresses the measured limit, but the updated designs still need a fresh check on the car. The renderer log also recorded temporary interruptions while BMW popups covered the cluster; those are separate from the layer limit.
 
 ## Install through MGU Store
 
@@ -89,6 +89,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
+- **X5 Driver Display 1.3.3** — Fix missing cluster graphics by spreading Vantage and Roadline across renderer connections within the car's per-connection layer limit. Needs confirmation on the target X5.
 - **X5 Driver Display 1.3.2** — Add an in-app QR log entry to diagnose the missing cluster arcs reported on the target X5.
 - **X5 Driver Display 1.3.1** — Increase the visibility of the stationary arc scales; the target X5 photo later confirmed the arcs are still missing.
 - **X5 Driver Display 1.3.0** — Add Vantage Hybrid, a dual-arc sport layout with hybrid battery, range, speed and engine RPM, using the renderer's atlas-text effect path. Fourteen original designs total. The target X5 still needs an in-car verification.

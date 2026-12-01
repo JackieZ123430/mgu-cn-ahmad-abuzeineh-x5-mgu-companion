@@ -265,6 +265,17 @@ function widgetsFor(d) {
         w.push(atlasText('vantage_mode', 960, 525, '{{mode}}', 'r_label', 'accent', 18));
         break;
     }
+    // cluster-render caps each client connection at eight layers. Keep the two
+    // isolated side readouts on a second socket so the Vantage centre stays whole.
+    if (d.kind === 'vantage') {
+        for (const id of ['vantage_battery_value', 'vantage_range_value']) {
+            const widget = w.find((item) => item.id === id);
+            if (widget) widget.conn = 1;
+        }
+    }
+    // Roadline's text sheets sit above its frame and speed bar. A second socket
+    // keeps those sheets together while the eight effect layers stay on socket 1.
+    if (d.kind === 'roadline') w.filter((item) => item.type === 'text').forEach((item) => { item.conn = 1; });
     return w;
 }
 
@@ -388,7 +399,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.3.2';
+app.version = '1.3.3';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];

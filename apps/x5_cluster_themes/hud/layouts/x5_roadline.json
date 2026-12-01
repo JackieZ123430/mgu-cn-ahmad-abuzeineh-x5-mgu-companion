@@ -108,7 +108,8 @@
       "text": "X5  ·  DRIVER DISPLAY",
       "font": "r_label",
       "color": "dim",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "speed",
@@ -121,7 +122,8 @@
       "text": "{{speed}}",
       "font": "n_speed",
       "color": "fg",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "speed_unit",
@@ -134,7 +136,8 @@
       "text": "{{u:speedLc}}",
       "font": "r_label",
       "color": "dim",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "gear",
@@ -147,7 +150,8 @@
       "text": "{{gearnum}}",
       "font": "n_gear",
       "color": "accent",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "gear_label",
@@ -160,7 +164,8 @@
       "text": "GEAR",
       "font": "r_label",
       "color": "dim",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "roadline_range_label",
@@ -173,7 +178,8 @@
       "text": "RANGE",
       "font": "r_label",
       "color": "dim",
-      "align": "left"
+      "align": "left",
+      "conn": 1
     },
     {
       "id": "roadline_range",
@@ -186,7 +192,8 @@
       "text": "{{range}} {{u:dist}}",
       "font": "c_val",
       "color": "fg",
-      "align": "left"
+      "align": "left",
+      "conn": 1
     },
     {
       "id": "roadline_battery_label",
@@ -199,7 +206,8 @@
       "text": "BATTERY",
       "font": "r_label",
       "color": "dim",
-      "align": "right"
+      "align": "right",
+      "conn": 1
     },
     {
       "id": "roadline_battery",
@@ -212,7 +220,8 @@
       "text": "{{hvSoc}}%",
       "font": "c_val",
       "color": "fg",
-      "align": "right"
+      "align": "right",
+      "conn": 1
     },
     {
       "id": "roadline_battery_bar",

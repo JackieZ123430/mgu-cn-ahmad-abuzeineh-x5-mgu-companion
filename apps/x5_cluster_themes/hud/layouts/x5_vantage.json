@@ -232,7 +232,8 @@
       "text": "{{hvSoc}}",
       "font": "c_val",
       "color": "fg",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "vantage_battery_unit",
@@ -273,7 +274,8 @@
       "text": "{{range}}",
       "font": "c_val",
       "color": "fg",
-      "align": "center"
+      "align": "center",
+      "conn": 1
     },
     {
       "id": "vantage_range_unit",
