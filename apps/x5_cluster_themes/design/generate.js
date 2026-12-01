@@ -12,9 +12,9 @@ const APP_FILE = path.join(ROOT, 'app.json');
 const LAYOUT_DIR = path.join(ROOT, 'hud', 'layouts');
 const PREVIEW_DIR = path.join(ROOT, 'hud', 'previews');
 const designs = [
-    { id: 'x5_apex', name: 'M Sport', tag: 'Sport · circular', color: '#ff4e72', kind: 'sport' },
-    { id: 'x5_halo', name: 'Neo Twin', tag: 'Modern · twin dials', color: '#40dcff', kind: 'twin' },
-    { id: 'x5_vantage', name: 'Hybrid Map', tag: 'Hybrid · centred map', color: '#a4fa65', kind: 'map' },
+    { id: 'x5_apex', name: 'M Power', tag: 'M · performance', color: '#4fb4ff', kind: 'sport' },
+    { id: 'x5_halo', name: 'M Track', tag: 'M · twin gauges', color: '#377dff', kind: 'twin' },
+    { id: 'x5_vantage', name: 'M Hybrid', tag: 'M · hybrid map', color: '#e82e38', kind: 'map' },
 ];
 
 const text = (id, x, y, w, h, value, font, color, align, toggle) => {
@@ -42,7 +42,7 @@ function base(name, theme, widgets, mapHole) {
         name,
         theme,
         packWaste: 12,
-        _about: 'Redesigned X5 read-only dashboard. High contrast, separated gauges, optional readings, and a centred Waze map window.',
+        _about: 'Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.',
         bottomStrip: { background: 'background', setting: 'keepStrip', visibleHeight: 660, coveredHeight: 720, clear: [587, 663, 39, 37] },
         widgets: [background].concat(widgets),
     };
@@ -52,17 +52,17 @@ function batteryDial(x, y, size, prefix) {
     const cx = x + size / 2;
     return [
         arc(prefix + '_ring', x, y, size, 'hvSoc', 100, 'accent', 9, 'showBattery'),
-        text(prefix + '_label', x, y + size * 0.39, size, 28, 'BATTERY', 'r_label', 'dim', 'center', 'showBattery'),
-        text(prefix + '_value', x, y + size * 0.49, size, 48, '{{hvSoc}}%', 'c_val', 'fg', 'center', 'showBattery'),
+        text(prefix + '_label', x, y + size * 0.19, size, 30, 'BATTERY', 'r_label', 'dim', 'center', 'showBattery'),
+        text(prefix + '_value', x, y + size * 0.40, size, 55, '{{hvSoc}}%', 'c_val', 'fg', 'center', 'showBattery'),
     ];
 }
 
 function rangeDial(x, y, size, prefix) {
     return [
         arc(prefix + '_ring', x, y, size, 'range', 600, 'accent', 8),
-        text(prefix + '_label', x, y + size * 0.39, size, 28, 'RANGE', 'r_label', 'dim'),
-        text(prefix + '_value', x, y + size * 0.49, size, 48, '{{range}}', 'c_val', 'fg'),
-        text(prefix + '_unit', x, y + size * 0.68, size, 24, '{{u:distLc}}', 'r_label', 'dim'),
+        text(prefix + '_label', x, y + size * 0.19, size, 30, 'RANGE', 'r_label', 'dim'),
+        text(prefix + '_value', x, y + size * 0.40, size, 55, '{{range}}', 'c_val', 'fg'),
+        text(prefix + '_unit', x, y + size * 0.73, size, 30, '{{u:distLc}}', 'r_label', 'dim'),
     ];
 }
 
@@ -75,42 +75,70 @@ function infoWidgets() {
     ];
 }
 
+function mPowerWidgets() {
+    return [
+        text('m_power_wordmark', 220, 75, 210, 55, 'M POWER', 'c_val', 'fg', 'left'),
+        { id: 'm_power_stripe', type: 'stripe', class: 'content', z: 4, x: 222, y: 132, w: 100, h: 10 },
+    ];
+}
+
 function widgetsFor(d) {
     const w = [];
+    w.push(...mPowerWidgets());
     if (d.kind === 'sport') {
-        w.push(arc('speed_ring', 700, 72, 520, 'speed', 260, 'accent', 14, '!mapUp'));
-        w.push(...batteryDial(350, 220, 230, 'sport_battery'));
-        w.push(...rangeDial(1340, 220, 230, 'sport_range'));
-        w.push(text('speed', 790, 230, 340, 126, '{{speed}}', 'n_speed', 'fg', 'center', '!mapUp'));
-        w.push(text('speed_unit', 815, 354, 290, 30, '{{u:speedLc}}', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(text('gear', 840, 386, 240, 84, '{{gearnum}}', 'n_gear', 'accent', 'center', '!mapUp'));
-        w.push(text('mode', 760, 482, 400, 30, '{{mode}}', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(...infoWidgets());
+        // M Power: a rev arc around a large central speed. With Waze open, the arc and
+        // primary readout yield the centre to the map; compact speed/gear return below it.
+        w.push(arc('rev_ring', 700, 48, 520, 'rpm', 7000, 'accent', 15, '!mapUp'));
+        w.push(...batteryDial(335, 238, 220, 'sport_battery'));
+        w.push(...rangeDial(1365, 238, 220, 'sport_range'));
+        w.push(text('rpm_label', 820, 105, 280, 30, 'ENGINE RPM', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('rpm_value', 820, 136, 280, 55, '{{rpm}}', 'c_val', 'fg', 'center', '!mapUp'));
+        w.push(text('speed', 790, 220, 340, 192, '{{speed}}', 'n_speed', 'fg', 'center', '!mapUp'));
+        w.push(text('speed_unit', 815, 414, 290, 30, '{{u:speedLc}}', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('gear', 840, 446, 240, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', '!mapUp'));
+        w.push(text('mode', 760, 532, 400, 30, '{{mode}}', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('map_speed', 800, 453, 320, 112, '{{speed}}', 'c_speed', 'fg', 'center', 'mapUp'));
+        w.push(text('map_speed_unit', 825, 565, 270, 30, '{{u:speedLc}}', 'r_label', 'dim', 'center', 'mapUp'));
+        w.push(text('map_gear', 850, 597, 220, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
+        w.push(text('map_mode', 790, 683, 340, 30, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
+        w.push(text('clock', 1510, 105, 270, 55, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
+        w.push(text('coolant', 350, 610, 390, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('oil', 1180, 610, 390, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     } else if (d.kind === 'twin') {
-        w.push(arc('speed_ring', 350, 160, 350, 'speed', 260, 'accent', 12, '!mapUp'));
-        w.push(arc('rpm_ring', 1220, 160, 350, 'rpm', 7000, 'hot', 12, '!mapUp'));
-        w.push(...batteryDial(150, 275, 170, 'twin_battery'));
-        w.push(...rangeDial(1600, 275, 170, 'twin_range'));
-        w.push(text('speed_label', 375, 270, 300, 28, 'SPEED', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(text('speed', 375, 302, 300, 84, '{{speed}}', 'n_speed', 'fg', 'center', '!mapUp'));
-        w.push(text('speed_unit', 390, 382, 270, 26, '{{u:speedLc}}', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(text('rpm_label', 1245, 270, 300, 28, 'ENGINE RPM', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(text('rpm', 1245, 302, 300, 84, '{{rpm}}', 'c_val', 'fg', 'center', '!mapUp'));
-        w.push(text('rpm_unit', 1260, 382, 270, 26, 'RPM', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(text('gear', 850, 290, 220, 98, '{{gearnum}}', 'n_gear', 'accent', 'center', '!mapUp'));
-        w.push(text('mode', 790, 410, 340, 30, '{{mode}}', 'r_label', 'dim', 'center', '!mapUp'));
-        w.push(...infoWidgets());
+        // Keep both large dials in the wings, visible beside (not under) the Waze window.
+        w.push(arc('speed_ring', 350, 145, 350, 'speed', 260, 'accent', 13));
+        w.push(arc('rpm_ring', 1220, 145, 350, 'rpm', 7000, 'hot', 13));
+        w.push(...batteryDial(145, 285, 170, 'twin_battery'));
+        w.push(...rangeDial(1605, 285, 170, 'twin_range'));
+        w.push(text('speed_label', 375, 252, 300, 30, 'SPEED', 'r_label', 'dim'));
+        w.push(text('speed', 375, 282, 300, 112, '{{speed}}', 'c_speed', 'fg'));
+        w.push(text('speed_unit', 390, 396, 270, 30, '{{u:speedLc}}', 'r_label', 'dim'));
+        w.push(text('rpm_label', 1245, 252, 300, 30, 'ENGINE RPM', 'r_label', 'dim'));
+        w.push(text('rpm', 1245, 282, 300, 55, '{{rpm}}', 'c_val', 'fg'));
+        w.push(text('rpm_unit', 1260, 339, 270, 30, 'RPM', 'r_label', 'dim'));
+        w.push(text('gear', 850, 466, 220, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
+        w.push(text('mode', 790, 551, 340, 30, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
+        w.push(text('gear_clear', 850, 485, 220, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', '!mapUp'));
+        w.push(text('mode_clear', 790, 570, 340, 30, '{{mode}}', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('clock', 1510, 88, 270, 55, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
+        w.push(text('coolant', 250, 615, 390, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('oil', 1280, 615, 390, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     } else {
-        // The map has its own reserved centre opening; side dials and speed below it never obscure the route.
-        w.push(...batteryDial(270, 215, 220, 'map_battery'));
-        w.push(...rangeDial(1430, 215, 220, 'map_range'));
-        w.push(text('speed', 770, 475, 380, 112, '{{speed}}', 'n_speed', 'fg'));
-        w.push(text('speed_unit', 810, 575, 300, 28, '{{u:speedLc}}', 'r_label', 'dim'));
-        w.push(text('gear', 820, 608, 130, 48, '{{gearnum}}', 'n_gear', 'accent'));
-        w.push(text('mode', 970, 625, 260, 26, '{{mode}}', 'r_label', 'dim'));
-        w.push(text('clock', 1510, 145, 270, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 250, 515, 320, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1350, 515, 320, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        // Map first: its own window, twin hybrid gauges at the sides, and speed/gear below the map.
+        w.push(...batteryDial(265, 220, 220, 'map_battery'));
+        w.push(...rangeDial(1435, 220, 220, 'map_range'));
+        w.push(arc('speed_ring', 700, 42, 520, 'speed', 260, 'accent', 13, '!mapUp'));
+        w.push(text('speed', 790, 220, 340, 192, '{{speed}}', 'n_speed', 'fg', 'center', '!mapUp'));
+        w.push(text('speed_unit', 815, 414, 290, 30, '{{u:speedLc}}', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('gear', 840, 446, 240, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', '!mapUp'));
+        w.push(text('mode', 760, 532, 400, 30, '{{mode}}', 'r_label', 'dim', 'center', '!mapUp'));
+        w.push(text('map_speed', 800, 453, 320, 112, '{{speed}}', 'c_speed', 'fg', 'center', 'mapUp'));
+        w.push(text('map_speed_unit', 825, 565, 270, 30, '{{u:speedLc}}', 'r_label', 'dim', 'center', 'mapUp'));
+        w.push(text('map_gear', 850, 597, 220, 83, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
+        w.push(text('map_mode', 790, 683, 340, 30, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
+        w.push(text('clock', 1510, 105, 270, 55, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
+        w.push(text('coolant', 270, 570, 350, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('oil', 1300, 570, 350, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     }
     return w;
 }
@@ -128,39 +156,45 @@ function preview(d, width, height) {
     const dial = (cx, cy, rad, label, value, color) => {
         ring(cx, cy, rad, 0, 360, track, 4);
         ring(cx, cy, rad, 225, 465, color, 5);
-        t(label, cx, cy - 12, 10, dim, 'center', 'bold');
-        t(value, cx, cy + 12, 20, fg, 'center', 'num');
+        t(label, cx, cy - 25, 10, dim, 'center', 'bold');
+        t(value, cx, cy + 12, 18, fg, 'center', 'num');
     };
     cv.clear('#000000');
     f(38, 30, 3, 250, accent);
     f(75, 63, 738, 2, '#29333f');
-    t(d.name.toUpperCase(), 74, 54, 17, '#c4cfdd', 'left', 'bold');
+    t('M POWER', 74, 54, 17, '#c4cfdd', 'left', 'bold');
     t('X5 DRIVER DISPLAY', 810, 54, 11, accent, 'right', 'label');
     t('5:34 PM', 810, 88, 17, fg, 'right', 'bold');
+    const mstripe = (x, y, ww) => {
+        f(x, y, ww / 3, 7, '#4fb4ff'); f(x + ww / 3, y, ww / 3, 7, '#3057c9'); f(x + 2 * ww / 3, y, ww / 3, 7, '#e82e38');
+    };
+    mstripe(78, 70, 90);
     if (d.kind === 'sport') {
-        ring(444, 175, 108, 0, 360, track, 9); ring(444, 175, 108, 225, 450, accent, 9);
-        dial(180, 180, 43, 'BATTERY', '72%', accent);
-        dial(708, 180, 43, 'RANGE', '330', accent);
-        t('128', 444, 177, 67, fg, 'center', 'num'); t('km/h', 444, 200, 15, dim);
-        t('D', 444, 232, 27, accent, 'center', 'num'); t('COMFORT', 444, 258, 12, dim);
-        t('ENGINE  92°', 300, 292, 13, fg); t('OIL  88°', 588, 292, 13, fg);
+        ring(444, 190, 110, 225, 495, accent, 10); ring(444, 190, 110, 430, 495, '#e82e38', 10);
+        dial(180, 200, 43, 'BATTERY', '72%', accent);
+        dial(708, 200, 43, 'RANGE', '330', accent);
+        t('M POWER', 444, 93, 15, fg, 'center', 'bold');
+        t('4200 RPM', 444, 119, 12, dim); t('128', 444, 197, 63, fg, 'center', 'num'); t('km/h', 444, 222, 15, dim);
+        t('D', 444, 251, 24, accent, 'center', 'num'); t('COMFORT', 444, 274, 11, dim);
+        t('ENGINE  92°', 302, 306, 12, fg); t('OIL  88°', 586, 306, 12, fg);
     } else if (d.kind === 'twin') {
         dial(300, 174, 81, 'SPEED', '128', accent);
-        ring(588, 174, 81, 0, 360, track, 9); ring(588, 174, 81, 225, 440, '#ff4e72', 9);
+        ring(588, 174, 81, 225, 270, track, 9); ring(588, 174, 81, 225, 390, '#e82e38', 9);
         t('ENGINE RPM', 588, 163, 10, dim); t('4200', 588, 191, 20, fg, 'center', 'num');
         dial(110, 183, 38, 'BATTERY', '72%', accent); dial(778, 183, 38, 'RANGE', '330', accent);
-        t('D', 444, 179, 35, accent, 'center', 'num'); t('COMFORT', 444, 204, 11, dim);
-        t('ENGINE  92°', 320, 292, 12, fg); t('OIL  88°', 565, 292, 12, fg);
+        t('M POWER', 444, 93, 14, fg, 'center', 'bold');
+        t('D', 444, 239, 31, accent, 'center', 'num'); t('COMFORT', 444, 266, 11, dim);
+        t('ENGINE  92°', 302, 306, 12, fg); t('OIL  88°', 586, 306, 12, fg);
     } else {
         dial(163, 178, 48, 'BATTERY', '72%', accent); dial(725, 178, 48, 'RANGE', '330', accent);
-        r(300, 93, 288, 114, 18, '#526072', 1);
-        f(310, 103, 268, 94, '#070b10');
+        r(300, 83, 288, 112, 18, '#526072', 1);
+        f(310, 93, 268, 92, '#070b10');
         const road = '#7192a6';
-        cv.polyline([[335 * s, 179 * s], [375 * s, 154 * s], [409 * s, 162 * s], [450 * s, 127 * s], [492 * s, 139 * s], [550 * s, 111 * s]], 5 * s, road);
-        cv.polyline([[355 * s, 108 * s], [389 * s, 137 * s], [382 * s, 165 * s], [411 * s, 196 * s]], 3 * s, '#546e82');
-        t('WAZE MAP WINDOW', 444, 153, 12, '#d4e1e9', 'center', 'bold');
-        t('128', 444, 245, 49, fg, 'center', 'num'); t('km/h', 444, 266, 13, dim);
-        t('D', 444, 290, 24, accent, 'center', 'num');
+        cv.polyline([[335 * s, 164 * s], [375 * s, 139 * s], [409 * s, 149 * s], [450 * s, 116 * s], [492 * s, 132 * s], [550 * s, 101 * s]], 5 * s, road);
+        cv.polyline([[355 * s, 98 * s], [389 * s, 127 * s], [382 * s, 155 * s], [411 * s, 180 * s]], 3 * s, '#546e82');
+        t('M POWER', 444, 64, 14, fg, 'center', 'bold');
+        t('128', 444, 234, 47, fg, 'center', 'num'); t('km/h', 444, 254, 13, dim);
+        t('D', 444, 281, 23, accent, 'center', 'num'); t('ENGINE  92°   ·   OIL  88°', 444, 312, 11, fg);
     }
     const png = zlib.deflateSync(Buffer.from(cv.d));
     return { w: width, h: height, z: png.toString('base64') };
@@ -168,7 +202,7 @@ function preview(d, width, height) {
 
 function writeJson(file, value) { fs.writeFileSync(file, JSON.stringify(value, null, 2) + '\n'); }
 
-const mapHole = [700, 180, 520, 300];
+const mapHole = [700, 160, 520, 290];
 for (const d of designs) {
     writeJson(path.join(LAYOUT_DIR, d.id + '.json'), base(d.name, d.id, widgetsFor(d), mapHole));
     writeJson(path.join(PREVIEW_DIR, d.id + '.json'), { big: preview(d, 888, 333), small: preview(d, 280, 105) });
@@ -182,8 +216,8 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
-app.description = 'Three redesigned, read-only cluster dashboards with optional hybrid readings and centred Waze map';
-app.version = '1.4.0';
+app.description = 'Three sporty BMW M-inspired, read-only cluster designs with hybrid readings and a centred Waze map';
+app.version = '1.5.0';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [
@@ -192,6 +226,8 @@ const extras = [
     { key: 'showTemps', label: 'Show engine and oil temperature', type: 'bool', default: true },
 ];
 app.settings = app.settings.filter((s) => !extras.some((x) => x.key === s.key));
+// This app intentionally has no holiday option: seasonal bulb strings looked decorative rather than sporty.
+app.settings = app.settings.filter((s) => s.key !== 'holiday');
 const mapIndex = app.settings.findIndex((s) => s.key === 'mapInTheme');
 app.settings.splice.apply(app.settings, [mapIndex < 0 ? app.settings.length : mapIndex + 1, 0].concat(extras));
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];

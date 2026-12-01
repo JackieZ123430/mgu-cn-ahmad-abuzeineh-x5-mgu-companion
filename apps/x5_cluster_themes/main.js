@@ -39,9 +39,9 @@ mgu.run({
         new Page(ctx, hud, {
             title: ctx.spec.title, what: 'cluster',
             look: { name: 'Designs', style: 'hero', tags: {
-                x5_apex: 'Sport · circular',
-                x5_halo: 'Modern · twin dials',
-                x5_vantage: 'Hybrid · centred map',
+                x5_apex: 'M · performance',
+                x5_halo: 'M · twin gauges',
+                x5_vantage: 'M · hybrid map',
             } },
             tabs: ['look', 'map', 'settings'],
             settings: ['units', 'showClock', 'showBattery', 'showTemps', 'keepStrip', 'autoStart', 'demo'],

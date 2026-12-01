@@ -1,8 +1,8 @@
 {
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
-  "description": "Three redesigned, read-only cluster dashboards with optional hybrid readings and centred Waze map",
-  "version": "1.4.0",
+  "description": "Three sporty BMW M-inspired, read-only cluster designs with hybrid readings and a centred Waze map",
+  "version": "1.5.0",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,
@@ -122,15 +122,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -154,15 +154,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -179,15 +179,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -204,15 +204,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -233,15 +233,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -262,15 +262,15 @@
         ],
         [
           "x5_apex",
-          "M Sport"
+          "M Power"
         ],
         [
           "x5_halo",
-          "Neo Twin"
+          "M Track"
         ],
         [
           "x5_vantage",
-          "Hybrid Map"
+          "M Hybrid"
         ]
       ],
       "reset": 2
@@ -293,7 +293,8 @@
       "key": "mapInTheme",
       "label": "Show Waze map inside the theme",
       "type": "bool",
-      "default": false
+      "default": false,
+      "reset": 3
     },
     {
       "key": "showClock",
@@ -706,38 +707,6 @@
       "label": "Leave room for the driver camera",
       "type": "bool",
       "default": false
-    },
-    {
-      "key": "holiday",
-      "label": "Holiday editions",
-      "type": "choice",
-      "default": "auto",
-      "options": [
-        [
-          "auto",
-          "Auto, by the date"
-        ],
-        [
-          "off",
-          "Off"
-        ],
-        [
-          "xmas",
-          "Christmas"
-        ],
-        [
-          "thanks",
-          "Thanksgiving"
-        ],
-        [
-          "newyear",
-          "New Year"
-        ],
-        [
-          "july4",
-          "Fourth of July"
-        ]
-      ]
     },
     {
       "key": "warnOil",
