@@ -83,7 +83,7 @@ assert(digitalDash, 'M Digital draws the dashboard scales in one shader layer');
 assert.deepStrictEqual(digitalDash.ticks, [26, 20], 'M Digital uses 46 scale intervals');
 assert(digital.widgets.some((widget) => widget.type === 'text' && widget.text === '{{speed}}'), 'M Digital has a live speed readout');
 const halo = readJson('apps/x5_cluster_themes/hud/layouts/x5_halo.json');
-assert(halo.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'speed'), 'M Track has a live speed arc');
+assert(halo.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'rpm'), 'M Track has a live RPM arc');
 assert(halo.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'hvSoc'), 'M Track has a hybrid battery arc');
 const classic = readJson('apps/x5_cluster_themes/hud/layouts/x5_classic.json');
 assert(classic.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'rpm'), 'E46 Classic has a live RPM dial');
