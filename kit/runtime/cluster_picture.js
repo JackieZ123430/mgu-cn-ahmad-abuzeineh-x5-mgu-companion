@@ -51,7 +51,8 @@ function draw(cv, name, x, y, w, h) {
         line(278, 278, 374, 278, 2, blue); line(610, 278, 514, 278, 2, red);
         for (let i = 0; i < 26; i++) {
             const yy = 122 + i * 4.5, xx = 216 + Math.abs(yy - 218) * 0.2;
-            f(xx, yy, 3, 2, i > 22 ? red : blue); f(888 - xx - 3, yy, 3, 2, i > 22 ? red : blue);
+            cv.fillRect(X(xx), Y(yy), Math.max(2, 3 * s), Math.max(2, 2 * s), i > 22 ? red : blue);
+            cv.fillRect(X(888 - xx - 3), Y(yy), Math.max(2, 3 * s), Math.max(2, 2 * s), i > 22 ? red : blue);
         }
         dial(136, 190, 37, 'BATTERY', '72%', blue); dial(752, 190, 37, 'RANGE', '330', blue);
         t('M POWER', 444, 82, 15, fg, 'center', 'bold');
