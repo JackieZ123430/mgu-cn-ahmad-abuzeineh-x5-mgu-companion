@@ -12,7 +12,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
-- **X5 Driver Display:** fourteen original instrument-cluster designs, including a hybrid-sport dual-arc view. Original bottom-strip readouts are covered by default; you can keep them visible in Settings. Automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
+- **X5 Driver Display 1.4.0:** replaces the older cluster designs with three distinct layouts: **M Sport** with a large speed ring, **Neo Twin** with circular speed and RPM dials, and **Hybrid Map** with a centred Waze window. Separate switches control the clock, hybrid battery gauge, and engine/oil temperatures. All layouts can host the centred map when compatible Waze-on-Cluster software is present. Live front/side/rear camera video and turn-signal state are not exposed to this app. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
 
 <p align="center">
   <img src="docs/preview/speed.png" alt="X5 Drive speed screen, desktop preview with DEMO badge" width="100%"><br>
@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-The owner's QR log showed the cause of missing graphics: **Vantage Hybrid** requested 10 layers on one renderer connection, while this car's renderer allows 8 per connection. **X5 Driver Display 1.3.3** moves the isolated battery and range readouts onto a second connection; **Roadline** moves its text sheets there as well. Version **1.3.4** added static gauge tracks and vector picker previews. The owner's 1.3.5 in-car photo showed that the static tracks had been rotated by 90 degrees in the wrong direction. Version **1.3.6** removes that conversion, matches the renderer's clockwise-from-12 angle convention and centerline radius, and increases the resting track contrast. The latest fix passes the renderer geometry and app checks; the owner still needs to verify its appearance on the car. The renderer log also recorded temporary interruptions while BMW popups covered the cluster; those are separate from the layer limit.
+Previous versions had too many similar layouts and the owner reported overlapping numbers and weak colors. Version 1.4.0 replaces the picker with three newly drawn compositions, simplifies each gauge group, and adds separate display switches and centred map support. The updated drawings have not been seen on the target car yet; its cluster geometry, color brightness and signal availability still need an in-car check.
 
 ## Install through MGU Store
 
@@ -88,6 +88,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 
 ## Version history
 
+- **X5 Driver Display 1.4.0** — Replace the 14 earlier looks with M Sport, Neo Twin and Hybrid Map; add independent clock, battery and engine/oil temperature switches; reserve a central Waze map window in all three layouts.
 - **X5 Driver Display 1.3.8** — Cover the original BMW bottom-strip readings by default and keep a clear opening for the seat-belt warning; restore the original strip with the existing setting.
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
 - **X5 Driver Display 1.3.6** — Remove the incorrect 90-degree rotation from the static gauge tracks, match their radius to the live shader, and strengthen the warm RPM and cool speed colors after the owner's in-car check showed the prior fix was still wrong.

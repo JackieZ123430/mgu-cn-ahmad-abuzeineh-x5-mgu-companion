@@ -1,8 +1,8 @@
 {
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
-  "description": "Original, read-only driver display designs for BMW X5 iDrive 7 MGU",
-  "version": "1.3.8",
+  "description": "Three redesigned, read-only cluster dashboards with optional hybrid readings and centred Waze map",
+  "version": "1.4.0",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,
@@ -114,146 +114,58 @@
       "key": "hudLayout",
       "label": "Driver display design",
       "type": "choice",
-      "default": "x5_vantage",
+      "default": "x5_apex",
       "options": [
         [
           "off",
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "byMode",
       "label": "Change with SPORT / COMFORT / ECO PRO",
       "type": "bool",
       "default": false,
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "inComfort",
       "label": "In Comfort",
       "type": "choice",
-      "default": "x5_roadline",
+      "default": "x5_halo",
       "options": [
         [
           "off",
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "inSport",
@@ -266,132 +178,44 @@
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "inEco",
       "label": "In Eco Pro",
       "type": "choice",
-      "default": "x5_touring",
+      "default": "x5_halo",
       "options": [
         [
           "off",
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "inHybrid",
@@ -408,63 +232,19 @@
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "inElectric",
@@ -481,83 +261,57 @@
           "BMW's original display"
         ],
         [
-          "x5_essence",
-          "Essence"
-        ],
-        [
-          "x5_horizon",
-          "Horizon"
-        ],
-        [
-          "x5_pulse",
-          "Pulse"
-        ],
-        [
-          "x5_split",
-          "Split"
-        ],
-        [
-          "x5_hybrid",
-          "Hybrid Flow"
-        ],
-        [
-          "x5_digital",
-          "Digital"
-        ],
-        [
-          "x5_touring",
-          "Touring"
-        ],
-        [
-          "x5_vector",
-          "Vector"
-        ],
-        [
-          "x5_night",
-          "Night"
-        ],
-        [
-          "x5_precision",
-          "Precision"
+          "x5_apex",
+          "M Sport"
         ],
         [
           "x5_halo",
-          "Halo Hybrid"
-        ],
-        [
-          "x5_apex",
-          "Apex Sport"
-        ],
-        [
-          "x5_roadline",
-          "Roadline"
+          "Neo Twin"
         ],
         [
           "x5_vantage",
-          "Vantage Hybrid"
+          "Hybrid Map"
         ]
       ],
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "keepStrip",
       "label": "Leave BMW's bottom strip clear",
       "type": "bool",
       "default": false,
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "autoStart",
       "label": "Start with the car",
       "type": "bool",
       "default": false,
-      "reset": 1
+      "reset": 2
     },
     {
       "key": "mapInTheme",
       "label": "Show Waze map inside the theme",
       "type": "bool",
       "default": false
+    },
+    {
+      "key": "showClock",
+      "label": "Show clock on the cluster",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showBattery",
+      "label": "Show hybrid battery gauge",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "showTemps",
+      "label": "Show engine and oil temperature",
+      "type": "bool",
+      "default": true
     },
     {
       "key": "units",
@@ -1386,7 +1140,7 @@
           "Off"
         ]
       ],
-      "reset": 1
+      "reset": 2
     }
   ],
   "config": {

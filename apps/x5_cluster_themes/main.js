@@ -39,15 +39,12 @@ mgu.run({
         new Page(ctx, hud, {
             title: ctx.spec.title, what: 'cluster',
             look: { name: 'Designs', style: 'hero', tags: {
-                x5_essence: 'Clear · balanced', x5_horizon: 'Wide · calm', x5_pulse: 'Live · compact',
-                x5_split: 'Dual · modern', x5_hybrid: 'EV · battery', x5_digital: 'Large · direct',
-                x5_touring: 'Trip · range', x5_vector: 'Angular · clean', x5_night: 'Amber · dim',
-                x5_precision: 'Fine · focused', x5_halo: 'Twin rings · hybrid',
-                x5_apex: 'Sport · focused', x5_roadline: 'Wide · geometric',
-                x5_vantage: 'Hybrid · dual scale',
+                x5_apex: 'Sport · circular',
+                x5_halo: 'Modern · twin dials',
+                x5_vantage: 'Hybrid · centred map',
             } },
-            tabs: ['look', 'settings'],
-            settings: ['units', 'keepStrip', 'autoStart', 'demo'],
+            tabs: ['look', 'map', 'settings'],
+            settings: ['units', 'showClock', 'showBattery', 'showTemps', 'keepStrip', 'autoStart', 'demo'],
             // the drive mode check's candidates this app's app.json listens to (issue #8; shared/hud.js modeDiagLines)
             modeCheck: ['HMI', 'MDrive', 'Engine', 'Sport2'],
         }).start();
