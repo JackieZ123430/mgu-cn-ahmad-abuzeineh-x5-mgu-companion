@@ -4,12 +4,15 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { Recorder } = require('../kit/runtime/record');
+const clusterPicture = require('../kit/runtime/cluster_picture');
 
 const root = path.resolve(__dirname, '..');
 const readJson = (name) => JSON.parse(fs.readFileSync(path.join(root, name), 'utf8'));
 const catalog = readJson('mgu-repo.json');
 const app = readJson('apps/x5_drive/app.json');
 const clusterApp = readJson('apps/x5_cluster_themes/app.json');
+const arcTracks = require('../kit/runtime/arc_tracks');
 
 assert.strictEqual(catalog.schema, 1, 'MGU Store catalog schema');
 assert.strictEqual(catalog.apps.path, 'apps/*', 'catalog app path');
@@ -34,7 +37,7 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.3.3', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.3.4', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_vantage', 'cluster app starts with its dual-arc hybrid design');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
@@ -50,6 +53,10 @@ assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'demo')
 const designOptions = clusterApp.settings.find((setting) => setting.key === 'hudLayout').options.filter((choice) => choice[0] !== 'off');
 assert.strictEqual(designOptions.length, 14, 'cluster app offers fourteen original designs');
 designOptions.forEach(([id]) => {
+    const picker = new Recorder(1000, 375);
+    clusterPicture.draw(picker, id, 0, 0, 1000, 375);
+    assert(picker.n > 0, 'cluster picker has a vector preview: ' + id);
+    assert.strictEqual(picker.images.size, 0, 'cluster picker does not depend on unsupported bitmap layers: ' + id);
     const layout = readJson('apps/x5_cluster_themes/hud/layouts/' + id + '.json');
     layout.widgets.filter((widget) => widget.font).forEach((widget) => {
         assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/hud/fonts', widget.font + '.json')), 'font exists: ' + widget.font);
@@ -77,8 +84,18 @@ assert(halo.widgets.some((widget) => widget.type === 'arc' && widget.signal === 
 const vantage = readJson('apps/x5_cluster_themes/hud/layouts/x5_vantage.json');
 assert(vantage.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'rpm'), 'Vantage Hybrid has a live engine RPM arc');
 assert(vantage.widgets.some((widget) => widget.type === 'arc' && widget.signal === 'speed'), 'Vantage Hybrid has a live speed arc');
+const vantageTracks = vantage.widgets.find((widget) => widget.type === 'arcTrack');
+assert(vantageTracks, 'Vantage Hybrid has a static gauge-track fallback');
+assert.strictEqual(vantageTracks.conn, 1, 'Vantage gauge tracks stay within the renderer layer budget');
+assert.strictEqual(vantageTracks.arcs.length, 2, 'Vantage shows separate RPM and speed tracks');
+vantage.widgets.filter((widget) => widget.type === 'arc').forEach((widget) => {
+    assert.deepStrictEqual(widget.trackColor, [0, 0, 0, 0], widget.id + ' leaves the static segmented track visible');
+});
+const trackPixels = arcTracks.paint(vantageTracks, [139, 158, 179, 255]);
+assert(trackPixels.some((value, index) => index % 4 === 3 && value > 0), 'static gauge tracks paint visible pixels');
+assert.strictEqual(trackPixels[(285 * vantageTracks.w + 405) * 4 + 3], 0, 'the centre stays clear between the tracks');
 assert(vantage.widgets.some((widget) => widget.type === 'atext' && widget.text === '{{speed}}'), 'Vantage Hybrid uses atlas text for its live speed readout');
-['vantage_battery_value', 'vantage_range_value'].forEach((id) => {
+['vantage_arc_tracks', 'vantage_battery_value', 'vantage_range_value'].forEach((id) => {
     assert.strictEqual(vantage.widgets.find((widget) => widget.id === id).conn, 1, id + ' stays within the cluster renderer layer budget');
 });
 const roadline = readJson('apps/x5_cluster_themes/hud/layouts/x5_roadline.json');

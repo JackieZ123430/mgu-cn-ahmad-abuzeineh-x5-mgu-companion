@@ -15,12 +15,13 @@
  *       settings: ['units', 'clock', ...],          // the Settings tab's rows, in order
  *   }).start();
  *
- * Theme pictures: previews.js (shot on the bench by tools/previews.py; the centre screen can't draw our
- * cluster-render themes live). Plain Node 8 (the car's 8.16.2).
+ * Cluster picker previews are vectors (cluster_picture.js), since the Store's native renderer can't draw
+ * the embedded bitmap images used by the HUD preview path. Plain Node 8 (the car's 8.16.2).
  */
 const G = require('./kit/gauges');
 const themes = require('./kit/themes');
 const previews = require('./previews');
+const clusterPicture = require('./kit/cluster_picture');
 const sensors = require('./sensors');
 const visible = require('./visible');
 const badges = require('./badges');
@@ -316,12 +317,15 @@ class Page {
 
     tag(v) { return v === 'off' ? 'stock ' + this.cfg.what : (this.cfg.look.tags || {})[v] || ''; }
 
-    /** A theme's picture (black when there is none: BMW's own, or a build without previews). */
+    /** A theme's picture; cluster previews are vectors because the Store renderer has no bitmap-image operation. */
     picture(cv, name, size, x, y, w, h) {
         cv.roundRect(x, y, w, h, 10, '#000000');
-        const p = name !== 'off' && previews.get(name, size);
-        if (p) cv.image(p.id, x, y, w, h);
-        else cv.text(name === 'off' ? "BMW's own " + this.cfg.what : this.layoutName(name), x + w / 2, y + h / 2 + 7, 18, C.dim, { align: 'center', literal: true });
+        if (name !== 'off' && this.cfg.look.style === 'hero') clusterPicture.draw(cv, name, x, y, w, h);
+        else {
+            const p = name !== 'off' && previews.get(name, size);
+            if (p) cv.image(p.id, x, y, w, h);
+            else cv.text(name === 'off' ? "BMW's own " + this.cfg.what : this.layoutName(name), x + w / 2, y + h / 2 + 7, 18, C.dim, { align: 'center', literal: true });
+        }
         cv.strokeRoundRect(x, y, w, h, 10, 1, '#ffffff10');
     }
 

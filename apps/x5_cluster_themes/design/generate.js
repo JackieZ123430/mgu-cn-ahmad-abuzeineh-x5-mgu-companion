@@ -239,9 +239,16 @@ function widgetsFor(d) {
         break;
     case 'vantage':
         // A plug-in hybrid sport face: opposed RPM and speed arcs frame the live gear and speed.
+        // Static segmented tracks use the image path; the shaders above them only paint live values.
+        // This keeps the dials visible at zero and if an effect layer is unavailable on a given MGU build.
+        w.push({ id: 'vantage_arc_tracks', type: 'arcTrack', class: 'content', z: 1, x: 555, y: 40, w: 810, h: 570,
+            color: 'arcTrack', arcs: [
+                { cx: 285, cy: 285, r: 278, width: 14, start: 180, sweep: 180, segments: 40, gap: 1 },
+                { cx: 525, cy: 285, r: 278, width: 14, start: 0, sweep: 180, segments: 40, gap: 1 },
+            ], conn: 1 });
         // Dynamic values use atlas text, avoiding dependence on image text layers on the cluster.
-        w.push(arc('vantage_rpm', 555, 40, 570, 'rpm', 7000, 'hot', 180, 180, 10));
-        w.push(arc('vantage_speed', 795, 40, 570, 'speed', 260, 'accent', 0, 180, 10));
+        w.push(Object.assign(arc('vantage_rpm', 555, 40, 570, 'rpm', 7000, 'hot', 180, 180, 10), { trackColor: [0, 0, 0, 0] }));
+        w.push(Object.assign(arc('vantage_speed', 795, 40, 570, 'speed', 260, 'accent', 0, 180, 10), { trackColor: [0, 0, 0, 0] }));
         w.push(meter('vantage_battery_bar', 225, 408, 180, 7, 'hvSoc', 100));
         w.push(text('vantage_rpm_title', 405, 350, 145, 28, 'RPM x1000', 'r_label', 'dim', 'right'));
         w.push(text('vantage_rpm_2', 620, 500, 50, 26, '2', 'r_label', 'dim'));
@@ -268,6 +275,8 @@ function widgetsFor(d) {
     // cluster-render caps each client connection at eight layers. Keep the two
     // isolated side readouts on a second socket so the Vantage centre stays whole.
     if (d.kind === 'vantage') {
+        const tracks = w.find((item) => item.id === 'vantage_arc_tracks');
+        if (tracks) tracks.conn = 1;
         for (const id of ['vantage_battery_value', 'vantage_range_value']) {
             const widget = w.find((item) => item.id === id);
             if (widget) widget.conn = 1;
@@ -369,8 +378,14 @@ function preview(d, width, height) {
         t('RANGE 330 km', 290, 270, 15, dim); t('BATTERY 72%', 598, 270, 15, dim);
         break;
     case 'vantage':
-        cv.arc(388, 163, 112, 120, 180, 360, line); cv.arc(388, 163, 112, 120, 180, 290, '#ff6578');
-        cv.arc(500, 163, 112, 120, 0, 180, line); cv.arc(500, 163, 112, 120, 0, 90, accent);
+        for (const [cx, start] of [[388, 180], [500, 0]]) {
+            for (let i = 0; i < 28; i++) {
+                const step = 180 / 28, gap = 1.2;
+                cv.arc(cx, 163, 112, 120, start + i * step + gap / 2, start + (i + 1) * step - gap / 2, '#91a2b6', { round: true });
+            }
+        }
+        cv.arc(388, 163, 112, 120, 180, 290, '#ff6578');
+        cv.arc(500, 163, 112, 120, 0, 90, accent);
         f(104, 219, 112, 4, line); f(104, 219, 86, 4, accent);
         t('BATTERY', 160, 188, 11, dim); t('72%', 160, 219, 27, fg, 'center', 'num');
         t('TOTAL RANGE', 728, 188, 11, dim); t('330 km', 728, 219, 22, fg, 'center', 'num');
@@ -399,7 +414,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.3.3';
+app.version = '1.3.4';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];

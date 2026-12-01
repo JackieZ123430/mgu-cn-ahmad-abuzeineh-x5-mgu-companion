@@ -19,6 +19,7 @@ const TYPES = {
     stripe: [],
     shiftbar: [],
     arc: ['signal', 'min', 'max'],
+    arcTrack: ['arcs'],
     revbar: ['barH'],
     lights: [],
     badge: ['text', 'font', 'tone'],

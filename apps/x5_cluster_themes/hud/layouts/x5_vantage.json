@@ -17,6 +17,40 @@
       "color": "bg"
     },
     {
+      "id": "vantage_arc_tracks",
+      "type": "arcTrack",
+      "class": "content",
+      "z": 1,
+      "x": 555,
+      "y": 40,
+      "w": 810,
+      "h": 570,
+      "color": "arcTrack",
+      "arcs": [
+        {
+          "cx": 285,
+          "cy": 285,
+          "r": 278,
+          "width": 14,
+          "start": 180,
+          "sweep": 180,
+          "segments": 40,
+          "gap": 1
+        },
+        {
+          "cx": 525,
+          "cy": 285,
+          "r": 278,
+          "width": 14,
+          "start": 0,
+          "sweep": 180,
+          "segments": 40,
+          "gap": 1
+        }
+      ],
+      "conn": 1
+    },
+    {
       "id": "vantage_rpm",
       "type": "arc",
       "class": "content",
@@ -31,7 +65,13 @@
       "color": "hot",
       "start": 180,
       "sweep": 180,
-      "width": 10
+      "width": 10,
+      "trackColor": [
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "id": "vantage_speed",
@@ -48,7 +88,13 @@
       "color": "accent",
       "start": 0,
       "sweep": 180,
-      "width": 10
+      "width": 10,
+      "trackColor": [
+        0,
+        0,
+        0,
+        0
+      ]
     },
     {
       "id": "vantage_battery_bar",
