@@ -34,7 +34,8 @@ const base = (name, theme, widgets) => ({
     name,
     theme,
     packWaste: 5,
-    _about: 'Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.',
+    _about: 'Original X5 Driver Display layout. Read-only values; BMW bottom-strip readouts are covered by default, with a clear opening for the seat-belt warning.',
+    bottomStrip: { background: 'background', setting: 'keepStrip', visibleHeight: 660, coveredHeight: 720, clear: [587, 663, 39, 37] },
     widgets: [{ id: 'background', type: 'fill', class: 'content', z: 0, x: 0, y: 0, w: 1920, h: 660, color: 'bg' }].concat(widgets),
 });
 
@@ -414,11 +415,11 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Original, read-only driver display designs for BMW X5 iDrive 7 MGU';
-app.version = '1.3.7';
+app.version = '1.3.8';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const layouts = [['off', "BMW's original display"], ...designs.map((d) => [d.id, d.name])];
-const migrateDefaults = new Set(['hudLayout', 'byMode', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'autoStart', 'demo']);
+const migrateDefaults = new Set(['hudLayout', 'byMode', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'keepStrip', 'autoStart', 'demo']);
 for (const setting of app.settings) {
     if (migrateDefaults.has(setting.key)) setting.reset = 1;
     if (['hudLayout', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric'].includes(setting.key)) {
@@ -433,6 +434,7 @@ for (const setting of app.settings) {
     if (setting.key === 'inHybrid') setting.default = 'x5_vantage';
     if (setting.key === 'inElectric') setting.default = 'x5_halo';
     if (setting.key === 'autoStart') setting.default = false;
+    if (setting.key === 'keepStrip') setting.default = false;
     if (setting.key === 'demo') { setting.default = 'off'; setting.label = 'Demo data (preview only)'; }
 }
 fs.writeFileSync(APP_FILE, JSON.stringify(app, null, 2) + '\n');

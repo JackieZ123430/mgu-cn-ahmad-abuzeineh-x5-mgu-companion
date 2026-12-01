@@ -2006,14 +2006,18 @@ class HudApp {
         this.nightOn = this._nightDim();
         if (this.nightOn) this.theme = dimTheme(this.theme, NIGHT_DIM);
         this.log.info('layout "' + layout.name + '", theme ' + this.theme.name + (this.layoutTheme ? '' : ' (' + this.setting('hudTheme') + ')'));
-        // full screen (Nov 14 2026): the layout's strip widgets (design/genlib.py full_screen) cover BMW's strip except a
-        // window over its gear letter, and the theme's own strip row ("stripRow" l / r) shows the clock, range and outside
-        // temperature. With the gear letter uncovered BMW draws no black box on our X3 (car test of 0.17.6), but M cars and
-        // the G22 still get two (issues #11, #1): "Leave BMW's bottom strip clear" (keepStrip, off by default) leaves the
-        // strip widgets out, so the theme ends with its backdrop at y 660 and BMW's own strip shows under it, nothing
-        // squeezed (the 0.17.x switch scaled the theme and uncovered BMW's dials; its key stripClear is not reused).
-        // Copies, since the strip row's connection is set below.
-        const keepStrip = this.setting('keepStrip') === true;
+        const strip = layout.bottomStrip;
+        const keepStrip = this.setting(strip && strip.setting || 'keepStrip') === true;
+        if (this.target === 'panel' && strip) {
+            const bg = layout.widgets.find((w) => w.id === strip.background && w.type === 'fill');
+            if (bg) {
+                bg.h = keepStrip ? strip.visibleHeight : strip.coveredHeight;
+                bg.clear = keepStrip ? [0, 0, 0, 0] : strip.clear;
+            }
+        }
+        // A layout may declare bottomStrip to resize its existing backdrop for the keepStrip choice without spending an
+        // extra compositor layer. X5 Driver Display's clear rectangle keeps BMW's seat-belt lamp visible. Other layouts
+        // can use stripRow widgets, which are omitted when keepStrip is on. Copies, since the strip row's connection is set below.
         const shown = layout.widgets.filter((w) => !(w.toggle && !this._toggleOn(w.toggle)) && !(w.themes && w.themes.indexOf(this.themeName) < 0)
             && !(keepStrip && w.stripRow))
             .map((w) => (w.stripRow ? Object.assign({}, w) : w));
@@ -2495,6 +2499,7 @@ class HudApp {
             c.uniform(ref, 'u_size', [w.w, w.h]);
             c.uniform(ref, 'u_color', rgba(color(t, w.color || 'bg')));
             c.uniform(ref, 'u_hole', this._hole(w));
+            c.uniform(ref, 'u_clear', Array.isArray(w.clear) && w.clear.length === 4 ? w.clear : [0, 0, 0, 0]);
             c.uniform(ref, 'u_holeR', [this._holeRadius(w)]);
         } else if (w.type === 'box') {
             c.uniform(ref, 'u_size', [w.w, w.h]);

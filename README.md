@@ -12,7 +12,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
-- **X5 Driver Display:** fourteen original instrument-cluster designs, including a hybrid-sport dual-arc view. The factory bottom strip stays visible; automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
+- **X5 Driver Display:** fourteen original instrument-cluster designs, including a hybrid-sport dual-arc view. Original bottom-strip readouts are covered by default; you can keep them visible in Settings. Automatic startup and demo readings are off by default. Missing live values appear as `--`. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
 
 <p align="center">
   <img src="docs/preview/speed.png" alt="X5 Drive speed screen, desktop preview with DEMO badge" width="100%"><br>
@@ -88,6 +88,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 
 ## Version history
 
+- **X5 Driver Display 1.3.8** — Cover the original BMW bottom-strip readings by default and keep a clear opening for the seat-belt warning; restore the original strip with the existing setting.
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.
 - **X5 Driver Display 1.3.6** — Remove the incorrect 90-degree rotation from the static gauge tracks, match their radius to the live shader, and strengthen the warm RPM and cool speed colors after the owner's in-car check showed the prior fix was still wrong.
 - **X5 Driver Display 1.3.5** — Added distinct colors to the segmented tracks; the in-car check then showed their angles did not match the live arcs. Corrected in 1.3.6.

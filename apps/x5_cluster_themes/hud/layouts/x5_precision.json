@@ -3,7 +3,19 @@
   "name": "Precision",
   "theme": "x5_precision",
   "packWaste": 5,
-  "_about": "Original X5 Driver Display layout. Read-only values; the BMW bottom information strip is kept clear by default.",
+  "_about": "Original X5 Driver Display layout. Read-only values; BMW bottom-strip readouts are covered by default, with a clear opening for the seat-belt warning.",
+  "bottomStrip": {
+    "background": "background",
+    "setting": "keepStrip",
+    "visibleHeight": 660,
+    "coveredHeight": 720,
+    "clear": [
+      587,
+      663,
+      39,
+      37
+    ]
+  },
   "widgets": [
     {
       "id": "background",
