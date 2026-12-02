@@ -9,12 +9,12 @@
     "background": "background",
     "setting": "keepStrip",
     "visibleHeight": 590,
-    "coveredHeight": 720,
+    "coveredHeight": 590,
     "clear": [
-      587,
-      663,
-      39,
-      37
+      0,
+      0,
+      0,
+      0
     ]
   },
   "widgets": [
@@ -381,31 +381,29 @@
       "id": "coolant",
       "type": "text",
       "z": 5,
-      "x": 190,
-      "y": 625,
-      "w": 350,
+      "x": 470,
+      "y": 550,
+      "w": 300,
       "h": 30,
       "text": "ENGINE  {{coolant}}°{{u:temp}}",
       "font": "r_label",
       "color": "fg",
       "align": "center",
-      "toggle": "showTemps",
-      "stripRow": true
+      "toggle": "showTemps"
     },
     {
       "id": "oil",
       "type": "text",
       "z": 5,
-      "x": 1380,
-      "y": 625,
-      "w": 350,
+      "x": 1160,
+      "y": 550,
+      "w": 300,
       "h": 30,
       "text": "OIL  {{oil}}°{{u:temp}}",
       "font": "r_label",
       "color": "fg",
       "align": "center",
-      "toggle": "showTemps",
-      "stripRow": true
+      "toggle": "showTemps"
     }
   ]
 }

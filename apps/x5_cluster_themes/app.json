@@ -2,7 +2,7 @@
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
   "description": "Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map",
-  "version": "1.7.2",
+  "version": "1.8.0",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,
@@ -298,13 +298,6 @@
         ]
       ],
       "reset": 2
-    },
-    {
-      "key": "keepStrip",
-      "label": "Show BMW's original lower graphics",
-      "type": "bool",
-      "default": false,
-      "reset": 4
     },
     {
       "key": "autoStart",

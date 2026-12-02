@@ -7,11 +7,11 @@ An MGU Store app for BMW iDrive 7 with four sporty, readable cluster designs:
 - **E46 Classic** — twin speed and RPM dials inspired by the E46 M3, with a clear centre for the gear or map.
 - **Hybrid Map** — centred Waze window with battery and range gauges at the sides.
 
-All designs cover the original BMW graphics across the cluster by default, while leaving the small BMW warning-lamp cutout clear. Turn on **Show BMW's original lower graphics** only if you prefer the factory gauges to remain visible below the theme. Recent X5 photos show that these graphics extend well above the nominal information strip. Turn on **Show Waze map inside the theme** in the Map tab; compatible Waze-on-Cluster and `cluster-render` installations are required. The map appears in the centre window.
+The iDrive 7 `panel` layer sits below BMW's factory telltales and pop-ups. It cannot hide the lower factory readouts, warning lamps, gear bracket, or other factory content drawn over the panel. The designs therefore keep app-owned gauges and labels above a conservative lower safe line, leaving BMW's bottom information row visible and unobstructed. The four designs use different compositions in that safe area: angular scales, a central speed/tachometer, E46-inspired twin dials, and a centred map with side gauges. Turn on **Show Waze map inside the theme** in the Map tab; compatible Waze-on-Cluster and `cluster-render` installations are required. The map appears in the centre window.
 
 The Settings tab has independent switches for the clock, battery gauge, and engine/oil temperatures. Readings are read-only. A value appears as `--` when the car or renderer has not supplied it. Demo values and automatic startup are off by default. Select **BMW's original display** to remove the overlay.
 
-Version 1.7.2 covers the factory gauge graphics by default and migrates existing installations to that setting. Optional bottom-row readings appear only when the factory graphics are covered. Version 1.7.1 added lower-row clearance; version 1.7.0 added compact renderer sheets and position checks around BMW and M-car areas.
+Version 1.8.0 corrects the earlier assumption that an opaque panel could cover BMW's factory draw pass. It removes app widgets from the lower reserved row and shortens the app's drawing area to avoid the overlap shown in X5 photos. Factory readouts remain by design. Version 1.7.0 added compact renderer sheets and position checks around BMW and M-car areas.
 
 This app cannot access the car's live front, rear, or side camera video, nor the turn-signal state. Camera views therefore are not offered as dashboard widgets. Camera video remains under the car's own camera system and safety rules.
 

@@ -45,7 +45,7 @@ mgu.run({
                 x5_vantage: 'M · centred map',
             } },
             tabs: ['look', 'map', 'settings'],
-            settings: ['units', 'showClock', 'showBattery', 'showTemps', 'keepStrip', 'autoStart', 'demo'],
+            settings: ['units', 'showClock', 'showBattery', 'showTemps', 'autoStart', 'demo'],
             // the drive mode check's candidates this app's app.json listens to (issue #8; shared/hud.js modeDiagLines)
             modeCheck: ['HMI', 'MDrive', 'Engine', 'Sport2'],
         }).start();

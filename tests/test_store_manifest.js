@@ -36,15 +36,14 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.7.2', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.8.0', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_apex', 'cluster app starts with M Digital');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'units').default, 'metric', 'cluster app defaults to km/h and metric units');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'inHybrid').default, 'x5_vantage', 'hybrid mode defaults to the sport hybrid layout');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'inElectric').default, 'x5_halo', 'electric mode defaults to the engine-free hybrid ring layout');
-assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').default, false, 'cluster app covers BMW original graphics by default');
-assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').reset, 4, 'cluster app migrates existing installs to full dashboard coverage');
+assert(!clusterApp.settings.some((setting) => setting.key === 'keepStrip'), 'cluster app does not offer a false factory-graphics coverage switch');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'autoStart').default, false, 'cluster overlay is not started automatically');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'demo').default, 'off', 'cluster app does not invent vehicle readings by default');
 ['hudLayout', 'byMode', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'autoStart', 'demo'].forEach((key) => {
@@ -58,6 +57,9 @@ designOptions.forEach(([id]) => {
     assert(picker.n > 0, 'cluster picker has a vector preview: ' + id);
     assert.strictEqual(picker.images.size, 0, 'cluster picker does not depend on unsupported bitmap layers: ' + id);
     const layout = readJson('apps/x5_cluster_themes/hud/layouts/' + id + '.json');
+    assert.strictEqual(layout.bottomStrip.visibleHeight, 590, 'layout stops before the conservative factory row: ' + id);
+    assert.strictEqual(layout.bottomStrip.coveredHeight, 590, 'layout cannot extend its background through factory content: ' + id);
+    assert(layout.widgets.every((widget) => widget.type === 'fill' || widget.type === 'sdash' || widget.y + widget.h <= 590), 'layout widgets stay above factory content: ' + id);
     layout.widgets.filter((widget) => widget.font).forEach((widget) => {
         assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/hud/fonts', widget.font + '.json')), 'font exists: ' + widget.font);
     });

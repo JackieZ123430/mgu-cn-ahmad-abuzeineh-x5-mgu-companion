@@ -9,12 +9,12 @@
     "background": "background",
     "setting": "keepStrip",
     "visibleHeight": 590,
-    "coveredHeight": 720,
+    "coveredHeight": 590,
     "clear": [
-      587,
-      663,
-      39,
-      37
+      0,
+      0,
+      0,
+      0
     ],
     "overlay": "digital_dash"
   },
@@ -70,7 +70,7 @@
       "x": 0,
       "y": 0,
       "w": 1920,
-      "h": 720,
+      "h": 590,
       "geo": [
         150,
         330,
@@ -95,15 +95,15 @@
       "rpmMax": 8000,
       "fuelSeg": [
         390,
-        600,
+        548,
         320,
-        610
+        558
       ],
       "oilSeg": [
         1530,
-        600,
+        548,
         1600,
-        610
+        558
       ],
       "strip": [
         0,
@@ -122,10 +122,10 @@
       "holeInset": 8,
       "holeRadius": 28,
       "clear": [
-        587,
-        663,
-        39,
-        37
+        0,
+        0,
+        0,
+        0
       ]
     },
     {
@@ -404,28 +404,26 @@
       "type": "text",
       "z": 5,
       "x": 302,
-      "y": 615,
+      "y": 562,
       "w": 130,
       "h": 20,
       "text": "FUEL",
       "font": "r_label",
       "color": "dim",
-      "align": "center",
-      "stripRow": true
+      "align": "center"
     },
     {
       "id": "oil_label",
       "type": "text",
       "z": 5,
       "x": 1488,
-      "y": 615,
+      "y": 562,
       "w": 120,
       "h": 20,
       "text": "OIL",
       "font": "r_label",
       "color": "dim",
-      "align": "center",
-      "stripRow": true
+      "align": "center"
     }
   ]
 }
