@@ -28,6 +28,7 @@ const text = (id, x, y, w, h, value, font, color, align, toggle) => {
     if (toggle) out.toggle = toggle;
     return out;
 };
+const stripText = (...args) => Object.assign(text(...args), { stripRow: true });
 const arc = (id, x, y, size, signal, max, color, width, toggle) => {
     const out = { id, type: 'arc', class: 'content', z: 2, x, y, w: size, h: size, signal, min: 0, max, color,
         start: 225, sweep: 270, width: width || 9, trackColor: 'arcTrack' };
@@ -53,8 +54,8 @@ function base(name, theme, widgets, mapHole) {
         imageConnections: 3,
         packWaste: 12,
         _about: 'Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.',
-        // Leave the full native strip visible: some KOMBI versions paint black boxes if the
-        // factory readout strip is covered. The extra clearance accounts for earlier readouts.
+        // Keep an opt-in safe layout when the original BMW graphics are requested. The default
+        // covers them because X5 bottom gauges extend well above the nominal native strip.
         bottomStrip: { background: 'background', setting: 'keepStrip', visibleHeight: BMW_STRIP_Y, coveredHeight: 720, clear: [587, 663, 39, 37] },
         widgets: [background].concat(widgets),
     };
@@ -109,7 +110,7 @@ function widgetsFor(d) {
             // bracket and the optional M-car windows free instead of drawing a scale beneath them.
             geo: [150, 330, 570, 720], k: [-0.2, 0.05, 28], band: 40, inner: 54,
             scale: [500, 165], ticks: [26, 20], rpmMax: 8000,
-            fuelSeg: [390, 550, 320, 560], oilSeg: [1530, 550, 1600, 560],
+            fuelSeg: [390, 600, 320, 610], oilSeg: [1530, 600, 1600, 610],
             // No full-width lower stripe: it crossed the BMW time, range and mode row.
             strip: [0, 0, 0, 0], topEnd: 790,
             holeWhen: 'mapUp', hole: [700, 160, 520, 290], holeInset: 8, holeRadius: 28,
@@ -129,8 +130,8 @@ function widgetsFor(d) {
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('coolant', 80, 482, 300, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
         w.push(text('oil', 1540, 482, 300, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('fuel_label', 302, 562, 130, 20, 'FUEL', 'r_label', 'dim', 'center'));
-        w.push(text('oil_label', 1488, 562, 120, 20, 'OIL', 'r_label', 'dim', 'center'));
+        w.push(stripText('fuel_label', 302, 615, 130, 20, 'FUEL', 'r_label', 'dim', 'center'));
+        w.push(stripText('oil_label', 1488, 615, 120, 20, 'OIL', 'r_label', 'dim', 'center'));
     } else if (d.kind === 'twin') {
         // M Track: a rev arc around a large central speed. With Waze open, the arc and
         // primary readout yield the centre to the map; compact speed/gear return below it.
@@ -150,8 +151,8 @@ function widgetsFor(d) {
         w.push(text('map_gear', 800, 535, 140, 44, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 350, 545, 390, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1180, 545, 390, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('coolant', 190, 625, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('oil', 1380, 625, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     } else if (d.kind === 'classic') {
         // E46-inspired twin instruments, leaving the centre clear for the map or the gear readout.
         w.push(arc('classic_speed_ring', 225, 135, 390, 'speed', 260, 'accent', 11));
@@ -171,8 +172,8 @@ function widgetsFor(d) {
         w.push(...batteryDial(55, 450, 125, 'classic_battery'));
         w.push(...rangeDial(1690, 450, 125, 'classic_range'));
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 300, 550, 360, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1260, 550, 360, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('coolant', 190, 625, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('oil', 1380, 625, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     } else {
         // Map first: its own window, twin hybrid gauges at the sides, and speed/gear below the map.
         w.push(...batteryDial(265, 220, 220, 'map_battery'));
@@ -187,8 +188,8 @@ function widgetsFor(d) {
         w.push(text('map_gear', 800, 535, 140, 44, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 270, 540, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1300, 540, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('coolant', 190, 625, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(stripText('oil', 1380, 625, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     }
     return w;
 }
@@ -207,11 +208,12 @@ function validateCarGeometry(d, widgets) {
     const overlaps = (a, b) => a.x < b[0] + b[2] && a.x + a.w > b[0] && a.y < b[1] + b[3] && a.y + a.h > b[1];
     for (const w of widgets) {
         if (w.type === 'fill' || w.type === 'sdash') continue; // intentional opaque dashboard surfaces
-        if (w.y < 0 || w.x < 0 || w.x + w.w > 1920 || w.y + w.h > BMW_STRIP_Y) {
+        const maxY = w.stripRow ? 720 : BMW_STRIP_Y;
+        if (w.y < 0 || w.x < 0 || w.x + w.w > 1920 || w.y + w.h > maxY) {
             throw new Error(d.name + ': ' + w.id + ' goes outside the visible dashboard area');
         }
         if (w.id.indexOf('map_') === 0 || w.id.indexOf('classic_map_') === 0) continue;
-        const zone = reserved.find((entry) => overlaps(w, entry[1]));
+        const zone = reserved.find((entry) => !(w.stripRow && entry[0] === 'BMW bottom strip') && overlaps(w, entry[1]));
         if (zone) throw new Error(d.name + ': ' + w.id + ' overlaps ' + zone[0]);
     }
     const labels = widgets.filter((w) => w.type === 'text');
@@ -318,7 +320,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map';
-app.version = '1.7.1';
+app.version = '1.7.2';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [
@@ -347,7 +349,7 @@ for (const setting of app.settings) {
     if (setting.key === 'inHybrid') setting.default = 'x5_vantage';
     if (setting.key === 'inElectric') setting.default = 'x5_halo';
     if (setting.key === 'autoStart') setting.default = false;
-    if (setting.key === 'keepStrip') { setting.label = 'Keep BMW bottom strip visible'; setting.default = true; setting.reset = 3; }
+    if (setting.key === 'keepStrip') { setting.label = "Show BMW's original lower graphics"; setting.default = false; setting.reset = 4; }
     if (setting.key === 'demo') { setting.default = 'off'; setting.label = 'Demo data (preview only)'; }
 }
 fs.writeFileSync(APP_FILE, JSON.stringify(app, null, 2) + '\n');

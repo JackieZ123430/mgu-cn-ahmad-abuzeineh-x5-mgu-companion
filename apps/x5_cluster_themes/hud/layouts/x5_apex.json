@@ -95,15 +95,15 @@
       "rpmMax": 8000,
       "fuelSeg": [
         390,
-        550,
+        600,
         320,
-        560
+        610
       ],
       "oilSeg": [
         1530,
-        550,
+        600,
         1600,
-        560
+        610
       ],
       "strip": [
         0,
@@ -404,26 +404,28 @@
       "type": "text",
       "z": 5,
       "x": 302,
-      "y": 562,
+      "y": 615,
       "w": 130,
       "h": 20,
       "text": "FUEL",
       "font": "r_label",
       "color": "dim",
-      "align": "center"
+      "align": "center",
+      "stripRow": true
     },
     {
       "id": "oil_label",
       "type": "text",
       "z": 5,
       "x": 1488,
-      "y": 562,
+      "y": 615,
       "w": 120,
       "h": 20,
       "text": "OIL",
       "font": "r_label",
       "color": "dim",
-      "align": "center"
+      "align": "center",
+      "stripRow": true
     }
   ]
 }

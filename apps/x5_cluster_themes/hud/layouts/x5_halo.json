@@ -342,29 +342,31 @@
       "id": "coolant",
       "type": "text",
       "z": 5,
-      "x": 350,
-      "y": 545,
-      "w": 390,
+      "x": 190,
+      "y": 625,
+      "w": 350,
       "h": 30,
       "text": "ENGINE  {{coolant}}°{{u:temp}}",
       "font": "r_label",
       "color": "fg",
       "align": "center",
-      "toggle": "showTemps"
+      "toggle": "showTemps",
+      "stripRow": true
     },
     {
       "id": "oil",
       "type": "text",
       "z": 5,
-      "x": 1180,
-      "y": 545,
-      "w": 390,
+      "x": 1380,
+      "y": 625,
+      "w": 350,
       "h": 30,
       "text": "OIL  {{oil}}°{{u:temp}}",
       "font": "r_label",
       "color": "fg",
       "align": "center",
-      "toggle": "showTemps"
+      "toggle": "showTemps",
+      "stripRow": true
     }
   ]
 }
