@@ -902,9 +902,10 @@ void main() {
     if (abs(p.y - u_geo.z) < 3.0 && abs(p.x - u_size.x * 0.5) < u_size.x * 0.5 - outerX(u_geo.z))
         c = over(vec4(mix(BLUE_LINE, RED_LINE, step(u_size.x * 0.5, p.x)) * 0.8, cov(abs(p.y - u_geo.z) - 1.2)), c);
 
-    // bottom strip: slanted ends, blue left of the middle, red right, thin dividers
+    // Optional bottom strip. Zero-height disables it; the X5 factory readout row
+    // begins higher than expected on some cars, so its theme leaves this off.
     float sy = p.y - u_strip.y;
-    if (sy > -2.0 && sy < u_strip.z + 2.0) {
+    if (u_strip.z > 0.0 && u_strip.w > 0.0 && sy > -2.0 && sy < u_strip.z + 2.0) {
         float xl = u_strip.x + (u_strip.z - sy) / u_strip.z * u_strip.w;     // left end leans in at the top
         float dx = abs(p.x - u_size.x * 0.5), xe = u_size.x * 0.5 - xl;
         float inside = cov(dx - xe) * cov(-sy) * cov(sy - u_strip.z);
