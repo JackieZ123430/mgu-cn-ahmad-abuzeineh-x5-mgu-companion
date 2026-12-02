@@ -165,7 +165,9 @@
  *             Any text or badge with "navHide": true is drawn empty while the nav widget shows a turn (a layout with no
  *             free corner puts the directions over something less needed then).
  * Any image widget: "own": true gives it its own image layer instead of a place in a packed sheet (above).
- * Any widget: "conn": 0..3 puts its layer (or its sheet) on that connection to cluster-render. The 8-layer limit
+ * Any widget: "conn": 0..3 puts its layer (or its sheet) on that connection to cluster-render. A panel layout may set
+ * "imageConnections" to shard image widgets left-to-right across independent connections, keeping far-apart readouts in
+ * compact sheets. The 8-layer limit
  *   is per connection, so a second socket from the same app gets another 8 (DukeAPenguin saw 28 layers over four
  *   sockets on his car, Nov 5 2026; the calibration grids probe it here: L5..L16 on connections 2..4). 0 (the
  *   default) is the app's own connection; a layout never asks for more than it needs, each extra one is opened
@@ -2026,6 +2028,18 @@ class HudApp {
         const shown = layout.widgets.filter((w) => !(w.toggle && !this._toggleOn(w.toggle)) && !(w.themes && w.themes.indexOf(this.themeName) < 0)
             && !(keepStrip && w.stripRow))
             .map((w) => (w.stripRow ? Object.assign({}, w) : w));
+        // Wide cluster layouts often have readouts at both outer edges and in the centre. Packing
+        // all of them into one transparent image sheet creates a mostly empty, full-width texture.
+        // On cars where another app already uses cluster-render's shared pixel budget, that sheet
+        // can be refused while the effect layers still appear, leaving a visibly incomplete dash.
+        // The X5 layouts opt into three spatially compact sheets; effect layers stay on connection 1.
+        const imageConnections = this.target === 'panel' && isNum(layout.imageConnections)
+            ? Math.max(1, Math.min(MAX_CONN, Math.floor(layout.imageConnections))) : 1;
+        if (imageConnections > 1) shown.forEach((w) => {
+            if (!IMAGE_TYPES[w.type] || Object.prototype.hasOwnProperty.call(w, 'conn')) return;
+            const cx = w.x + w.w / 2;
+            w.conn = Math.min(imageConnections - 1, Math.floor(cx * imageConnections / this.size[0]));
+        });
         this.shown = shown;              // for a scale to find its rev bar (driver camera wings)
         this._setNeeds(shown);
         // plan the layers first (a sheet's size is only known once every member is placed), then make them

@@ -42,6 +42,10 @@ function base(name, theme, widgets, mapHole) {
         schemaVersion: 2,
         name,
         theme,
+        // Keep the left, centre and right readouts in separate compact image sheets.
+        // A single transparent sheet spanning most of the cluster wastes pixel memory
+        // and can be refused when another cluster app is active.
+        imageConnections: 3,
         packWaste: 12,
         _about: 'Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.',
         bottomStrip: { background: 'background', setting: 'keepStrip', visibleHeight: 660, coveredHeight: 720, clear: [587, 663, 39, 37] },
@@ -280,7 +284,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map';
-app.version = '1.6.0';
+app.version = '1.6.1';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [

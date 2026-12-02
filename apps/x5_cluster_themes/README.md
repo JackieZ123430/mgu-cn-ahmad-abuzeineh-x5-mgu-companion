@@ -11,6 +11,8 @@ All designs use a dark, opaque dashboard field so the original BMW readings do n
 
 The Settings tab has independent switches for the clock, battery gauge, and engine/oil temperatures. Readings are read-only. A value appears as `--` when the car or renderer has not supplied it. Demo values and automatic startup are off by default. Select **BMW's original display** to remove the overlay.
 
+Version 1.6.1 keeps left, centre, and right readouts in separate compact renderer sheets. This avoids large mostly transparent image layers and reduces the chance of a partially drawn design when other apps use the cluster renderer's shared memory.
+
 This app cannot access the car's live front, rear, or side camera video, nor the turn-signal state. Camera views therefore are not offered as dashboard widgets. Camera video remains under the car's own camera system and safety rules.
 
 ## Requirements

@@ -2,6 +2,7 @@
   "schemaVersion": 2,
   "name": "M Track",
   "theme": "x5_halo",
+  "imageConnections": 3,
   "packWaste": 12,
   "_about": "Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.",
   "bottomStrip": {

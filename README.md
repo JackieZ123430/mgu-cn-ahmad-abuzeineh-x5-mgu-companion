@@ -89,6 +89,7 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 ## Version history
 
 - **X5 Driver Display 1.6.0** — Replace the old dashboard themes with M Digital, M Track, E46 Classic and Hybrid Map; use 46 speed/RPM scale intervals inside a single shader layer and preserve the seat-belt warning opening.
+- **X5 Driver Display 1.6.1** — Split cluster readouts into compact left, centre, and right renderer sheets to reduce shared pixel-memory pressure and avoid partially drawn designs.
 - **X5 Driver Display 1.4.0** — Replace the 14 earlier looks with M Sport, Neo Twin and Hybrid Map; add independent clock, battery and engine/oil temperature switches; reserve a central Waze map window in all three layouts.
 - **X5 Driver Display 1.3.8** — Cover the original BMW bottom-strip readings by default and keep a clear opening for the seat-belt warning; restore the original strip with the existing setting.
 - **1.0.4** — Add ten selectable speed layouts, make very short trips readable in metres/feet and seconds, accept a single live moving sample when starting a trip, and pause battery polling while the shared MGU Stop all is active. This release needs an in-car update check.

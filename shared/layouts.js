@@ -95,6 +95,9 @@ class Layouts {
         if (!p || typeof p !== 'object') bad('not an object');
         if (p.schemaVersion !== 2) bad('schemaVersion must be 2 (got ' + p.schemaVersion + ')');
         if (!Array.isArray(p.widgets)) bad('missing widgets array');
+        if (p.imageConnections !== undefined && (!Number.isInteger(p.imageConnections) || p.imageConnections < 1 || p.imageConnections > 4)) {
+            bad('"imageConnections" must be an integer from 1 to 4');
+        }
         if (p.slots !== undefined) {
             if (!Array.isArray(p.slots)) bad('"slots" must be a list');
             p.slots.forEach((sl, i) => {
