@@ -36,14 +36,15 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.6.1', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.7.0', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_apex', 'cluster app starts with M Digital');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'units').default, 'metric', 'cluster app defaults to km/h and metric units');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'inHybrid').default, 'x5_vantage', 'hybrid mode defaults to the sport hybrid layout');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'inElectric').default, 'x5_halo', 'electric mode defaults to the engine-free hybrid ring layout');
-assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').default, false, 'cluster app covers the original readouts by default');
+assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').default, true, 'cluster app keeps BMW bottom strip visible by default');
+assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'keepStrip').reset, 3, 'cluster app migrates existing installs to safe strip geometry');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'autoStart').default, false, 'cluster overlay is not started automatically');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'demo').default, 'off', 'cluster app does not invent vehicle readings by default');
 ['hudLayout', 'byMode', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'autoStart', 'demo'].forEach((key) => {
