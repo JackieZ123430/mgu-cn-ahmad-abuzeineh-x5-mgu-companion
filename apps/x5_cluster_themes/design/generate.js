@@ -12,17 +12,16 @@ const APP_FILE = path.join(ROOT, 'app.json');
 const LAYOUT_DIR = path.join(ROOT, 'hud', 'layouts');
 const PREVIEW_DIR = path.join(ROOT, 'hud', 'previews');
 const designs = [
-    { id: 'x5_apex', name: 'M Digital', tag: 'M · angular display', color: '#4fb4ff', kind: 'digital' },
-    { id: 'x5_halo', name: 'M Track', tag: 'M · twin gauges', color: '#377dff', kind: 'twin' },
-    { id: 'x5_classic', name: 'E46 Classic', tag: 'Classic · twin dials', color: '#a9d7ff', kind: 'classic' },
-    { id: 'x5_vantage', name: 'Hybrid Map', tag: 'M · centred map', color: '#e82e38', kind: 'map' },
+    { id: 'x5_apex', name: 'M Digital', tag: 'G05 646 · fuel / oil', color: '#4fb4ff', kind: 'digital', widgetEnd: 646 },
+    { id: 'x5_halo', name: 'M Track', tag: 'G05 646 · temps', color: '#377dff', kind: 'twin', widgetEnd: 646 },
+    { id: 'x5_classic', name: 'E46 Classic', tag: '590 · safe baseline', color: '#a9d7ff', kind: 'classic', widgetEnd: 590 },
+    { id: 'x5_vantage', name: 'Hybrid Map', tag: 'G05 646 · map + temps', color: '#e82e38', kind: 'map', widgetEnd: 646 },
 ];
-// X5 photos show app-owned widgets colliding with BMW readouts above the usual
-// reserved strip. Stop every gauge and label at 590. The panel background can
-// still cover the stock gauge artwork beneath it through y=646; BMW's factory
-// bottom information/telltale strip is drawn over the panel after that point.
-const BMW_WIDGET_END_Y = 590;
-const BMW_BACKGROUND_END_Y = 646;
+// A G05 X5 xDrive45e layout measured by another ID7 cluster app puts the OEM
+// information strip at y=646. Three designs test useful content in the measured
+// 590..646 band; E46 remains the conservative 590px control for comparison.
+const BMW_STRIP_Y = 646;
+const CONSERVATIVE_WIDGET_END_Y = 590;
 
 const text = (id, x, y, w, h, value, font, color, align, toggle) => {
     const out = { id, type: 'text', z: 5, x, y, w, h, text: value, font, color: color || 'fg', align: align || 'center' };
@@ -36,7 +35,7 @@ const arc = (id, x, y, size, signal, max, color, width, toggle) => {
     return out;
 };
 
-function base(name, theme, widgets, mapHole) {
+function base(d, widgets, mapHole) {
     const background = { id: 'background', type: 'fill', class: 'content', z: 0, x: 0, y: 0, w: 1920, h: 720, color: 'bg' };
     if (mapHole) {
         background.holeWhen = 'mapUp';
@@ -46,20 +45,17 @@ function base(name, theme, widgets, mapHole) {
     }
     const result = {
         schemaVersion: 2,
-        name,
-        theme,
+        name: d.name,
+        theme: d.id,
         // Keep the left, centre and right readouts in separate compact image sheets.
         // A single transparent sheet spanning most of the cluster wastes pixel memory
         // and can be refused when another cluster app is active.
         imageConnections: 3,
         packWaste: 12,
-        _about: 'Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.',
-        // Separate the safe endpoint for app-owned gauges (590) from the opaque
-        // backdrop (646). The backdrop hides stock artwork beneath the panel while
-        // the factory information and warning strip stays above it.
+        _about: 'G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.',
         bottomStrip: {
-            background: 'background', visibleHeight: BMW_WIDGET_END_Y, coveredHeight: BMW_BACKGROUND_END_Y,
-            overlayVisibleHeight: BMW_WIDGET_END_Y, overlayCoveredHeight: BMW_WIDGET_END_Y, clear: [0, 0, 0, 0],
+            background: 'background', visibleHeight: d.widgetEnd, coveredHeight: BMW_STRIP_Y,
+            overlayVisibleHeight: d.widgetEnd, overlayCoveredHeight: BMW_STRIP_Y, clear: [0, 0, 0, 0],
         },
         widgets: [background].concat(widgets),
     };
@@ -104,18 +100,19 @@ function mPowerWidgets() {
 
 function widgetsFor(d) {
     const w = [];
+    const widgetEnd = d.widgetEnd || CONSERVATIVE_WIDGET_END_Y;
     w.push(...mPowerWidgets());
     if (d.kind === 'digital') {
         // One compositor effect draws the angular blue/red instrument frame and segmented scales.
         // Dynamic text and the two side gauges are packed separately by the renderer.
         w.push({
-            id: 'digital_dash', type: 'sdash', class: 'content', z: 1, x: 0, y: 0, w: 1920, h: BMW_WIDGET_END_Y,
+            id: 'digital_dash', type: 'sdash', class: 'content', z: 1, x: 0, y: 0, w: 1920, h: widgetEnd,
             // Keep the two scales tight around the centre lane. This leaves BMW's right gear
             // bracket and the optional M-car windows free instead of drawing a scale beneath them.
             geo: [150, 330, 570, 720], k: [-0.2, 0.05, 28], band: 40, inner: 54,
             scale: [500, 165], ticks: [26, 20], rpmMax: 8000,
-            fuelSeg: [390, 548, 320, 558], oilSeg: [1530, 548, 1600, 558],
-            // Keep the bars above the BMW-owned lower information row.
+            fuelSeg: [440, 606, 320, 616], oilSeg: [1480, 606, 1600, 616],
+            // Live fuel/oil bars use the measured band above BMW's own strip.
             strip: [0, 0, 0, 0], topEnd: 790,
             holeWhen: 'mapUp', hole: [700, 160, 520, 290], holeInset: 8, holeRadius: 28,
             clear: [0, 0, 0, 0],
@@ -134,8 +131,8 @@ function widgetsFor(d) {
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('coolant', 80, 482, 300, 34, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
         w.push(text('oil', 1540, 482, 300, 34, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('fuel_label', 302, 562, 130, 20, 'FUEL', 'r_label', 'dim', 'center'));
-        w.push(text('oil_label', 1488, 562, 120, 20, 'OIL', 'r_label', 'dim', 'center'));
+        w.push(text('fuel_label', 305, 582, 150, 20, 'FUEL', 'r_label', 'dim', 'center'));
+        w.push(text('oil_label', 1465, 582, 150, 20, 'OIL', 'r_label', 'dim', 'center'));
     } else if (d.kind === 'twin') {
         // M Track: a rev arc around a large central speed. With Waze open, the arc and
         // primary readout yield the centre to the map; compact speed/gear return below it.
@@ -155,8 +152,8 @@ function widgetsFor(d) {
         w.push(text('map_gear', 800, 535, 140, 44, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 190, 550, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1380, 550, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('coolant', 190, 600, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('oil', 1380, 600, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     } else if (d.kind === 'classic') {
         // E46-inspired twin instruments, leaving the centre clear for the map or the gear readout.
         w.push(arc('classic_speed_ring', 225, 135, 390, 'speed', 260, 'accent', 11));
@@ -192,8 +189,8 @@ function widgetsFor(d) {
         w.push(text('map_gear', 800, 535, 140, 44, '{{gearnum}}', 'n_gear', 'accent', 'center', 'mapUp'));
         w.push(text('map_mode', 950, 545, 210, 24, '{{mode}}', 'r_label', 'dim', 'center', 'mapUp'));
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
-        w.push(text('coolant', 190, 550, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
-        w.push(text('oil', 1380, 550, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('coolant', 190, 600, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        w.push(text('oil', 1380, 600, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
     }
     return w;
 }
@@ -203,7 +200,7 @@ function validateCarGeometry(d, widgets) {
         ['BMW top cowl', [730, 0, 460, 128]],
         ['BMW gear bracket', [1410, 262, 252, 192]],
         ['BMW eDrive readout', [1770, 170, 150, 95]],
-        ['BMW bottom strip', [0, BMW_WIDGET_END_Y, 1920, 720 - BMW_WIDGET_END_Y]],
+        ['BMW bottom strip', [0, BMW_STRIP_Y, 1920, 720 - BMW_STRIP_Y]],
         // Conservative M-car windows reported by Cluster Layouts users; map pixels are
         // intentionally exempt because the map occupies the instrument's centre window.
         ['M-car window 1', [793, 289, 246, 92]],
@@ -212,7 +209,7 @@ function validateCarGeometry(d, widgets) {
     const overlaps = (a, b) => a.x < b[0] + b[2] && a.x + a.w > b[0] && a.y < b[1] + b[3] && a.y + a.h > b[1];
     for (const w of widgets) {
         if (w.type === 'fill' || w.type === 'sdash') continue; // intentional opaque dashboard surfaces
-        const maxY = BMW_WIDGET_END_Y;
+        const maxY = d.widgetEnd || CONSERVATIVE_WIDGET_END_Y;
         if (w.y < 0 || w.x < 0 || w.x + w.w > 1920 || w.y + w.h > maxY) {
             throw new Error(d.name + ': ' + w.id + ' goes outside the visible dashboard area');
         }
@@ -311,7 +308,7 @@ const mapHole = [700, 160, 520, 290];
 for (const d of designs) {
     const widgets = widgetsFor(d);
     validateCarGeometry(d, widgets);
-    writeJson(path.join(LAYOUT_DIR, d.id + '.json'), base(d.name, d.id, widgets, mapHole));
+    writeJson(path.join(LAYOUT_DIR, d.id + '.json'), base(d, widgets, mapHole));
     writeJson(path.join(PREVIEW_DIR, d.id + '.json'), { big: preview(d, 888, 333), small: preview(d, 280, 105) });
 }
 for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
@@ -323,8 +320,8 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
-app.description = 'Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map';
-app.version = '1.8.1';
+app.description = 'Four sporty cluster designs; three use the measured G05 646px edge and one keeps a 590px control';
+app.version = '1.8.2';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [

@@ -12,7 +12,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 - Optional hybrid charge figures from the X5's battery control unit. The app sends only a read-only UDS `ReadDataByIdentifier` request for DID `DDBC`, at most once a minute while the app is visible. If no fresh reading arrives for two minutes, the old value is hidden and marked stale.
 - Trip statistics stay in the MGU app's private data directory. The app does not save GPS coordinates, routes, VINs, video or camera images.
 - A clearly marked demo mode for the desktop preview. It is off by default and demo samples are never saved as trips.
-- **X5 Driver Display 1.4.0:** replaces the older cluster designs with three distinct layouts: **M Sport** with a large speed ring, **Neo Twin** with circular speed and RPM dials, and **Hybrid Map** with a centred Waze window. Separate switches control the clock, hybrid battery gauge, and engine/oil temperatures. All layouts can host the centred map when compatible Waze-on-Cluster software is present. Live front/side/rear camera video and turn-signal state are not exposed to this app. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
+- **X5 Driver Display 1.8.2:** four cluster designs: M Digital, M Track, E46 Classic, and Hybrid Map. Three compare the G05-measured bottom edge at y=646; E46 Classic keeps the previous y=590 limit as a control. BMW's own information strip remains visible. Live camera video and turn-signal state are not exposed to this app. See the [cluster setup guide](CLUSTER-SETUP.ar.md).
 
 <p align="center">
   <img src="docs/preview/speed.png" alt="X5 Drive speed screen, desktop preview with DEMO badge" width="100%"><br>
@@ -28,7 +28,7 @@ This repository contains two separate MGU Store apps: **X5 Drive** adds a speed 
 
 The app catalog declares **iDrive 7 (ID7)**. The development target is the owner's **2022 BMW X5 xDrive45e**, MGU `P18_23w44.2-1-3 mgu-high`, shown in the supplied system-information photo. The vehicle's 360° camera and Apple CarPlay/Waze setup do not change the app's signal requirements.
 
-Previous versions had too many similar layouts and the owner reported overlapping numbers and weak colors. Version 1.4.0 replaces the picker with three newly drawn compositions, simplifies each gauge group, and adds separate display switches and centred map support. The updated drawings have not been seen on the target car yet; its cluster geometry, color brightness and signal availability still need an in-car check.
+The owner reported overlapping cluster graphics and partially visible factory readouts. Research of a separate cluster app measured on a G05 X5 xDrive45e identifies the OEM strip start at y=646. The 1.8.2 update compares three layouts using that boundary with an E46 Classic control ending at y=590. The newly arranged layouts still need an in-car check on the owner's vehicle.
 
 ## Install through MGU Store
 
@@ -88,6 +88,9 @@ The MGU Store catalog is `mgu-repo.json`. The centre-screen app is under `apps/x
 
 ## Version history
 
+- **X5 Driver Display 1.8.2** — Compare the G05-measured y=646 boundary with a y=590 control; add live fuel/oil bars or engine/oil temperatures above BMW's preserved bottom strip.
+- **X5 Driver Display 1.8.1** — Separate the app-widget boundary from background coverage so stock gauge artwork can be covered while keeping BMW's bottom information strip.
+- **X5 Driver Display 1.8.0** — Remove custom widgets from the lower reserved row to reduce overlap with factory readouts.
 - **X5 Driver Display 1.6.0** — Replace the old dashboard themes with M Digital, M Track, E46 Classic and Hybrid Map; use 46 speed/RPM scale intervals inside a single shader layer and preserve the seat-belt warning opening.
 - **X5 Driver Display 1.6.1** — Split cluster readouts into compact left, centre, and right renderer sheets to reduce shared pixel-memory pressure and avoid partially drawn designs.
 - **X5 Driver Display 1.4.0** — Replace the 14 earlier looks with M Sport, Neo Twin and Hybrid Map; add independent clock, battery and engine/oil temperature switches; reserve a central Waze map window in all three layouts.

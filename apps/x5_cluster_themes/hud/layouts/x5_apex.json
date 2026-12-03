@@ -4,13 +4,13 @@
   "theme": "x5_apex",
   "imageConnections": 3,
   "packWaste": 12,
-  "_about": "Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.",
+  "_about": "G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.",
   "bottomStrip": {
     "background": "background",
-    "visibleHeight": 590,
+    "visibleHeight": 646,
     "coveredHeight": 646,
-    "overlayVisibleHeight": 590,
-    "overlayCoveredHeight": 590,
+    "overlayVisibleHeight": 646,
+    "overlayCoveredHeight": 646,
     "clear": [
       0,
       0,
@@ -71,7 +71,7 @@
       "x": 0,
       "y": 0,
       "w": 1920,
-      "h": 590,
+      "h": 646,
       "geo": [
         150,
         330,
@@ -95,16 +95,16 @@
       ],
       "rpmMax": 8000,
       "fuelSeg": [
-        390,
-        548,
+        440,
+        606,
         320,
-        558
+        616
       ],
       "oilSeg": [
-        1530,
-        548,
+        1480,
+        606,
         1600,
-        558
+        616
       ],
       "strip": [
         0,
@@ -404,9 +404,9 @@
       "id": "fuel_label",
       "type": "text",
       "z": 5,
-      "x": 302,
-      "y": 562,
-      "w": 130,
+      "x": 305,
+      "y": 582,
+      "w": 150,
       "h": 20,
       "text": "FUEL",
       "font": "r_label",
@@ -417,9 +417,9 @@
       "id": "oil_label",
       "type": "text",
       "z": 5,
-      "x": 1488,
-      "y": 562,
-      "w": 120,
+      "x": 1465,
+      "y": 582,
+      "w": 150,
       "h": 20,
       "text": "OIL",
       "font": "r_label",

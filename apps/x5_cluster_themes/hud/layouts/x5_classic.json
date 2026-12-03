@@ -4,13 +4,13 @@
   "theme": "x5_classic",
   "imageConnections": 3,
   "packWaste": 12,
-  "_about": "Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.",
+  "_about": "G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.",
   "bottomStrip": {
     "background": "background",
     "visibleHeight": 590,
     "coveredHeight": 646,
     "overlayVisibleHeight": 590,
-    "overlayCoveredHeight": 590,
+    "overlayCoveredHeight": 646,
     "clear": [
       0,
       0,

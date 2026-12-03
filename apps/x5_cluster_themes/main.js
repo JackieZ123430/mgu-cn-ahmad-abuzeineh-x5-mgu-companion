@@ -39,10 +39,10 @@ mgu.run({
         new Page(ctx, hud, {
             title: ctx.spec.title, what: 'cluster',
             look: { name: 'Designs', style: 'hero', tags: {
-                x5_apex: 'M · angular display',
-                x5_halo: 'M · twin gauges',
-                x5_classic: 'E46 · twin dials',
-                x5_vantage: 'M · centred map',
+                x5_apex: 'G05 646 · fuel / oil',
+                x5_halo: 'G05 646 · temps',
+                x5_classic: '590 · safe baseline',
+                x5_vantage: 'G05 646 · map + temps',
             } },
             tabs: ['look', 'map', 'settings'],
             settings: ['units', 'showClock', 'showBattery', 'showTemps', 'autoStart', 'demo'],
