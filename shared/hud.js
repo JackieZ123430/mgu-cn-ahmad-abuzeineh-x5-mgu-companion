@@ -2009,7 +2009,7 @@ class HudApp {
         if (this.nightOn) this.theme = dimTheme(this.theme, NIGHT_DIM);
         this.log.info('layout "' + layout.name + '", theme ' + this.theme.name + (this.layoutTheme ? '' : ' (' + this.setting('hudTheme') + ')'));
         const strip = layout.bottomStrip;
-        const keepStrip = this.setting(strip && strip.setting || 'keepStrip') === true;
+        const keepStrip = !!(strip && strip.setting && this.setting(strip.setting) === true);
         if (this.target === 'panel' && strip) {
             const bg = layout.widgets.find((w) => w.id === strip.background && w.type === 'fill');
             if (bg) {
@@ -2018,13 +2018,13 @@ class HudApp {
             }
             const surface = layout.widgets.find((w) => w.id === strip.overlay && w.type === 'sdash');
             if (surface) {
-                surface.h = keepStrip ? strip.visibleHeight : strip.coveredHeight;
+                surface.h = keepStrip ? (strip.overlayVisibleHeight || strip.visibleHeight)
+                    : (strip.overlayCoveredHeight || strip.coveredHeight);
                 surface.clear = keepStrip ? [0, 0, 0, 0] : strip.clear;
             }
         }
-        // A layout may resize its backdrop and a full-screen shader surface for the keepStrip choice. X5 Driver Display's
-        // clear rectangle keeps BMW's seat-belt lamp visible. Other layouts can use stripRow widgets, which are omitted
-        // when keepStrip is on. Copies, since the strip row's connection is set below.
+        // Layouts can keep app widgets within a shorter safe area while extending only the
+        // opaque backdrop over stock gauges. Rows marked stripRow remain setting-controlled.
         const shown = layout.widgets.filter((w) => !(w.toggle && !this._toggleOn(w.toggle)) && !(w.themes && w.themes.indexOf(this.themeName) < 0)
             && !(keepStrip && w.stripRow))
             .map((w) => (w.stripRow ? Object.assign({}, w) : w));

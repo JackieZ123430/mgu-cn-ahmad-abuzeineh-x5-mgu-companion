@@ -7,9 +7,10 @@
   "_about": "Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.",
   "bottomStrip": {
     "background": "background",
-    "setting": "keepStrip",
     "visibleHeight": 590,
-    "coveredHeight": 590,
+    "coveredHeight": 646,
+    "overlayVisibleHeight": 590,
+    "overlayCoveredHeight": 590,
     "clear": [
       0,
       0,

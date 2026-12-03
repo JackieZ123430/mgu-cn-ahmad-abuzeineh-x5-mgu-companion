@@ -17,11 +17,12 @@ const designs = [
     { id: 'x5_classic', name: 'E46 Classic', tag: 'Classic · twin dials', color: '#a9d7ff', kind: 'classic' },
     { id: 'x5_vantage', name: 'Hybrid Map', tag: 'M · centred map', color: '#e82e38', kind: 'map' },
 ];
-// The G05 panel is 1920x720, but BMW draws its warning lamps, pop-ups and lower
-// readouts above our panel layer. X5 photos show the lower row reaching above
-// the documented strip, so keep every app-owned element above this conservative
-// boundary. A panel fill cannot cover BMW's later factory draw pass.
-const BMW_STRIP_Y = 590;
+// X5 photos show app-owned widgets colliding with BMW readouts above the usual
+// reserved strip. Stop every gauge and label at 590. The panel background can
+// still cover the stock gauge artwork beneath it through y=646; BMW's factory
+// bottom information/telltale strip is drawn over the panel after that point.
+const BMW_WIDGET_END_Y = 590;
+const BMW_BACKGROUND_END_Y = 646;
 
 const text = (id, x, y, w, h, value, font, color, align, toggle) => {
     const out = { id, type: 'text', z: 5, x, y, w, h, text: value, font, color: color || 'fg', align: align || 'center' };
@@ -53,9 +54,13 @@ function base(name, theme, widgets, mapHole) {
         imageConnections: 3,
         packWaste: 12,
         _about: 'Sport-inspired BMW M read-only dashboard, with separated gauges and a centred Waze map window.',
-        // Leave BMW's reserved lower information row to the factory scene. The app cannot
-        // draw above that scene regardless of class or z, so both setting paths stop here.
-        bottomStrip: { background: 'background', setting: 'keepStrip', visibleHeight: BMW_STRIP_Y, coveredHeight: BMW_STRIP_Y, clear: [0, 0, 0, 0] },
+        // Separate the safe endpoint for app-owned gauges (590) from the opaque
+        // backdrop (646). The backdrop hides stock artwork beneath the panel while
+        // the factory information and warning strip stays above it.
+        bottomStrip: {
+            background: 'background', visibleHeight: BMW_WIDGET_END_Y, coveredHeight: BMW_BACKGROUND_END_Y,
+            overlayVisibleHeight: BMW_WIDGET_END_Y, overlayCoveredHeight: BMW_WIDGET_END_Y, clear: [0, 0, 0, 0],
+        },
         widgets: [background].concat(widgets),
     };
     if (widgets.some((w) => w.id === 'digital_dash')) result.bottomStrip.overlay = 'digital_dash';
@@ -104,7 +109,7 @@ function widgetsFor(d) {
         // One compositor effect draws the angular blue/red instrument frame and segmented scales.
         // Dynamic text and the two side gauges are packed separately by the renderer.
         w.push({
-            id: 'digital_dash', type: 'sdash', class: 'content', z: 1, x: 0, y: 0, w: 1920, h: BMW_STRIP_Y,
+            id: 'digital_dash', type: 'sdash', class: 'content', z: 1, x: 0, y: 0, w: 1920, h: BMW_WIDGET_END_Y,
             // Keep the two scales tight around the centre lane. This leaves BMW's right gear
             // bracket and the optional M-car windows free instead of drawing a scale beneath them.
             geo: [150, 330, 570, 720], k: [-0.2, 0.05, 28], band: 40, inner: 54,
@@ -198,7 +203,7 @@ function validateCarGeometry(d, widgets) {
         ['BMW top cowl', [730, 0, 460, 128]],
         ['BMW gear bracket', [1410, 262, 252, 192]],
         ['BMW eDrive readout', [1770, 170, 150, 95]],
-        ['BMW bottom strip', [0, BMW_STRIP_Y, 1920, 720 - BMW_STRIP_Y]],
+        ['BMW bottom strip', [0, BMW_WIDGET_END_Y, 1920, 720 - BMW_WIDGET_END_Y]],
         // Conservative M-car windows reported by Cluster Layouts users; map pixels are
         // intentionally exempt because the map occupies the instrument's centre window.
         ['M-car window 1', [793, 289, 246, 92]],
@@ -207,7 +212,7 @@ function validateCarGeometry(d, widgets) {
     const overlaps = (a, b) => a.x < b[0] + b[2] && a.x + a.w > b[0] && a.y < b[1] + b[3] && a.y + a.h > b[1];
     for (const w of widgets) {
         if (w.type === 'fill' || w.type === 'sdash') continue; // intentional opaque dashboard surfaces
-        const maxY = BMW_STRIP_Y;
+        const maxY = BMW_WIDGET_END_Y;
         if (w.y < 0 || w.x < 0 || w.x + w.w > 1920 || w.y + w.h > maxY) {
             throw new Error(d.name + ': ' + w.id + ' goes outside the visible dashboard area');
         }
@@ -319,7 +324,7 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
 app.description = 'Four sporty BMW-inspired cluster designs with hybrid readings and a centred Waze map';
-app.version = '1.8.0';
+app.version = '1.8.1';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [
