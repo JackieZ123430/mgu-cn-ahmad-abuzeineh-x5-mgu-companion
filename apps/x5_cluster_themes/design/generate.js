@@ -13,13 +13,13 @@ const LAYOUT_DIR = path.join(ROOT, 'hud', 'layouts');
 const PREVIEW_DIR = path.join(ROOT, 'hud', 'previews');
 const designs = [
     { id: 'x5_apex', name: 'M Digital', tag: 'G05 646 · fuel / oil', color: '#4fb4ff', kind: 'digital', widgetEnd: 646 },
-    { id: 'x5_halo', name: 'M Track', tag: 'G05 646 · temps', color: '#377dff', kind: 'twin', widgetEnd: 646 },
+    { id: 'x5_halo', name: 'M Track', tag: '720 · cover BMW strip', color: '#377dff', kind: 'twin', widgetEnd: 720 },
     { id: 'x5_classic', name: 'E46 Classic', tag: '590 · safe baseline', color: '#a9d7ff', kind: 'classic', widgetEnd: 590 },
     { id: 'x5_vantage', name: 'Hybrid Map', tag: 'G05 646 · map + temps', color: '#e82e38', kind: 'map', widgetEnd: 646 },
 ];
 // A G05 X5 xDrive45e layout measured by another ID7 cluster app puts the OEM
-// information strip at y=646. Three designs test useful content in the measured
-// 590..646 band; E46 remains the conservative 590px control for comparison.
+// information strip at y=646. Compare measured edge, full-panel coverage, and a
+// conservative control so the car photos tell us which boundary works on this X5.
 const BMW_STRIP_Y = 646;
 const CONSERVATIVE_WIDGET_END_Y = 590;
 
@@ -52,10 +52,10 @@ function base(d, widgets, mapHole) {
         // and can be refused when another cluster app is active.
         imageConnections: 3,
         packWaste: 12,
-        _about: 'G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.',
+        _about: 'Compare G05 measured 646px edge, full 720px coverage, and 590px safe control.',
         bottomStrip: {
-            background: 'background', visibleHeight: d.widgetEnd, coveredHeight: BMW_STRIP_Y,
-            overlayVisibleHeight: d.widgetEnd, overlayCoveredHeight: BMW_STRIP_Y, clear: [0, 0, 0, 0],
+            background: 'background', visibleHeight: d.widgetEnd, coveredHeight: d.widgetEnd === 720 ? 720 : BMW_STRIP_Y,
+            overlayVisibleHeight: d.widgetEnd, overlayCoveredHeight: d.widgetEnd === 720 ? 720 : BMW_STRIP_Y, clear: [0, 0, 0, 0],
         },
         widgets: [background].concat(widgets),
     };
@@ -154,6 +154,13 @@ function widgetsFor(d) {
         w.push(text('clock', 1420, 140, 280, 38, '{{time}} {{ampm}}', 'c_val', 'fg', 'right', 'showClock'));
         w.push(text('coolant', 190, 600, 350, 30, 'ENGINE  {{coolant}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
         w.push(text('oil', 1380, 600, 350, 30, 'OIL  {{oil}}°{{u:temp}}', 'r_label', 'fg', 'center', 'showTemps'));
+        if (widgetEnd === 720) {
+            // Full-panel experiment: replace the factory bottom row with a compact,
+            // readable footer so this option doesn't leave a blank band at the bottom.
+            w.push(text('footer_time', 75, 674, 300, 26, '{{time}} {{ampm}}', 'r_label', 'fg', 'left', 'showClock'));
+            w.push(text('footer_range', 410, 674, 330, 26, 'RANGE  {{range}} {{u:distLc}}', 'r_label', 'fg', 'center'));
+            w.push(text('footer_outside', 1510, 674, 330, 26, 'OUTSIDE  {{ambient}}°{{u:temp}}', 'r_label', 'fg', 'right'));
+        }
     } else if (d.kind === 'classic') {
         // E46-inspired twin instruments, leaving the centre clear for the map or the gear readout.
         w.push(arc('classic_speed_ring', 225, 135, 390, 'speed', 260, 'accent', 11));
@@ -214,7 +221,7 @@ function validateCarGeometry(d, widgets) {
             throw new Error(d.name + ': ' + w.id + ' goes outside the visible dashboard area');
         }
         if (w.id.indexOf('map_') === 0 || w.id.indexOf('classic_map_') === 0) continue;
-        const zone = reserved.find((entry) => overlaps(w, entry[1]));
+        const zone = reserved.find((entry) => !(d.widgetEnd === 720 && entry[0] === 'BMW bottom strip') && overlaps(w, entry[1]));
         if (zone) throw new Error(d.name + ': ' + w.id + ' overlaps ' + zone[0]);
     }
     const labels = widgets.filter((w) => w.type === 'text');
@@ -320,8 +327,8 @@ for (const dir of [LAYOUT_DIR, PREVIEW_DIR]) {
 
 const app = JSON.parse(fs.readFileSync(APP_FILE, 'utf8'));
 app.title = 'X5 Driver Display';
-app.description = 'Four sporty cluster designs; three use the measured G05 646px edge and one keeps a 590px control';
-app.version = '1.8.2';
+app.description = 'Four sporty cluster designs; compare measured G05 646px, full 720px, and safe 590px coverage';
+app.version = '1.8.3';
 app.screens[0].title = 'X5 Driver Display';
 app.screens[0].buttons = [];
 const extras = [

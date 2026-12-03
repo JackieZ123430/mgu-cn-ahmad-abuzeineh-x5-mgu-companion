@@ -4,13 +4,13 @@
   "theme": "x5_halo",
   "imageConnections": 3,
   "packWaste": 12,
-  "_about": "G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.",
+  "_about": "Compare G05 measured 646px edge, full 720px coverage, and 590px safe control.",
   "bottomStrip": {
     "background": "background",
-    "visibleHeight": 646,
-    "coveredHeight": 646,
-    "overlayVisibleHeight": 646,
-    "overlayCoveredHeight": 646,
+    "visibleHeight": 720,
+    "coveredHeight": 720,
+    "overlayVisibleHeight": 720,
+    "overlayCoveredHeight": 720,
     "clear": [
       0,
       0,
@@ -366,6 +366,46 @@
       "color": "fg",
       "align": "center",
       "toggle": "showTemps"
+    },
+    {
+      "id": "footer_time",
+      "type": "text",
+      "z": 5,
+      "x": 75,
+      "y": 674,
+      "w": 300,
+      "h": 26,
+      "text": "{{time}} {{ampm}}",
+      "font": "r_label",
+      "color": "fg",
+      "align": "left",
+      "toggle": "showClock"
+    },
+    {
+      "id": "footer_range",
+      "type": "text",
+      "z": 5,
+      "x": 410,
+      "y": 674,
+      "w": 330,
+      "h": 26,
+      "text": "RANGE  {{range}} {{u:distLc}}",
+      "font": "r_label",
+      "color": "fg",
+      "align": "center"
+    },
+    {
+      "id": "footer_outside",
+      "type": "text",
+      "z": 5,
+      "x": 1510,
+      "y": 674,
+      "w": 330,
+      "h": 26,
+      "text": "OUTSIDE  {{ambient}}°{{u:temp}}",
+      "font": "r_label",
+      "color": "fg",
+      "align": "right"
     }
   ]
 }

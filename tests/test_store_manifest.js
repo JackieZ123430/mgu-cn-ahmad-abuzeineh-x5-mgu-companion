@@ -36,7 +36,7 @@ assert(!source.includes("require('./kit/diag')"), 'app does not import unrestric
 assert.strictEqual(clusterApp.id, 'x5_cluster_themes', 'cluster app id');
 assert.strictEqual(clusterApp.mguHmi[0], 'ID7', 'cluster app supports ID7');
 assert.strictEqual(clusterApp.title, 'X5 Driver Display', 'cluster app has its own driver-display name');
-assert.strictEqual(clusterApp.version, '1.8.1', 'cluster app version');
+assert.strictEqual(clusterApp.version, '1.8.3', 'cluster app version');
 assert.deepStrictEqual(clusterApp.screens[0].buttons, [], 'cluster page keeps its visible controls to the two custom tabs');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'hudLayout').default, 'x5_apex', 'cluster app starts with M Digital');
 assert.strictEqual(clusterApp.settings.find((setting) => setting.key === 'byMode').default, false, 'cluster app does not switch themes by drive mode by default');
@@ -57,11 +57,13 @@ designOptions.forEach(([id]) => {
     assert(picker.n > 0, 'cluster picker has a vector preview: ' + id);
     assert.strictEqual(picker.images.size, 0, 'cluster picker does not depend on unsupported bitmap layers: ' + id);
     const layout = readJson('apps/x5_cluster_themes/hud/layouts/' + id + '.json');
-    assert.strictEqual(layout.bottomStrip.visibleHeight, 590, 'layout stops before the conservative factory row: ' + id);
-    assert.strictEqual(layout.bottomStrip.coveredHeight, 646, 'background covers stock gauges but stops before the factory strip: ' + id);
-    assert.strictEqual(layout.bottomStrip.overlayVisibleHeight, 590, 'shader visuals stop before the factory row: ' + id);
-    assert.strictEqual(layout.bottomStrip.overlayCoveredHeight, 590, 'shader visuals stay in the safe widget area: ' + id);
-    assert(layout.widgets.every((widget) => widget.type === 'fill' || widget.type === 'sdash' || widget.y + widget.h <= 590), 'layout widgets stay above factory content: ' + id);
+    const end = id === 'x5_halo' ? 720 : id === 'x5_classic' ? 590 : 646;
+    const cover = id === 'x5_halo' ? 720 : 646;
+    assert.strictEqual(layout.bottomStrip.visibleHeight, end, 'layout uses its comparison boundary: ' + id);
+    assert.strictEqual(layout.bottomStrip.coveredHeight, cover, 'background coverage matches the strip strategy: ' + id);
+    assert.strictEqual(layout.bottomStrip.overlayVisibleHeight, end, 'shader visuals use their comparison boundary: ' + id);
+    assert.strictEqual(layout.bottomStrip.overlayCoveredHeight, cover, 'shader coverage matches the strip strategy: ' + id);
+    assert(layout.widgets.every((widget) => widget.type === 'fill' || widget.type === 'sdash' || widget.y + widget.h <= end), 'layout widgets stay within their visible area: ' + id);
     layout.widgets.filter((widget) => widget.font).forEach((widget) => {
         assert(fs.existsSync(path.join(root, 'apps/x5_cluster_themes/hud/fonts', widget.font + '.json')), 'font exists: ' + widget.font);
     });

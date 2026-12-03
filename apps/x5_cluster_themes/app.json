@@ -1,8 +1,8 @@
 {
   "id": "x5_cluster_themes",
   "title": "X5 Driver Display",
-  "description": "Four sporty cluster designs; three use the measured G05 646px edge and one keeps a 590px control",
-  "version": "1.8.2",
+  "description": "Four sporty cluster designs; compare measured G05 646px, full 720px, and safe 590px coverage",
+  "version": "1.8.3",
   "vendor": "X5 MGU Companion contributors",
   "loggingId": "OX52",
   "autostart": true,

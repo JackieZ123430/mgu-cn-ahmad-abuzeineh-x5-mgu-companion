@@ -4,7 +4,7 @@
   "theme": "x5_classic",
   "imageConnections": 3,
   "packWaste": 12,
-  "_about": "G05 strip comparison: three designs use the measured 646px edge; E46 is the 590px control.",
+  "_about": "Compare G05 measured 646px edge, full 720px coverage, and 590px safe control.",
   "bottomStrip": {
     "background": "background",
     "visibleHeight": 590,
